@@ -86,7 +86,7 @@ The front rollers are the only ones supported on one side. At approx. 50 N belt 
 - **Pen holder** (`pen-holder.stl`): slides on two steel pins Ø 3 mm. V-seat and M4 clamp screw for pens Ø 8–12 mm.
 - **Lift:** servo MG90S. A pin on the servo horn engages a slot in the holder and lifts it at the top edge of the slot. Lift 5.2 mm ([ADR 0009](./adr/0009-servo-pen-lift-springs.md)).
 - **Contact force:** on each steel pin sits a compression spring (wire 0.3 mm, outer Ø 4 mm, free length 18 mm) between the upper tab of the carriage and a 5 mm deep pocket in the holder. With the pen down it is compressed to 15 mm, with the pen up to 9.8 mm. With an estimated 0.16 N/mm per spring, the pen presses with approx. 1 N on the paper. When lifting, the servo has to overcome approx. 2.7 N (it delivers approx. 18 N at the horn). With the pen down the pin hangs 2.3 mm free below the top edge of the slot. So the spring presses the pen down, and paper or pen height may vary by up to 2.3 mm. The spring force is calculated, not measured. Pens that press too hard scratch, then use a softer spring.
-- **Steel pin assembly** ([ADR 0016](./adr/0016-steel-pins-from-below.md)): The holes in the lower tab go through, those in the upper tab are blind holes (above it sits the servo mount on the right).
+- **Steel pin assembly** ([ADR 0016](./adr/0016-steel-pins-from-below.md), [ADR 0025](./adr/0025-steel-pins-45mm.md)): standard pins Ø 3 × 45 mm, not shortened. The holes in the lower tab go through, those in the upper tab are 6.2 mm deep blind holes (above it sits the servo mount on the right). The upper tabs are 6.5 mm thick, so a 45 mm pin fits.
   1. Put the springs into the pockets of the holder.
   2. Slide the holder between the tabs and press it down approx. 3 mm against the springs (holder 24 mm plus spring protrusion 13 mm, gap 34 mm).
   3. Press the pins, with slightly chamfered ends, from below through the lower tab, the holder and the spring into the upper blind hole (press fit in both tabs). At the bottom they stay 1 mm short.
@@ -224,7 +224,7 @@ Assembly order: first screw the motor mounts to the frame, then insert the motor
 | Screw M4 × 16 | pen clamp |
 | Screw M2 × 8 | servo |
 | Screw M2 × 10 + nut | micro switch KW4-3Z-3 (holes in the holder 10 mm apart) |
-| Steel pin Ø 3 × 43 mm | pen guide (press fit, pressed in from below); 43 mm is not a standard length, buy 3 × 45 and shorten |
+| Steel pin Ø 3 × 45 mm | pen guide (press fit, pressed in from below), standard length ([ADR 0025](./adr/0025-steel-pins-45mm.md)) |
 | Screw M3 × 8 + slot nut M3 | rails (25 mm pitch; the model has every hole, the BOM counts every second one plus reserve) |
 
 ### Cable routing

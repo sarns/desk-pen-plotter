@@ -36,7 +36,7 @@ This folder holds the Architecture Decision Records (ADRs) of the pen plotter. A
 | [0013](0013-yukon-slot-assignment.md) | Yukon slot assignment | Superseded by [0024](0024-btt-skr-pico.md) |
 | [0014](0014-c-shaped-gantry-plates.md) | C-shaped gantry plates instead of four separate plates | Accepted |
 | [0015](0015-idler-block-anti-rotation.md) | Anti-rotation of the front idler blocks | Accepted |
-| [0016](0016-steel-pins-from-below.md) | Pen-holder steel pins pressed in from below | Accepted |
+| [0016](0016-steel-pins-from-below.md) | Pen-holder steel pins pressed in from below | Accepted, amended by [0025](0025-steel-pins-45mm.md) |
 | [0017](0017-standard-corner-brackets.md) | Four standard aluminium corner brackets S206WS20A | Accepted |
 | [0018](0018-homing-y-before-x.md) | Homing Y first, then X | Accepted |
 | [0019](0019-kw4-endstop-switch.md) | KW4-3Z-3 endstop switches | Accepted |
@@ -45,3 +45,4 @@ This folder holds the Architecture Decision Records (ADRs) of the pen plotter. A
 | [0022](0022-soldered-servo-cable.md) | Servo cable soldered instead of extension lead | Accepted |
 | [0023](0023-yukon-mount-no-dc-jack.md) | Yukon mount without panel DC jack | Accepted, amended by [0024](0024-btt-skr-pico.md) |
 | [0024](0024-btt-skr-pico.md) | BTT SKR Pico V1.0 as controller | Accepted |
+| [0025](0025-steel-pins-45mm.md) | Standard 45 mm steel pins in thicker upper lugs | Accepted |

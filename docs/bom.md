@@ -83,7 +83,7 @@ These positions came from CAD steps after the first price research. Only pos 30 
 |---|---|---|---|---|---|---|---|---|
 | 26 | Drag chain | 7 × 7 mm, bending radius 18 mm, 1 m (X approx. 0.29 m, Y approx. 0.25 m) | 1 | | 6.00 | 6.00 | | estimated |
 | 27 | Aluminium angle | 20 × 20 × 2 mm, 250 mm | 1 | | 3.00 | 3.00 | | estimated |
-| 28 | Small parts carriage/chains | Steel pin Ø 3 × 45 (2, shorten to 43 mm; 43 is not a standard length), M2 × 8 (2), M2 × 10 + nut (4), M3 flat head × 6/× 8 (12), M3 × 8/10/12 (14), M4 × 16 (1) | 1 | | 6.00 | 6.00 | | estimated |
+| 28 | Small parts carriage/chains | Steel pin Ø 3 × 45 (2, standard length, not shortened), M2 × 8 (2), M2 × 10 + nut (4), M3 flat head × 6/× 8 (12), M3 × 8/10/12 (14), M4 × 16 (1) | 1 | | 6.00 | 6.00 | | estimated |
 | 29 | Cap head screws DIN 912 M5 × 25, M5 × 35, spacer sleeve, washer 1.5 mm | Corner bridges | 1 | | 1.00 | 1.00 | | estimated |
 | 30 | Hammer nut M5, slot 6 | Gantry brackets 4, endstop Y 2, aluminium angle 3, chain mount Y 2, controller mount 2, cable clips 10 (frame brackets: included in the set, pos 33) | 23 | RB | 0.20 | 4.60 | [RB](https://www.roboter-bausatz.de/p/m5-hammermutter-t-schlitz-nut-6) | read |
 

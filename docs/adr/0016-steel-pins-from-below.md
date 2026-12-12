@@ -1,6 +1,6 @@
 # 16. Pen-holder steel pins pressed in from below
 
-- Status: Accepted, amends [0009](0009-servo-pen-lift-springs.md)
+- Status: Accepted, amends [0009](0009-servo-pen-lift-springs.md), amended by [0025](0025-steel-pins-45mm.md)
 - Date: 2026-12-10
 
 ## Context
@@ -13,7 +13,7 @@ The pen holder slides on two steel pins of Ø 3 mm between the upper and lower l
 - Assembly: put the springs into the pockets of the holder. Slide the holder between the lugs and press it about 3 mm down against the springs. Press the pins in from below, through the lower lug, holder and spring, into the upper blind hole. Chamfer the pin ends slightly.
 - Press fit in both lugs. The pins end 1 mm recessed below the lower lug.
 - Then fit the servo horn with the pin in the slot and clamp the pen.
-- Pin length is 3 × 43 mm. This is not a standard length. Buy 3 × 45 and cut to 43 mm.
+- Pin length is 3 × 43 mm. This is not a standard length. Buy 3 × 45 and cut to 43 mm. (Replaced by [ADR 0025](0025-steel-pins-45mm.md): standard 3 × 45 mm pins, upper lugs 2 mm thicker.)
 
 ## Alternatives considered
 
