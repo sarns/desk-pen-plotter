@@ -33,8 +33,8 @@ Result:
 ## Other checks
 
 - Pen lift with springs at `servo` = -5° and +20°: no overlaps.
-- Yukon mount at `gy` = 407 and `cx` = ±215: no overlaps.
-- Profiles with four slots and the inserted Yukon model, screws and slot nuts, and gantry plates with tongue: no overlaps in the centre position, in the corner positions and at the X stops (`cx` = ±219), and with `servo` = +20°. The parts inside the GrabCAD Yukon model overlap each other. That is how the downloaded model is made.
+- Controller mount at `gy` = 407 and `cx` = ±215: no overlaps (Yukon variant, 2026-12-10). After the change to the SKR Pico (2026-12-12): mount, board screws and the SKR Pico model (1891 bodies) against all other bodies in the centre position and at `gy` = 407 / `cx` = -215: no overlaps. One pair (mount against a MOSFET on the underside of the board) first failed in the boolean; the MOSFET bounding box (x -97…-94, y 494.8…497.8, z 14.7…16) is 3.9 mm from the standoff axis, the standoff radius is 3 mm.
+- Profiles with four slots and the inserted Yukon model (2026-12-10, before the SKR Pico), screws and slot nuts, and gantry plates with tongue: no overlaps in the centre position, in the corner positions and at the X stops (`cx` = ±219), and with `servo` = +20°. The parts inside the GrabCAD Yukon model overlap each other. That is how the downloaded model is made.
 - Idler blocks with foot and feather key at `cx` = ±215.
 - After the change to four frame brackets, checked again in the centre position, at `gy` = 75 with `cx` = -215 and 214, at `gy` = 407 with `cx` = 219, and at `gy` = 75 / `cx` = -215 with `servo` = +20°: no overlaps except the Y endstop contact.
 

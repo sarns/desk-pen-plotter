@@ -1,8 +1,9 @@
 # SolidCraft lock files
 .~*.lock
 
-# GrabCAD download of the Yukon (license unclear; the model is already in cad/yukon-pen-plotter.sc)
+# Vendor board models and PDFs (license unclear; the models are embedded in cad/desk-pen-plotter.sc)
 cad/yukon/
+cad/skr-pico/
 
 # Python
 __pycache__/

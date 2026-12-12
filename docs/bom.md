@@ -1,12 +1,12 @@
 # Bill of materials
 
-State: 2026-12-10. This file is the single source of truth for quantities, shops and prices. All prices include VAT. Status "read" means the price was on the linked product page on 2026-12-10 (price tier for 1-4 pieces, or configurator). "estimated" means the price is a guess. Nothing has been ordered and nothing has been put in a shopping cart.
+State: 2026-12-12 (controller changed to the BTT SKR Pico; the rest unchanged since 2026-12-10). This file is the single source of truth for quantities, shops and prices. All prices include VAT. Status "read" means the price was on the linked product page on 2026-12-10 (price tier for 1-4 pieces, or configurator). "estimated" means the price is a guess. Nothing has been ordered and nothing has been put in a shopping cart.
 
-Shop codes: **RB** = roboter-bausatz.de, **AV** = alu-verkauf.de, **BB** = berrybase.de, **PI** = shop.pimoroni.com (shipped from the UK, customs and taxes already in the price according to the shop), **BO** = shop.bohrers.de.
+Shop codes: **RB** = roboter-bausatz.de, **AV** = alu-verkauf.de, **BB** = berrybase.de, **TT** = tinytronics.nl (shipped from the Netherlands), **BO** = shop.bohrers.de. The Pimoroni shop (PI) is no longer used.
 
 Note "not in stock": the price was read, but the page showed "no longer available". Look for a replacement. The price is then only a guide.
 
-Position numbers are kept stable. Positions 17, 35 and 39 are unused. Positions are listed by group, not strictly in numeric order. For the reasoning behind parts and screw lengths see [design.md](design.md) and the [ADRs](adr/README.md). Wiring details and cable lengths are in [wiring.md](wiring.md).
+Position numbers are kept stable. Positions 12, 16, 17, 31, 32, 35, 36 and 39 are unused. Positions are listed by group, not strictly in numeric order. For the reasoning behind parts and screw lengths see [design.md](design.md) and the [ADRs](adr/README.md). Wiring details and cable lengths are in [wiring.md](wiring.md).
 
 The exploded view below labels the parts with these position numbers; printed parts are labelled P1–P11 (see [Printed parts](#printed-parts)). A3 PDF: [exploded-overview.pdf](exploded-overview.pdf).
 
@@ -38,26 +38,22 @@ Rails: see [ADR 0003](adr/0003-belt-drive-linear-rails.md). Hammer nuts: see [AD
 
 | Pos | Part | Specification | Qty | Shop | Price € | Sum € | Source | Status |
 |---|---|---|---|---|---|---|---|---|
-| 11 | Pimoroni Yukon (Host Only, PIM687) | RP2040, 6 module slots, XT30 input 5-17 V, USB-C | 1 | PI | 29.69 | 29.69 | [PI](https://shop.pimoroni.com/en-eu/products/yukon?variant=41185258111059) | read |
-| 12 | Dual Motor / Bipolar Stepper Module (PIM693) | DRV8424P, 1 stepper motor per module, 1.6 A continuous | 2 | PI | 15.41 | 30.82 | [PI](https://shop.pimoroni.com/en-eu/products/dual-motor-bipolar-stepper-module-for-yukon) | read |
+| 11 | BTT SKR Pico V1.0 | RP2040, 4 × TMC2209 (UART), 12/24 V screw terminal, USB-C, 85 × 56 mm; price read on 2026-12-11 in the controller comparison | 1 | TT | 28.25 | 28.25 | [TT](https://www.tinytronics.nl/en/development-boards/3d-printing/bigtreetech-skr-pico-v1.0-3d-printer-motherboard) | read |
 | 13 | Power supply 12 V / 3 A | DC 5.5 × 2.1 mm | 1 | RB | 9.55 | 9.55 | [RB](https://www.roboter-bausatz.de/p/yourdroid-netzteil-12v-3a-5-5x2-1mm-dc-stecker) | read |
 | 14 | Servo MG90S (Tower Pro) | Metal gears | 1 | RB | 10.95 | 10.95 | [RB](https://www.roboter-bausatz.de/p/tower-pro-mg90s-digitaler-micro-servo-mit-metallgetriebe) | read |
 | 15 | Endstop switch KW4-3Z-3 | 20 × 10 × 6 mm, hole spacing 10 mm, metal lever, SPDT (NC usable); fits the switch holders. The earlier miniature switch (12 × 6 × 6 mm) did not fit | 2 | RB | 0.86 | 1.72 | [RB](https://www.roboter-bausatz.de/p/kw4-3z-3-mechanischer-endschalter) | read |
-| 16 | Quad Servo Module Regulated (PIM696) | 5 V regulator for the servo | 1 | PI | 15.41 | 15.41 | [PI](https://shop.pimoroni.com/en-eu/products/quad-servo-module-for-yukon?variant=41187321479251) | read |
-| 31 | Quad Servo Module Direct | Only used as inputs for the 2 endstops | 1 | PI | 5.89 | 5.89 | [PI](https://shop.pimoroni.com/en-eu/products/quad-servo-module-for-yukon?variant=41187321446483) | read |
-| 32 | XT30 Adapter Cable (XT30 with Leads) | Power supply to Yukon | 1 | PI | 4.70 | 4.70 | [PI](https://shop.pimoroni.com/en-eu/search?q=xt30) | read |
 | 34 | Silicone wire 24 AWG, 1 m, black + red (RBS15722) | Motors, servo, switches (tier 5-19 pieces) | 8 | RB | 1.21 | 9.68 | [RB](https://www.roboter-bausatz.de/p/1-meter-silikonkabel-24-awg-flexibel-schwarz-rot) | read |
-| 36 | Dupont cable female-female 10 cm, 40 pieces (RBS10525) | Switches at the Direct module, servo at the Regulated module | 1 | RB | 1.60 | 1.60 | [RB](https://www.roboter-bausatz.de/p/40-pin-jumper-kabel-buchse-buchse-10-cm) | read |
 | 37 | Heat-shrink tubing assortment 8 × 1 m (RBS12223) | Solder joints | 1 | RB | 2.59 | 2.59 | [RB](https://www.roboter-bausatz.de/p/8x-1m-schrumpfschlauch-sortiment-2mm-12mm) | read |
 | 38 | Cable ties 200 × 2.5 mm, 100 pieces | Gantry, strain relief | 1 | BB | 1.10 | 1.10 | [BB](https://www.berrybase.de/en/kabelbinder-uv-bestaendig-nylon-100-stueck/color-clear/masse-200x2-5mm) | read |
-| 40 | Wire end ferrules 0.25 mm², assortment | Motor terminals | 1 | | 3.00 | 3.00 | | estimated |
+| 40 | Wire end ferrules, assortment (0.25 mm² and the size of the power supply lead) | Power supply lead in the POWER screw terminal of the SKR Pico | 1 | | 3.00 | 3.00 | | estimated |
 | 41 | Compression spring, wire 0.3, outer Ø 4, length 18 mm | Contact pressure of the pen holder, 2 + spare (or an assortment) | 1 | | 2.00 | 2.00 | | estimated |
-| 42 | Screws M2.5 × 8 self-tapping (4), M5 × 10 (12) | Yukon mount, cable clips | 1 | | 3.00 | 3.00 | | estimated |
+| 42 | Screws M2.5 × 8 self-tapping (4), M5 × 10 (12) | Controller mount (board holes Ø 2.7 per the STEP model), cable clips |
+| 43 | JST-XH 2.54 pigtail cables, female housing with approx. 15-20 cm wire | 4-pole × 2 (motors) + 3-pole × 3 (endstops X/Y, servo), + 2 spare; soldered to the motor, switch and servo wires. Sold e.g. by [Funduino](https://funduino.com/en/products/steckkabel-jst-xh2-54mm-4p-weiblich-20cm) or [BerryBase](https://www.berrybase.de/en/cable-with-jst-xh-2.54mm-connector-awg26-20cm); price not read | 7 | | 1.20 | 8.40 | | estimated | 1 | | 3.00 | 3.00 | | estimated |
 | 33 | Bracket 20 × 20 slot 6 (S206WS20A) | All four inner frame corners; according to the product image 2 screws and 2 hammer nuts per set, dimensions not stated; M5 × 30 from pos 20 | 4 | AV | 2.20 | 8.80 | [AV](https://alu-verkauf.de/en/products/s206ws20a) | read |
 
-Controller: see [ADR 0004](adr/0004-pimoroni-yukon.md) and [ADR 0013](adr/0013-yukon-slot-assignment.md). Switches: see [ADR 0019](adr/0019-kw4-endstop-switch.md). Frame brackets: see [ADR 0017](adr/0017-standard-corner-brackets.md). Soldered servo cable: see [ADR 0022](adr/0022-soldered-servo-cable.md).
+Controller: see [ADR 0024](adr/0024-btt-skr-pico.md) (replaces [ADR 0004](adr/0004-pimoroni-yukon.md) and [ADR 0013](adr/0013-yukon-slot-assignment.md)). Switches: see [ADR 0019](adr/0019-kw4-endstop-switch.md). Frame brackets: see [ADR 0017](adr/0017-standard-corner-brackets.md). Soldered servo cable: see [ADR 0022](adr/0022-soldered-servo-cable.md).
 
-Pos 11, 12, 16, 31 and 32 are the Yukon electronics. The JST-XH cables (formerly pos 16) are no longer needed: motors go to screw terminals, servo and switches to pin headers. Pos 16 and 31 are two variants of the same product page; the part number PIM696 appeared there only for Regulated. The DC socket (formerly pos 39) is dropped: the power supply lead is soldered straight to the XT30 lead (see [ADR 0023](adr/0023-yukon-mount-no-dc-jack.md)). The RC servo extension (formerly pos 35) is no longer available; the servo cable is soldered to the wire from pos 34 instead (see [ADR 0022](adr/0022-soldered-servo-cable.md)).
+Pos 11 is the whole controller since 2026-12-12. The Yukon positions are dropped: Yukon host (old pos 11, €29.69), 2 stepper modules (pos 12, €30.82), Quad Servo Regulated (pos 16, €15.41), Quad Servo Direct (pos 31, €5.89) and the XT30 cable (pos 32, €4.70), together €86.51 plus approx. €10 shipping from the UK. The Dupont cable (pos 36) is dropped too: motors, switches and servo now plug into JST-XH connectors (pos 43). The power supply lead goes into a screw terminal with ferrules (pos 40). Connector plan: [wiring.md](wiring.md#5-skr-pico-connections). The DC socket (formerly pos 39) stays dropped (see [ADR 0023](adr/0023-yukon-mount-no-dc-jack.md)). The RC servo extension (formerly pos 35) is no longer available; the servo cable is soldered to the wire from pos 34 instead (see [ADR 0022](adr/0022-soldered-servo-cable.md)).
 
 ## Fastening
 
@@ -89,30 +85,29 @@ These positions came from CAD steps after the first price research. Only pos 30 
 | 27 | Aluminium angle | 20 × 20 × 2 mm, 250 mm | 1 | | 3.00 | 3.00 | | estimated |
 | 28 | Small parts carriage/chains | Steel pin Ø 3 × 45 (2, shorten to 43 mm; 43 is not a standard length), M2 × 8 (2), M2 × 10 + nut (4), M3 flat head × 6/× 8 (12), M3 × 8/10/12 (14), M4 × 16 (1) | 1 | | 6.00 | 6.00 | | estimated |
 | 29 | Cap head screws DIN 912 M5 × 25, M5 × 35, spacer sleeve, washer 1.5 mm | Corner bridges | 1 | | 1.00 | 1.00 | | estimated |
-| 30 | Hammer nut M5, slot 6 | Gantry brackets 4, endstop Y 2, aluminium angle 3, chain mount Y 2, Yukon mount 2, cable clips 10 (frame brackets: included in the set, pos 33) | 23 | RB | 0.20 | 4.60 | [RB](https://www.roboter-bausatz.de/p/m5-hammermutter-t-schlitz-nut-6) | read |
+| 30 | Hammer nut M5, slot 6 | Gantry brackets 4, endstop Y 2, aluminium angle 3, chain mount Y 2, controller mount 2, cable clips 10 (frame brackets: included in the set, pos 33) | 23 | RB | 0.20 | 4.60 | [RB](https://www.roboter-bausatz.de/p/m5-hammermutter-t-schlitz-nut-6) | read |
 
 ## Totals per shop
 
-Shipping: RB €4.45 flat rate below €99, free from €99 ([shipping and payment](https://www.roboter-bausatz.de/c/information/versand-und-zahlung/)). AV: shipping within Germany "from €6.95" (GLS/DHL, configurator page; surcharge for length 460/500 mm not shown). BB: flat rate not found, "free from €200"; €4.90 assumed (estimated). PI: the [shipping page](https://shop.pimoroni.com/en-eu/pages/shipping-information) lists DHL Express, UPS Saver and UPS Standard for Germany, price "calculated at checkout"; €10.00 assumed (estimated). Last order date before Christmas according to the shop: 16 December for the EU. BO: "free shipping by DHL parcel from €50 goods value (Germany only)" ([shipping](https://shop.bohrers.de/info/Versand-und-Zahlungsbedingungen.html), page dated 2018).
+Shipping: RB €4.45 flat rate below €99, free from €99 ([shipping and payment](https://www.roboter-bausatz.de/c/information/versand-und-zahlung/)). AV: shipping within Germany "from €6.95" (GLS/DHL, configurator page; surcharge for length 460/500 mm not shown). BB: flat rate not found, "free from €200"; €4.90 assumed (estimated). TT: DPD to Germany €8.35 excl. VAT according to the [delivery information](https://www.tinytronics.nl/en/delivery-information) (read 2026-12-11), €9.94 with 19 % VAT assumed (estimated). BO: "free shipping by DHL parcel from €50 goods value (Germany only)" ([shipping](https://shop.bohrers.de/info/Versand-und-Zahlungsbedingungen.html), page dated 2018).
 
 | Shop | Goods read € | Goods estimated € | Shipping € | Sum € |
 |---|---|---|---|---|
-| roboter-bausatz.de (pos 5-10, 13-15, 18-20, 25, 30, 34, 36, 37) | 140.27 | 0.00 | 0.00 (goods value over €99) | 140.27 |
+| roboter-bausatz.de (pos 5-10, 13-15, 18-20, 25, 30, 34, 37) | 138.67 | 0.00 | 0.00 (goods value over €99) | 138.67 |
 | shop.bohrers.de (pos 3, 4) | 73.00 | 0.00 | 0.00 (goods value over €50) | 73.00 |
 | alu-verkauf.de (pos 1, 2, 33) | 24.68 | 0.00 | 6.95 (read, "from") | 31.63 |
 | berrybase.de (pos 22, 38) | 2.78 | 0.00 | 4.90 (estimated) | 7.68 |
-| shop.pimoroni.com (pos 11, 12, 16, 31, 32) | 86.51 | 0.00 | 10.00 (estimated) | 96.51 |
-| no shop (pos 21, 23, 24, 26-29, 40-42) | 0.00 | 39.50 | 0.00 | 39.50 |
-| **Total** | **327.24** | **39.50** | **6.95 read + 14.90 estimated** | **388.59** |
+| tinytronics.nl (pos 11) | 28.25 | 0.00 | 9.94 (estimated) | 38.19 |
+| no shop (pos 21, 23, 24, 26-29, 40-43) | 0.00 | 47.90 | 0.00 | 47.90 |
+| **Total** | **267.38** | **47.90** | **6.95 read + 14.84 estimated** | **337.07** |
 
-Split of the total: read 327.24 + 6.95 shipping = €334.19; estimated 39.50 + 14.90 = €54.40. Of the read part, €12.95 (pos 25) is a read price for an article that is currently not in stock.
+Split of the total: read 267.38 + 6.95 shipping = €274.33; estimated 47.90 + 14.84 = €62.74. Of the read part, €12.95 (pos 25) is a read price for an article that is currently not in stock.
 
-The list comes to approx. €389, about €89 over the budget of €300.
+The list comes to approx. €337, about €37 over the budget of €300 (with the Yukon it was approx. €389).
 
 ## Possible savings
 
-- **Controller:** an MKS DLC32 with FluidNC would be cheaper, see [ADR 0004](adr/0004-pimoroni-yukon.md).
-- **Endstop inputs (pos 31):** Proto Module for €4.70 ([PI](https://shop.pimoroni.com/en-eu/products/proto-module-for-yukon)) instead of Quad Servo Direct for €5.89. This needs soldering and setting the pull-ups yourself. Saves €1.19.
+- **Controller:** done; the SKR Pico replaced the Yukon and saves approx. €52 overall (see [ADR 0024](adr/0024-btt-skr-pico.md)).
 - **Rails (pos 3, 4):** now €73 at Bohrers instead of €103.07 at RB. Three customer reviews there (2019/20) complain about rough running; test-run the carriage on the rail after unpacking. AliExpress prices could not be read (no product page reachable by tool), so there are no figures. For clone rails from there, plan 4-8 weeks delivery time.
 - **Servo MG90S (pos 14):** €10.95 at RB; at AliExpress/eBay typically much less (not read).
 - **Motors:** BerryBase lists 17HS4417L20P1-X2 for €12.90 ([BB](https://www.berrybase.de/en/act-motor-nema17-stepper-motor-17hs4417l20p1-x2-1.80-step-angle-0.4-nm-holding-torque-1.7a)), stock "1 piece"; buying there saves no shipping, saving only approx. €3.80 for both.
@@ -136,5 +131,5 @@ No purchase needed. The 16 parts are printed in PETG from pos 25 (approx. 0.5 kg
 | P8 | [endstop-holder-x](../print/endstop-holder-x.stl) |
 | P9 | [endstop-holder-y](../print/endstop-holder-y.stl) |
 | P10 | [chain-mount-y](../print/chain-mount-y.stl) |
-| P11 | [yukon-mount](../print/yukon-mount.stl) |
+| P11 | [controller-mount](../print/controller-mount.stl) |
 

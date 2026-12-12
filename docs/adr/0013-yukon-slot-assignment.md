@@ -1,6 +1,6 @@
 # 13. Yukon slot assignment
 
-- Status: Accepted
+- Status: Superseded by [0024](0024-btt-skr-pico.md)
 - Date: 2026-12-10
 
 ## Context

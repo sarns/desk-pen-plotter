@@ -29,7 +29,7 @@ Not documented at the time. The first design state already used 2020 profile. Th
 
 - Profiles can be bought cut to size (total length 2.34 m).
 - Slots take hammer nuts, so parts can be placed anywhere (see [0020](0020-hammer-nuts.md)).
-- The rear and side profiles give space for motor mounts, idler blocks and the Yukon mount.
+- The rear and side profiles give space for motor mounts, idler blocks and the controller mount.
 
 ### Negative
 

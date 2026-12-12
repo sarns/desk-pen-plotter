@@ -1,6 +1,6 @@
 # 4. Pimoroni Yukon as electronic controller
 
-- Status: Accepted
+- Status: Superseded by [0024](0024-btt-skr-pico.md)
 - Date: 2026-12-10
 
 ## Context

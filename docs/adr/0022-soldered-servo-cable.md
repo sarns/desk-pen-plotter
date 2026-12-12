@@ -11,7 +11,7 @@ The MG90S servo has a 25 cm lead. The servo sits on the pen carriage. The lead r
 
 Cut the servo cable under the plate at the moving end of the X chain. Solder it to the wire (silicone cable 24 AWG) that runs through the chains. Put the joint outside the chain and insulate it with heat shrink.
 
-At the Yukon the cable ends in 3 Dupont sockets on the 3-pin header of the Regulated module. With the two endstop pairs this makes 7 Dupont sockets at the Yukon. The servo line is cut to 1.7 m.
+At the Yukon the cable ends in 3 Dupont sockets on the 3-pin header of the Regulated module. With the two endstop pairs this makes 7 Dupont sockets at the Yukon. Since [0024](0024-btt-skr-pico.md) (SKR Pico) the cable ends in a 3-pole JST-XH plug on the SERVOS connector instead. The servo line is cut to 1.7 m.
 
 ## Alternatives considered
 

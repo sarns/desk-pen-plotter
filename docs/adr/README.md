@@ -19,7 +19,7 @@ This folder holds the Architecture Decision Records (ADRs) of the pen plotter. A
 |---|---|---|
 | [0002](0002-corexy-a3-plotter.md) | CoreXY pen plotter in A3 format | Accepted |
 | [0003](0003-belt-drive-linear-rails.md) | Belt drive and linear rails | Accepted |
-| [0004](0004-pimoroni-yukon.md) | Pimoroni Yukon as electronic controller | Accepted |
+| [0004](0004-pimoroni-yukon.md) | Pimoroni Yukon as electronic controller | Superseded by [0024](0024-btt-skr-pico.md) |
 | [0005](0005-aluminium-extrusion-frame.md) | Aluminium frame from standard 2020 extrusion | Accepted |
 | [0006](0006-3d-printable-parts.md) | Custom parts are 3D-printable | Accepted |
 
@@ -33,7 +33,7 @@ This folder holds the Architecture Decision Records (ADRs) of the pen plotter. A
 | [0010](0010-endstops-nc-x-left-y-rear.md) | Normally-closed endstops, X left and Y rear | Accepted (switch model changed by [0019](0019-kw4-endstop-switch.md)) |
 | [0011](0011-drag-chains.md) | Cable routing in two 7 x 7 mm drag chains | Accepted |
 | [0012](0012-corner-bridges.md) | Corner bridges above the rear corner idlers | Accepted |
-| [0013](0013-yukon-slot-assignment.md) | Yukon slot assignment | Accepted |
+| [0013](0013-yukon-slot-assignment.md) | Yukon slot assignment | Superseded by [0024](0024-btt-skr-pico.md) |
 | [0014](0014-c-shaped-gantry-plates.md) | C-shaped gantry plates instead of four separate plates | Accepted |
 | [0015](0015-idler-block-anti-rotation.md) | Anti-rotation of the front idler blocks | Accepted |
 | [0016](0016-steel-pins-from-below.md) | Pen-holder steel pins pressed in from below | Accepted |
@@ -43,4 +43,5 @@ This folder holds the Architecture Decision Records (ADRs) of the pen plotter. A
 | [0020](0020-hammer-nuts.md) | Slot-6 hammer nuts instead of sliding T-nuts | Accepted |
 | [0021](0021-din912-screw-lengths.md) | DIN 912 cap screws and screw length in slot 6 | Accepted |
 | [0022](0022-soldered-servo-cable.md) | Servo cable soldered instead of extension lead | Accepted |
-| [0023](0023-yukon-mount-no-dc-jack.md) | Yukon mount without panel DC jack | Accepted |
+| [0023](0023-yukon-mount-no-dc-jack.md) | Yukon mount without panel DC jack | Accepted, amended by [0024](0024-btt-skr-pico.md) |
+| [0024](0024-btt-skr-pico.md) | BTT SKR Pico V1.0 as controller | Accepted |

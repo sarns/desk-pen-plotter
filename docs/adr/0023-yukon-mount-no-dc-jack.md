@@ -1,6 +1,6 @@
 # 23. Yukon mount without panel DC jack
 
-- Status: Accepted
+- Status: Accepted, amended by [0024](0024-btt-skr-pico.md)
 - Date: 2026-12-10
 
 ## Context
@@ -22,6 +22,10 @@ Before plugging in, measure the polarity. The centre pin of a 5.5 × 2.1 plug is
 ## Update 2026-12-11
 
 The free-hanging DC coupler is dropped as well. The DC plug of the power supply is cut off and its lead is soldered straight to the XT30 lead. Measure the polarity before cutting. The BOM position (formerly pos 39) is removed.
+
+## Update 2026-12-12
+
+The Yukon is replaced by the BTT SKR Pico ([0024](0024-btt-skr-pico.md)). The mount stays, now as the controller mount (`controller-mount.stl`): standoffs Ø 6 mm on the 58 × 49 mm hole pattern of the SKR Pico, base plate 6 mm deeper (y up to 547), window 44 × 53 mm. There is no XT30 any more: the power supply lead gets wire end ferrules and goes into the POWER screw terminal of the board. Measure the polarity before connecting.
 
 ## Alternatives considered
 

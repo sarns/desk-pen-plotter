@@ -1,13 +1,13 @@
 # Wiring
 
-State: 2026-12-10. Nothing here has been built or tested. All lengths are calculated from CAD coordinates and must be re-measured on the real build. Prices come from the linked shop pages of 2026-12-10 (status "read") or are "estimated"; "not checked" means the information was not found on the page.
+State: 2026-12-12 (controller changed from the Pimoroni Yukon to the BTT SKR Pico, [ADR 0024](adr/0024-btt-skr-pico.md)). Nothing here has been built or tested. All lengths are calculated from CAD coordinates and must be re-measured on the real build. Prices come from the linked shop pages of 2026-12-10 (status "read") or are "estimated"; "not checked" means the information was not found on the page.
 
-Related: slot assignment in [ADR 0013](adr/0013-yukon-slot-assignment.md), drag chains in [ADR 0011](adr/0011-drag-chains.md), soldered servo cable in [ADR 0022](adr/0022-soldered-servo-cable.md), firmware setup in [../firmware/README.md](../firmware/README.md). Quantities and prices of record are in [bom.md](bom.md).
+Related: controller and connector assignment in [ADR 0024](adr/0024-btt-skr-pico.md), drag chains in [ADR 0011](adr/0011-drag-chains.md), soldered servo cable in [ADR 0022](adr/0022-soldered-servo-cable.md), firmware setup in [../firmware/README.md](../firmware/README.md). Quantities and prices of record are in [bom.md](bom.md).
 
 ## Assumptions
 
-- **Yukon:** `yukon-mount` behind the rear profile, x -110…-10, y 458.5…541, board at z = 16. Which side the module connectors face is not checked. For this, each cable includes a **Yukon zone of 100 mm** from the profile edge (path to the terminal, service length for pulling out the modules).
-- **Power supply:** no socket. The DC plug of the power supply is cut off and its lead is soldered straight to the XT30 lead behind the Yukon mount.
+- **Controller:** BTT SKR Pico on `controller-mount` behind the rear profile, x -110…-10, y 458.5…547, board underside at z = 16. Motor connectors X and Y point to the rear (y ≈ 548, x -83…-57), the endstop row points to the frame (y ≈ 484, X-STOP x -78…-68, Y-STOP x -67…-57), POWER, USB-C and SERVOS point right (x ≈ -18). Each cable keeps a **controller zone of 100 mm** from the profile edge as path to the connector and service length.
+- **Power supply:** no socket. The DC plug of the power supply is cut off and its lead gets wire end ferrules and goes into the POWER screw terminal of the SKR Pico.
 - **Motor mounts:** they occupy the back of the rear profile at x < -205 and x > 205 (6 mm flange wall, y 460…466, down to the table, two triangular ribs). Below the motors (bottom edge z = 11 or 16) it is free; the ribs reach down only to y ≈ 472.
 - **Frame:** side profiles run the full length (y 0…460). The back of the rear profile is at y = 460, slot centre z = 10. A 2020 profile has exactly one slot per side. The underside rests on the table and is not usable.
 - **Cable diameter:** silicone wire 24 AWG (0.2 mm²), outer Ø approx. 1.4 mm (typically 1.2 to 1.6 mm, not checked).
@@ -18,12 +18,12 @@ Related: slot assignment in [ADR 0013](adr/0013-yukon-slot-assignment.md), drag 
 
 | Signal | From | To | Route (sections in mm) | Length with reserve | Cores / cross-section | Connector |
 |---|---|---|---|---|---|---|
-| Motor A | Motor A (rear left) | Yukon slot 1 | Motor to first clip 60 + back side x -215 to -60: 165 + Yukon zone 100 = 325 | 358, **cut to 400 mm** | 4 × 24 AWG (0.2 mm²), 2 twisted pairs | Motor: unclear (see below); Yukon: wire end ferrules in screw terminals |
-| Motor B | Motor B (rear right) | Yukon slot 2 | Motor to back side 70 + back side x 230 to -60: 290 + Yukon zone 100 = 460 | 506, **cut to 550 mm** | 4 × 24 AWG, 2 pairs | as motor A |
-| Servo MG90S | Carriage (solder joint at the X chain end) | Yukon slot 3, output 1 | X chain 340 + gantry to the left 275 + transition 40 + Y chain 295 + bracket to slot 30 + left slot 253 + back side 190 + Yukon zone 100 = 1523 | 1675, **cut to 1.7 m** | 3 × 24 AWG | Carriage: soldered to the servo cable; Yukon: 3 Dupont sockets on the 3-pin header |
-| Endstop X | Switch on the gantry, left | Yukon slot 5, connector 1 | Switch to Y chain end 60 + Y chain 295 + 30 + left slot 253 + back side 190 + Yukon zone 100 = 928 | 1021, **cut to 1.05 m** | 2 × 24 AWG, twisted | Switch: soldered; Yukon: 2 Dupont sockets (signal, GND) |
-| Endstop Y | Switch on the rear profile (x -225…-205) | Yukon slot 5, connector 3 | Switch to slot 46 + service length 30 + back side x -215 to -60: 155 + Yukon zone 100 = 331 | 364, **cut to 400 mm** | 2 × 24 AWG, twisted | as X |
-| 12 V | Power supply, Yukon | Yukon XT30 | Power supply cable approx. 1.5 m (pos 13, per the page) to the solder joint; joint to Yukon approx. 100 + 50 reserve | **at least 150 mm** XT30 lead | XT30 with leads (pos 32), length not checked | Power supply lead: soldered; Yukon: XT30 |
+| Motor A | Motor A (rear left) | SKR Pico X | Motor to first clip 60 + back side x -215 to -60: 165 + controller zone 100 = 325 | 358, **cut to 400 mm** | 4 × 24 AWG (0.2 mm²), 2 twisted pairs | Motor: unclear (see below); board: JST-XH 4-pole pigtail (pos 43), soldered |
+| Motor B | Motor B (rear right) | SKR Pico Y | Motor to back side 70 + back side x 230 to -60: 290 + controller zone 100 = 460 | 506, **cut to 550 mm** | 4 × 24 AWG, 2 pairs | as motor A |
+| Servo MG90S | Carriage (solder joint at the X chain end) | SKR Pico SERVOS | X chain 340 + gantry to the left 275 + transition 40 + Y chain 295 + bracket to slot 30 + left slot 253 + back side 190 + controller zone 100 = 1523 | 1675, **cut to 1.7 m** | 3 × 24 AWG | Carriage: soldered to the servo cable; board: JST-XH 3-pole pigtail, soldered |
+| Endstop X | Switch on the gantry, left | SKR Pico X-STOP | Switch to Y chain end 60 + Y chain 295 + 30 + left slot 253 + back side 190 + controller zone 100 = 928 | 1021, **cut to 1.05 m** | 2 × 24 AWG, twisted | Switch: soldered; board: JST-XH 3-pole pigtail, only IO4 and GND used |
+| Endstop Y | Switch on the rear profile (x -225…-205) | SKR Pico Y-STOP | Switch to slot 46 + service length 30 + back side x -215 to -60: 155 + controller zone 100 = 331 | 364, **cut to 400 mm** | 2 × 24 AWG, twisted | as X (IO3 and GND) |
+| 12 V | Power supply | SKR Pico POWER | Power supply cable approx. 1.5 m (pos 13, per the page) straight to the board | no extra cable | lead of the power supply | Board: wire end ferrules in the screw terminal |
 
 Motor cable according to the shop page (BOM pos 6): 4 leads, black A+, green A-, red B+, blue B-. **Cable length, connector type and cross-section are not stated** (the page refers to a datasheet). The BOM says "open cable ends"; that is not on the page. Therefore each motor is extended with its own lead up to the terminals. If the motor comes with a plug, the plug is cut off or the extension gets the matching mate. If the motor cable is longer than motor-to-first-clip, it is shortened there, not coiled. The joint is soldered and insulated with heat-shrink tubing. It sits at the motor clip and does not move.
 
@@ -50,11 +50,11 @@ Terms: **signal bundle** = servo (3 cores), endstop X (2), endstop Y (2). **Moto
 ### 2.3 Back of the rear profile (y = 460)
 
 9. **Two tracks** on the outer face, held by a printed clip (screw M5 × 10 into an M5 slot nut in the slot, cable outside): **lower track z ≈ 4 mm = signal bundle, upper track z ≈ 16 mm = motor bundle.** The 12 mm distance keeps motor and signal cables apart.
-10. Clips (spacing ≤ 100 mm): **x = -195, -150** (between left motor mount and Yukon mount) and **x = 50, 120, 190** (between Yukon mount and right motor mount). At x < -205 and x > 205 the flange wall of the motor mounts lies on the profile; at x -110…-10 the Yukon mount.
+10. Clips (spacing ≤ 100 mm): **x = -195, -150** (between left motor mount and controller mount) and **x = 50, 120, 190** (between controller mount and right motor mount). At x < -205 and x > 205 the flange wall of the motor mounts lies on the profile; at x -110…-10 the controller mount.
 11. Clips protrude at most 12 mm from the face (to y = 472, z ≤ 20). Belts (z ≥ 65) and motors are not touched.
-12. Motor A: the cable leaves the motor (exit at the housing, position not checked), runs under the motor together with the signal bundle (but not bundled with it) to the right out of the mount, approx. 60 mm to the clip at x = -195, then in the upper track to the Yukon.
-13. Motor B: the housing is at y 490.9…533.2, so 31 mm behind the back face. The cable runs under the motor to the left out of the mount (under the inner rib, y ≥ 474), approx. 70 mm to the clip at x = 195, then in the upper track to the left, up to the Yukon.
-14. At the Yukon mount (x -110 on the left, x -10 on the right) the tracks leave the back face towards the Yukon zone. The mount has cable tie slots in the base on both sides.
+12. Motor A: the cable leaves the motor (exit at the housing, position not checked), runs under the motor together with the signal bundle (but not bundled with it) to the right out of the mount, approx. 60 mm to the clip at x = -195, then in the upper track to the controller.
+13. Motor B: the housing is at y 490.9…533.2, so 31 mm behind the back face. The cable runs under the motor to the left out of the mount (under the inner rib, y ≥ 474), approx. 70 mm to the clip at x = 195, then in the upper track to the left, up to the controller.
+14. At the controller mount (x -110 on the left, x -10 on the right) the tracks leave the back face towards the controller zone. Motor cables go round the mount to the rear edge (connectors X and Y), the endstop cables go to the row facing the frame. The mount has cable tie slots in the base on both sides.
 
 ### 2.4 Y endstop
 
@@ -63,8 +63,8 @@ Terms: **signal bundle** = servo (3 cores), endstop X (2), endstop Y (2). **Moto
 
 ### 2.5 Power
 
-17. Cut the DC plug off the power supply lead (12 V / 3 A, cable approx. 1.5 m). **Find the polarity first:** with the supply plugged in, measure which core is plus with a multimeter (on 5.5 × 2.1 the centre pin is usually plus). Solder the cores to the leads of the XT30 cable and insulate with heat-shrink tubing. Secure the lead with a cable tie through a slot in the base of the Yukon mount as strain relief.
-18. Plug the XT30 connector into the Yukon socket (reverse-polarity protected).
+17. Cut the DC plug off the power supply lead (12 V / 3 A, cable approx. 1.5 m). **Find the polarity first:** with the supply plugged in, measure which core is plus with a multimeter (on 5.5 × 2.1 the centre pin is usually plus). Crimp wire end ferrules on both cores. Secure the lead with a cable tie through a slot in the base of the controller mount as strain relief.
+18. Clamp plus to **12/24V** and minus to **GND** of the POWER terminal (labels as printed on the board, see the image in section 5). The board's input is fused, but a reverse polarity protection is not documented: measure again before switching on.
 
 ## 3. Chain fill
 
@@ -81,29 +81,35 @@ Both fit with a large margin. A flat ribbon cable (3.5 × 1.2 mm, the assumption
 
 - **Chain ends:** one cable tie 200 × 2.5 around the bundle at each chain end, 20 to 25 mm before the first chain link, fastened to the plate or the holder. Behind the tie the bundle must still be able to run freely over at least R 18. The conductors lie in the chain with some slack; they must not tighten when the chain is stretched.
 - **Fixed cables:** bending radius ≥ 5 × Ø (8 mm), in the model ≥ 10 mm.
-- **At the Yukon:** wire end ferrules on all motor conductors (screw terminals). Strain-relieve the bundle with a cable tie to the mount 20 mm before the terminals (hole or eyelet in the Yukon mount, not yet in CAD).
+- **At the controller:** JST-XH plugs on motors, switches and servo, ferrules on the power lead. Strain-relieve each bundle with a cable tie through the slots in the mount base 20 to 30 mm before the connectors, so that no pull reaches the plugs.
 - **Motor cables:** one twisted pair per coil (black + green, red + blue), lay approx. 20 mm. Both motors in the upper track, separated from the signals (12 mm distance).
 - **Switch signals:** signal and GND twisted, together over the whole length. The servo signal (PWM, 50 Hz) may run in the same chain. Cross motor cables only at right angles.
 - **Normally-closed circuit:** a broken cable counts as triggered and the firmware aborts. A loose contact in the cable shows up as an `M119` error.
 - **Servo:** 3 × 24 AWG at 1.9 m (with servo) have approx. 0.3 Ω loop resistance per lead. At stall current (approx. 0.7 A) about 0.2 V drops there, uncritical for the pen. A 470 µF capacitor at the servo is possible if it twitches (not checked).
 
-## 5. Yukon pinout
+## 5. SKR Pico connections
 
-Matches [`firmware/src/config.py`](../firmware/src/config.py); see also [ADR 0013](adr/0013-yukon-slot-assignment.md).
+See [ADR 0024](adr/0024-btt-skr-pico.md). Pin names as printed in the [BTT pin diagram](https://github.com/bigtreetech/SKR-Pico/tree/master/Hardware). The firmware in [`../firmware/`](../firmware/) still targets the Yukon and is ported later.
 
-| Slot | Module | Connector | Cable |
-|---|---|---|---|
-| 1 | Dual Motor / Bipolar Stepper (`SLOT_MOTOR_A`) | Output 1: black (A+), green (A-); output 2: red (B+), blue (B-) | Motor A |
-| 2 | Dual Motor / Bipolar Stepper (`SLOT_MOTOR_B`) | as slot 1 | Motor B |
-| 3 | Quad Servo Regulated (`SLOT_SERVO`) | Output 1 (3-pin: signal, V+ 5 V, GND) | Servo |
-| 5 | Quad Servo Direct (`SLOT_SWITCHES`) | Connector 1 (`SWITCH_X = 0`): signal and GND; connector 3 (`SWITCH_Y = 2`): signal and GND | Endstops X, Y |
-| 4, 6 | free | | |
-| XT30 | Power | Plus and minus as printed | 12 V |
+![SKR Pico connections](images/skr-pico-connections.png)
 
-- **Direct module:** connect only signal and GND, **never the middle pin** (it carries 12 V and would destroy the input). Therefore use two single Dupont sockets instead of a 3-pole connector and leave the middle position empty. The order signal / V+ / GND on the module board is not checked; read the print before plugging in and check with a multimeter against the XT30 ground.
-- **Switches:** normally closed (NC), use contacts **C and NC** on the microswitch. The KW4-3Z-3 has three solder lugs (C, NO, NC); solder the wire to C and NC and secure with heat-shrink tubing. See [ADR 0019](adr/0019-kw4-endstop-switch.md).
-- **Servo:** brown/black wire to GND, red to V+, orange/yellow to signal. The 5 V come from the regulator of the servo module.
-- **Motor coil assignment:** according to the shop page the pairs black/green and red/blue are coil A and B. Check with a multimeter first (approx. 1.5 Ω per coil). If the direction of rotation is wrong, do not swap the terminals; change `DIRECTION_A/B` in `config.py` instead.
+| No. | Board connector | Connected | Plug | Wires |
+|---|---|---|---|---|
+| 1 | X (driver X, step gpio11, dir gpio10, enable gpio12) | Motor A, rear left | JST-XH 4-pole | 2B blue, 1B green, 1A black, 2A red |
+| 2 | Y (driver Y, step gpio6, dir gpio5, enable gpio7) | Motor B, rear right | JST-XH 4-pole | as X |
+| 3 | X-STOP (gpio4, GND, 5V) | Endstop X | JST-XH 3-pole | switch C and NC on gpio4 and GND, 5V empty |
+| 4 | Y-STOP (gpio3, GND, 5V) | Endstop Y | JST-XH 3-pole | as X-STOP |
+| 5 | SERVOS (gpio29, 5V, GND) | Servo MG90S | JST-XH 3-pole | orange/yellow signal, red 5V, brown/black GND |
+| 6 | POWER (12/24V, GND) | Power supply 12 V / 3 A | screw terminal | ferrules |
+| 7 | USB-C | PC | USB-C cable | |
+| 8 | X-DIAG, Y-DIAG jumpers | remove | | |
+
+- **Motor coil assignment:** a 4-pole motor connector carries coil 1 on the middle pins (1B, 1A) and coil 2 on the outer pins (2B, 2A). According to the shop page black/green and red/blue are the two coils. Check with a multimeter first (approx. 1.5 Ω per coil) and keep each coil on its own pair of pins. The direction of rotation is set in the firmware later, not by swapping wires.
+- **Switches:** normally closed (NC), use contacts **C and NC** on the microswitch ([ADR 0019](adr/0019-kw4-endstop-switch.md)). Solder them to the signal and GND wires of the pigtail; cut the 5V wire off short and insulate it.
+- **DIAG jumpers:** the jumpers under the drivers connect the TMC2209 DIAG outputs to the endstop pins for sensorless homing. With real switches they must be removed, at least for X and Y.
+- **Servo:** the 5 V come from the regulator on the board. Its current rating is not checked (MG90S stall current approx. 0.7 A).
+- **Driver current:** set later in the firmware over UART. BTT recommends a fan on the drivers above 0.8 A; the old Yukon setting was 1.14 A.
+- **Pigtails:** colours of bought JST-XH pigtails vary. Mark pin 1 on the housing and check the order against the table before soldering.
 
 ## 6. Diagram (top view, not to scale)
 
@@ -112,7 +118,7 @@ Matches [`firmware/src/config.py`](../firmware/src/config.py); see also [ADR 001
         Motor A                                     Motor B
        [######]                                    [######]
           |                                           |
-   y=460  +--[Clip]---[Clip]---[Clip]=====[Yukon]=====[Clip]--[Clip]--[Clip]--[Clip]
+   y=460  +--[Clip]---[Clip]---[Clip]=====[SKR Pico]==[Clip]--[Clip]--[Clip]--[Clip]
           |   x-215   x-150   x-75       Zone 100       x0     x75    x150   x225
           |   (upper track z16 = motors,  lower track z4 = signals)
           |   [Y switch] x -225..-205, y 427..440 (cable to the rear over the top edge)
@@ -135,41 +141,39 @@ Matches [`firmware/src/config.py`](../firmware/src/config.py); see also [ADR 001
           v y=0
 ```
 
-Servo and X switch: carriage, X chain, gantry to the left, Y chain, left slot, back side, Yukon. The Y switch and the motors reach the back side directly.
+Servo and X switch: carriage, X chain, gantry to the left, Y chain, left slot, back side, controller. The Y switch and the motors reach the back side directly.
 
 ## 7. Material for the BOM
 
-**Replaces pos 17** (wire, heat-shrink tubing, cable ties, motor cable extension, Dupont sockets; the DC panel socket is dropped). Line 17 is dropped; the following positions take its place. The items are included in [bom.md](bom.md) (pos 34, 36-38, 40, and the clip hammer nuts and M5 × 10 screws inside pos 30 and 42). The table below is the cabling-only view with its own sums.
+**Replaces pos 17** (wire, heat-shrink tubing, cable ties, motor cable extension, plugs; the DC panel socket is dropped). Line 17 is dropped; the following positions take its place. The items are included in [bom.md](bom.md) (pos 34, 37, 38, 40, 43, and the clip hammer nuts and M5 × 10 screws inside pos 30 and 42). The table below is the cabling-only view with its own sums.
 
 | Part | Specification | Qty | Price € | Sum € | Shop link | Status |
 |---|---|---|---|---|---|---|
 | Silicone wire 24 AWG, 1 m, black + red (RBS15722) | Two-core for motors, servo, both switches; cutting plan: 4 pieces of 2 m | 8 (1 m each) | 1.21 | 9.68 | [RB](https://www.roboter-bausatz.de/p/1-meter-silikonkabel-24-awg-flexibel-schwarz-rot) | read (tier 5-19) |
-| 40 pin Dupont cable female-female 10 cm (RBS10525) | 7 sockets at the Yukon: switches (signal, GND each for X and Y) and servo (3), cut through | 1 | 1.60 | 1.60 | [RB](https://www.roboter-bausatz.de/p/40-pin-jumper-kabel-buchse-buchse-10-cm) | read |
+| JST-XH 2.54 pigtails, 4-pole × 2 + 3-pole × 3 + 2 spare (BOM pos 43) | Plugs at the SKR Pico: motors, switches, servo | 7 | approx. 1.20 | 8.40 | | estimated |
 | Heat-shrink tubing assortment 8 × 1 m, 2 to 12 mm (RBS12223) | Solder joints, motor extension, servo | 1 | 2.59 | 2.59 | [RB](https://www.roboter-bausatz.de/p/8x-1m-schrumpfschlauch-sortiment-2mm-12mm) | read |
-| Cable ties 200 × 2.5 mm, clear, 100 pieces | Gantry, strain relief, Yukon | 1 | 1.10 | 1.10 | [BB](https://www.berrybase.de/en/kabelbinder-uv-bestaendig-nylon-100-stueck/color-clear/masse-200x2-5mm) | read |
+| Cable ties 200 × 2.5 mm, clear, 100 pieces | Gantry, strain relief, controller | 1 | 1.10 | 1.10 | [BB](https://www.berrybase.de/en/kabelbinder-uv-bestaendig-nylon-100-stueck/color-clear/masse-200x2-5mm) | read |
 | Hammer nut M5, slot 6 | Cable clips (8 + 2 spare) | 10 | 0.20 | 2.00 | [RB](https://www.roboter-bausatz.de/p/m5-hammermutter-t-schlitz-nut-6) | read |
 | Screw M5 × 10 | Cable clips; pos 20 has no spare | 10 | approx. 0.11 | 1.10 | | estimated |
-| Wire end ferrules 0.25 mm², assortment | Screw terminals on the motor module | 1 | 3.00 | 3.00 | | estimated |
+| Wire end ferrules, assortment | Power lead in the POWER screw terminal | 1 | 3.00 | 3.00 | | estimated |
 | Cable clip slot 6 (two tracks) | **Printed part**, not yet modelled, leftover PETG | 10 | 0 | 0 | | |
-| **Sum** | | | | **21.07** | | read 16.97 + estimated 4.10 |
+| **Sum** | | | | **27.87** | | read 15.37 + estimated 12.50 |
 
-Compared with the flat estimate for pos 17 (€9.00 estimated), the list rises by approx. €12; the total is in [bom.md](bom.md). Shipping does not change: RB is over €99, and BB is ordered anyway.
+The total is in [bom.md](bom.md). Shipping does not change: RB is over €99, and BB is ordered anyway.
 
 Not in the sum:
 - **Drag chain pos 26:** [RB 7 × 7 mm, 1 m](https://www.roboter-bausatz.de/p/1-meter-schleppkette-zur-kabelfuehrung-7x7mm) is listed today at €5.49 ("from"); the BOM uses €6.00 estimated. The bending radius is **not stated** there, so R 18 is unchecked.
-- **XT30 cable pos 32:** price and lead length not checked today (the search page showed no articles).
-- **If needed:** if the XT30 leads are shorter than 150 mm, [silicone wire 18 AWG black + red, 1 m](https://www.roboter-bausatz.de/c/kabel/aderleitungen/) for extension, €2.01 (read, "from").
 - **Tools:** soldering iron, side cutters and wire strippers are assumed.
 
 ## 8. Open points
 
-1. **Yukon:** position of the module connectors and of the XT30 socket on the board not checked; the Yukon zone of 100 mm per cable is an assumption.
+1. **Controller:** connector positions come from the BTT STEP model and pin diagram, not from a real board. The controller zone of 100 mm per cable is an assumption.
 2. **Rear left corner:** solved with the cable passage in the left motor mount (section 2.2, step 8). Check on the build whether 5 cores plus the motor cable fit comfortably under the motor.
-3. **Motor cable:** length, connector and cross-section not stated on the shop page. Measure on arrival and adjust the extension (motor A 400 mm, motor B 550 mm are the target up to the Yukon).
-4. **Cable clip and cable exit:** the slot-6 cable clip (two tracks, M5), the cable exit on `chain-mount-y` and an eyelet on `endstop-holder-y` are missing in the CAD model (the Yukon mount has cable tie slots). Whether commercial cable clips for slot 6 fit was not checked.
+3. **Motor cable:** length, connector and cross-section not stated on the shop page. Measure on arrival and adjust the extension (motor A 400 mm, motor B 550 mm are the target up to the controller). If the motors come with a JST-XH cable that is long enough, use it directly..
+4. **Cable clip and cable exit:** the slot-6 cable clip (two tracks, M5), the cable exit on `chain-mount-y` and an eyelet on `endstop-holder-y` are missing in the CAD model (the controller mount has cable tie slots). Whether commercial cable clips for slot 6 fit was not checked.
 5. **Metre goods:** whether "quantity 2" of the 1 m silicone wires is delivered as a continuous 2 m is not stated on the page. Otherwise there is no continuous piece for the servo (1.7 m) and switch X (1.05 m). Then use a 3-core metre cable, e.g. [connection cable 3 pin 22 AWG, 1 m (RBS15810)](https://www.roboter-bausatz.de/c/kabel/aderleitungen/), €0.79 (read), or ask the shop. Its flexibility for the chain is not checked.
-6. **Pin order** on the Direct and Regulated modules (signal / V+ / GND): check the print before the first plug-in.
-7. **Power supply lead:** measure the polarity before cutting off the plug and before connecting the Yukon.
+6. **Pin order** of the JST-XH pigtails: check against the board print before soldering.
+7. **Power supply lead:** measure the polarity before cutting off the plug and before connecting the controller.
 8. **Wire colours:** the wire exists only in black + red. The two motor pairs and the three servo cores must be marked with heat-shrink rings or stickers.
 9. **Servo reserve:** if the servo twitches, add an electrolytic capacitor at the servo (section 4).
 10. The lengths in the overview are plan values. Before cutting, lay the chain stretched and in the end position and measure with a string.

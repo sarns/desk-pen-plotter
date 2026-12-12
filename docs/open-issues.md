@@ -1,10 +1,10 @@
 # Open issues
 
-State: 2026-12-10. Nothing is built. Every item below is open.
+State: 2026-12-12. Nothing is built. Every item below is open.
 
 ## Time-critical
 
-- [ ] Pimoroni EU order deadline: 16.12.2026.
+- [ ] SKR Pico from tinytronics.nl (NL): check stock and delivery time before Christmas.
 - [ ] PETG filament (BOM pos 25) is currently not available. Find an alternative before printing.
 
 ## Frame
@@ -34,7 +34,12 @@ State: 2026-12-10. Nothing is built. Every item below is open.
 - [ ] Firmware is simulated on a PC only (homing, CoreXY, test square, travel limits).
 - [ ] Values marked `CHECK` in `config.py` must be set on the machine: motor direction, motor current, servo end positions.
 - [ ] Unknown whether `OkayStepper` can deliver the step rate of up to 3200 microsteps/s per motor without jerking.
-- [ ] Yukon model: it contains Big Motor and Proto modules instead of the stepper and servo modules. Height and position of the terminals of the real modules are not checked.
+- [ ] Firmware still targets the Pimoroni Yukon. Port to the SKR Pico: STEP/DIR stepper class (PIO), TMC2209 setup over UART (addresses X 0, Y 2), pins from [ADR 0024](./adr/0024-btt-skr-pico.md), start without buttons A/B.
+- [ ] Driver current: either a fan on the TMC2209 drivers (BTT: above 0.8 A) or run current approx. 0.8 A. Not decided.
+- [ ] 5 V regulator of the SKR Pico: current rating for the MG90S servo not checked (schematic `BTT SKR Pico V1.0-SCH.pdf`).
+- [ ] SKR Pico: remove the X-DIAG and Y-DIAG jumpers before connecting the endstops.
+- [ ] SKR Pico model: PCB in the STEP file is 0.62 mm thick, the real board probably 1.6 mm. Board hole Ø 2.7 (M2.5) taken from the model, not measured.
+- [ ] JST-XH pigtails (BOM pos 43): price and wire colours not read; pin order to be checked before soldering.
 - [ ] KW4-3Z-3 endstop: position of the mounting holes relative to the lever is not measured. The holder assumes holes centred in the housing ([ADR 0019](./adr/0019-kw4-endstop-switch.md)).
 
 ## Wiring and cable routing
@@ -47,6 +52,6 @@ State: 2026-12-10. Nothing is built. Every item below is open.
 ## BOM and ordering
 
 - [ ] Small parts from the last two CAD steps (BOM pos 26–30) are estimated only.
-- [ ] Total cost approx. €389, of which approx. €54 is estimated, about €89 over budget ([bom.md](./bom.md)). Pimoroni shipping from the UK is only visible at checkout (€10 assumed).
+- [ ] Total cost approx. €337, of which approx. €63 is estimated, about €37 over budget ([bom.md](./bom.md)). TinyTronics shipping €9.94 incl. VAT assumed.
 - [ ] The X rail must be at least approx. 484 mm long. A 450 mm rail is too short. The 500 mm rail is no longer available at roboter-bausatz.de, hence shop.bohrers.de.
 - [ ] Nothing has been ordered, printed or built.

@@ -13,7 +13,7 @@ State: 2026-12-10. Everything described here is modelled in CAD. Nothing is buil
 | Guides | Linear rails MGN12H (2 × 400 mm Y, 1 × 500 mm X) ([ADR 0003](./adr/0003-belt-drive-linear-rails.md)) |
 | Pen | Servo MG90S ([ADR 0009](./adr/0009-servo-pen-lift-springs.md)) |
 | Endstops | 2 pieces (X left, Y rear) for homing ([ADR 0010](./adr/0010-endstops-nc-x-left-y-rear.md)) |
-| Electronics | Pimoroni Yukon (RP2040, MicroPython), 2 stepper modules DRV8424P, servo module, input module ([ADR 0004](./adr/0004-pimoroni-yukon.md)) |
+| Electronics | BTT SKR Pico V1.0 (RP2040, 4 × TMC2209), servo and endstops on the board ([ADR 0024](./adr/0024-btt-skr-pico.md)) |
 | Printed parts | Own printer, bed of 220 mm or more |
 | Budget | up to approx. €300 (the current list is above it, see the [BOM](./bom.md)) |
 
@@ -99,26 +99,29 @@ In the model the parameter `servo` controls the lift: -20° pen down, +20° pen 
 
 ## Electronics
 
-Controller: [Pimoroni Yukon](https://shop.pimoroni.com/en-eu/products/yukon) with RP2040 and six module slots ([ADR 0004](./adr/0004-pimoroni-yukon.md)). The firmware is MicroPython with Pimoroni's Yukon library, plus our own files from [`firmware/src/`](../firmware/src/). Pimoroni built a plotter example with this library. Our firmware uses its stepper class `OkayStepper`, but computes CoreXY, lifts the pen with a servo and accepts G-code over USB.
+Controller: [BTT SKR Pico V1.0](https://github.com/bigtreetech/SKR-Pico) with RP2040 and four TMC2209 drivers in UART mode ([ADR 0024](./adr/0024-btt-skr-pico.md)). It replaces the Pimoroni Yukon with its modules ([ADR 0004](./adr/0004-pimoroni-yukon.md), superseded). The firmware in [`firmware/`](../firmware/) still targets the Yukon; it gets a new hardware layer for the SKR Pico later (STEP/DIR pulses, TMC2209 over UART, new pins).
 
-| Slot | Module | Connected |
-|---|---|---|
-| 1 | Dual Motor / Bipolar Stepper (DRV8424P) | motor A, rear left |
-| 2 | Dual Motor / Bipolar Stepper (DRV8424P) | motor B, rear right |
-| 3 | Quad Servo Regulated (5 V) | servo MG90S |
-| 5 | Quad Servo Direct, used only as inputs | endstops X and Y |
-| 4, 6 | free | |
+| Board connector | Connected |
+|---|---|
+| X (driver X) | motor A, rear left |
+| Y (driver Y) | motor B, rear right |
+| X-STOP (gpio4) | endstop X |
+| Y-STOP (gpio3) | endstop Y |
+| SERVOS (gpio29, 5 V) | servo MG90S |
+| POWER (screw terminal) | power supply 12 V / 3 A |
+| USB-C | PC |
+| Z1, Z2, E, other inputs | free |
 
-- **Slots:** steppers run on the PWM hardware. Slots 1 and 5 share PWM channels, and so do 2 and 6. So the motor modules go in 1 and 2 ([ADR 0013](./adr/0013-yukon-slot-assignment.md)).
-- **Power:** power supply 12 V / 3 A to the Yukon (allowed 5 to 17 V). The DC plug of the power supply is cut off and its lead is soldered to the XT30 lead. A cable tie on the Yukon mount serves as strain relief. There is no socket ([ADR 0023](./adr/0023-yukon-mount-no-dc-jack.md)). One module delivers 1.6 A continuous per coil, the motors are rated 1.7 A. The current limit is set to 1.14 A.
-- **Endstops:** connect only signal and GND on the Direct module. The middle pin carries the 12 V of the power supply.
-- **Operation:** button B runs homing, button A draws the file `drawing.gcode` from the Yukon, BOOT stops. From the PC, `firmware/tools/send.py` sends a G-code file line by line.
-- **Limits:** no look-ahead over several lines (each line starts and ends at 20 mm/s, straight runs up to 40 mm/s), 0.025 mm resolution, step pulses come from MicroPython timers. This should do for a pen plotter, but it is not tested.
-- Size of the Yukon: 84 × 67 mm, four M2.5 holes, each 3 mm from the edge.
+- **Plugs:** motors, switches and servo plug in with JST-XH 2.54 housings (pre-crimped pigtails soldered to the wires). Pin details: [wiring.md](./wiring.md#5-skr-pico-connections).
+- **Power:** the board takes 12/24 V on a screw terminal. The DC plug of the power supply is cut off, the cores get ferrules. A cable tie on the controller mount serves as strain relief.
+- **Endstops:** normally closed between signal and GND; the 5 V pin of the connectors stays empty. Remove the DIAG jumpers of X and Y.
+- **Current:** set by the firmware over UART. BTT recommends a fan on the drivers above 0.8 A (the motors are rated 1.7 A).
+- **Operation:** the board has no user buttons; homing and drawing are started from the PC. Buttons could be added on free pins later.
+- Size of the SKR Pico: 85 × 56 mm, four holes Ø 2.7 on a 58 × 49 mm pattern, 3.5 mm from the left and the top edge (BTT size drawing and STEP model).
 
-![Yukon mount](./images/yukon-mount.png)
+![Controller mount with SKR Pico](./images/controller-mount.png)
 
-- **Yukon mount** (`yukon-mount.stl`): 4 mm base plate on the table behind the rear profile (x -110…-10, y 458.5…541). A vertical plate on the profile with 2 × M5 and a slot nut plus feather key in the outer slot. The board sits on four standoffs 12 mm high (self-tapping M2.5 × 8 in Ø 2.2), with a window in the base below it. The top of the modules is at z approx. 34, and the belts only run above it from z = 65. The Yukon model comes from GrabCAD ([Pimoroni Yukon with modules](https://grabcad.com/library/pimoroni-yukon-with-modules-1)) and is inserted as component `Yukon`. USB-C and XT30 point right, buttons A, B and BOOT point left. The modules in the GrabCAD model are Big Motor and Proto modules, not the stepper and servo modules used here. The footprint is the same. The mount is printed lying on the floor, without supports.
+- **Controller mount** (`controller-mount.stl`, until 2026-12-12 `yukon-mount.stl`): 4 mm base plate on the table behind the rear profile (x -110…-10, y 458.5…547). A vertical plate on the profile with 2 × M5 and a slot nut plus feather key in the outer slot. The board sits on four standoffs Ø 6 mm, 12 mm high (self-tapping M2.5 × 8 in Ø 2.2), at x -99 / -41 and y 491.5 / 540.5; the standoff diameter stays inside the 6 mm keep-out ring of the board holes, because parts sit on the underside of the board. Window 44 × 53 mm in the base. Four cable tie slots at y 505 and 520. The motor connectors point to the rear, the endstop row to the frame (approx. 18 mm free to the vertical plate for the plugs), POWER, USB-C and servo point right. The highest part of the board (screw terminals) is at z approx. 27; the belts run from z = 65. The board model is the STEP file from the BTT repository, inserted as component `SKR_Pico`. The mount is printed lying on the floor, without supports.
 - Wiring, cable lengths and pin assignment: [wiring.md](./wiring.md).
 
 ## Printed parts
@@ -137,9 +140,9 @@ Files are in [`print/`](../print/). The CAD model keeps the original German body
 | `endstop-holder-x.stl`, `endstop-holder-y.stl` | `Endschalterhalter_X`, `Endschalterhalter_Y` | holders for the micro switches |
 | `corner-bridge-left.stl`, `corner-bridge-right.stl` | `Eckbruecke_links`, `Eckbruecke_rechts` | upper support of the rear corner rollers |
 | `chain-mount-y.stl` | `Kettenhalter_Y` | fixed end of the Y drag chain at the left profile |
-| `yukon-mount.stl` | `Yukonhalter` | carrier for the Yukon behind the rear profile |
+| `controller-mount.stl` | `Yukonhalter` (old name kept in CAD) | carrier for the SKR Pico behind the rear profile |
 
-Proposal: PETG, 4 perimeters, 40 % infill. Motor mounts and the pen carriage (arm, servo block) need supports. Print the gantry plates lying on the web. Print the Yukon mount lying on its base, without supports.
+Proposal: PETG, 4 perimeters, 40 % infill. Motor mounts and the pen carriage (arm, servo block) need supports. Print the gantry plates lying on the web. Print the controller mount lying on its base, without supports.
 
 ### Gantry plates
 
@@ -234,16 +237,16 @@ Assembly order: first screw the motor mounts to the frame, then insert the motor
 | Screw M5 × 8 + slot nut M5 | `chain-mount-y` |
 | Screw M3 × 8 + nut | chain ends |
 
-### Yukon mount
+### Controller mount
 
 | Part | Where |
 |---|---|
-| Screw M5 × 10 + slot nut M5 | Yukon mount |
-| Screw M2.5 × 8, self-tapping | Yukon onto the standoffs |
+| Screw M5 × 10 + slot nut M5 | controller mount |
+| Screw M2.5 × 8, self-tapping | SKR Pico onto the standoffs |
 
 ## CAD files and parameters
 
-- `cad/yukon-pen-plotter.sc`: SolidCraft model ([ADR 0007](./adr/0007-solidcraft-single-source.md)). `cad/yukon-pen-plotter.step`: export for other CAD programs.
+- `cad/desk-pen-plotter.sc`: SolidCraft model ([ADR 0007](./adr/0007-solidcraft-single-source.md)). `cad/desk-pen-plotter.step`: export for other CAD programs. The SKR Pico model in it comes from [bigtreetech/SKR-Pico](https://github.com/bigtreetech/SKR-Pico) (`3D/BTT SKR Pico V1.0.step`); a local copy and the BTT PDFs live in `cad/skr-pico/`, which is gitignored.
 - **`gy`** moves the gantry in Y, **`cx`** moves the carriage in X. Belts follow. The pen centre is at y = `gy` - 40. Limits: `cx` -215 to 215, `gy` 75 to 407.
 - **`servo`** lifts the pen: -20° down, +20° up.
 - **Motion studies:** `Verfahrweg` drives once through all four corners of the travel area (as GIF: [travel.gif](./images/travel.gif)). `Stifthub` lifts and lowers the pen once ([pen-lift.gif](./images/pen-lift.gif)).
