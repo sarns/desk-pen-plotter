@@ -140,7 +140,7 @@ Files are in [`print/`](../print/). The CAD model keeps the original German body
 | `endstop-holder-x.stl`, `endstop-holder-y.stl` | `Endschalterhalter_X`, `Endschalterhalter_Y` | holders for the micro switches |
 | `corner-bridge-left.stl`, `corner-bridge-right.stl` | `Eckbruecke_links`, `Eckbruecke_rechts` | upper support of the rear corner rollers |
 | `chain-mount-y.stl` | `Kettenhalter_Y` | fixed end of the Y drag chain at the left profile |
-| `controller-mount.stl` | `Yukonhalter` (old name kept in CAD) | carrier for the SKR Pico behind the rear profile |
+| `controller-mount.stl` | `Controllerhalter` | carrier for the SKR Pico behind the rear profile |
 
 Proposal: PETG, 4 perimeters, 40 % infill. Motor mounts and the pen carriage (arm, servo block) need supports. Print the gantry plates lying on the web. Print the controller mount lying on its base, without supports.
 
