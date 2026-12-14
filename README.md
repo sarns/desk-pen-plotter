@@ -43,6 +43,10 @@ firmware/examples/     test-square.gcode
 
 - [Mechanical design](docs/design.md): frame, belts, pen carriage, electronics placement, printed parts, fasteners
 - [Bill of materials](docs/bom.md): quantities, shops, prices
+- [Assembly, step 1: aluminium frame](docs/assembly-frame.md): frame profiles and corner brackets
+- [Assembly, step 2: axes and drive](docs/assembly-axes.md): rails, motors, rollers and CoreXY belts
+- [Assembly, step 3: pen carriage](docs/assembly-pen.md): gantry, pen holder, servo and springs
+- [Assembly, step 4: electronics](docs/assembly-electronics.md): SKR Pico, wiring, switches and cable routing
 - [Exploded view](docs/exploded-overview.pdf): A3 drawing, labelled with BOM positions
 - [Wiring](docs/wiring.md): connections, cable lengths, pin assignment, [SKR Pico connection image](docs/images/skr-pico-connections.png)
 - [Verification](docs/verification.md): what was checked in CAD
@@ -56,5 +60,9 @@ Nothing is built yet, so this is the planned order:
 
 1. Print the parts in [print/](print/) (see [design.md](docs/design.md#printed-parts)).
 2. Order the parts from the [bill of materials](docs/bom.md). Note the open points in [open-issues.md](docs/open-issues.md).
-3. Assemble the frame and drive, then wire it as described in [wiring.md](docs/wiring.md).
+3. Assemble in this order:
+   1. [Aluminium frame](docs/assembly-frame.md)
+   2. [Axes and CoreXY drive](docs/assembly-axes.md)
+   3. [Pen carriage](docs/assembly-pen.md)
+   4. [Electronics](docs/assembly-electronics.md), using [wiring.md](docs/wiring.md)
 4. Install the firmware and commission the machine with [firmware/README.md](firmware/README.md). Note: the firmware still targets the Yukon and must be ported to the SKR Pico first.

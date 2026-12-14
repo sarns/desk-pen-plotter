@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+  <title id="title">Explosionszeichnung des 2020-Grundrahmens</title>
+  <desc id="desc">Isometrische schematische Darstellung mit vier Profilen, vier inneren Winkelverbindern und den Befestigungen der Rahmen-Ecken.</desc>
+  <defs>
+    <style>
+      text { font-family: "Segoe UI", Arial, sans-serif; fill: #202b36; }
+      .title { font-size: 27px; font-weight: 700; }
+      .sub { font-size: 15px; fill: #536271; }
+      .label { font-size: 16px; font-weight: 600; }
+      .small { font-size: 13px; fill: #485765; }
+      .profile-top { fill: #cbd6df; stroke: #485765; stroke-width: 2; }
+      .profile-side { fill: #93a6b5; stroke: #485765; stroke-width: 2; }
+      .profile-end { fill: #e4ebf0; stroke: #485765; stroke-width: 2; }
+      .bracket { fill: #f3c969; stroke: #765d1e; stroke-width: 2; }
+      .screw { stroke: #394957; stroke-width: 5; stroke-linecap: round; }
+      .nut { fill: #596c7a; stroke: #263746; stroke-width: 1.5; }
+      .leader { fill: none; stroke: #536271; stroke-width: 1.6; }
+      .dash { fill: none; stroke: #8998a4; stroke-width: 1.5; stroke-dasharray: 6 6; }
+      .tag { fill: #fff; stroke: #c5d0d8; stroke-width: 1.5; }
+      .corner-dot { fill: #e7aa2c; stroke: #765d1e; stroke-width: 1.5; }
+    </style>
+  </defs>
+  <rect width="1200" height="760" fill="#ffffff"/>
+  <text x="44" y="52" class="title">2020-Grundrahmen · Explosionsdarstellung</text>
+  <text x="44" y="79" class="sub">Schematisch, nicht maßstäblich · Außenmaß laut Design: 500 × 460 mm</text>
+
+  <!-- Four extrusion members, separated slightly at the corners for clarity. -->
+  <!-- Rear profile -->
+  <polygon class="profile-top" points="350,180 850,180 864,194 364,194"/>
+  <polygon class="profile-side" points="364,194 864,194 864,214 364,214"/>
+  <polygon class="profile-end" points="850,180 864,194 864,214 850,200"/>
+  <!-- Front profile -->
+  <polygon class="profile-top" points="170,385 670,385 684,399 184,399"/>
+  <polygon class="profile-side" points="184,399 684,399 684,419 184,419"/>
+  <polygon class="profile-end" points="670,385 684,399 684,419 670,405"/>
+  <!-- Left side profile -->
+  <polygon class="profile-top" points="335,205 349,219 183,385 169,371"/>
+  <polygon class="profile-side" points="349,219 183,385 183,405 349,239"/>
+  <polygon class="profile-end" points="335,205 349,219 349,239 335,225"/>
+  <!-- Right side profile -->
+  <polygon class="profile-top" points="865,205 879,219 713,385 699,371"/>
+  <polygon class="profile-side" points="879,219 713,385 713,405 879,239"/>
+  <polygon class="profile-end" points="865,205 879,219 879,239 865,225"/>
+
+  <!-- Inner-corner angle brackets, shown as simple L shapes -->
+  <path class="bracket" d="M351 242 L372 221 L383 232 L362 253 Z M362 253 L383 232 L394 243 L373 264 Z"/>
+  <path class="bracket" d="M821 222 L842 243 L831 254 L810 233 Z M810 233 L831 254 L820 265 L799 244 Z"/>
+  <path class="bracket" d="M195 354 L216 333 L227 344 L206 365 Z M206 365 L227 344 L238 355 L217 376 Z"/>
+  <path class="bracket" d="M666 333 L687 354 L676 365 L655 344 Z M655 344 L676 365 L665 376 L644 355 Z"/>
+
+  <!-- Exploded end-face screws, aligned with the side-profile end holes -->
+  <line class="dash" x1="322" y1="192" x2="351" y2="221"/>
+  <line class="screw" x1="295" y1="165" x2="319" y2="189"/>
+  <circle cx="291" cy="161" r="7" fill="#596c7a" stroke="#263746" stroke-width="2"/>
+  <line class="dash" x1="861" y1="192" x2="832" y2="221"/>
+  <line class="screw" x1="888" y1="165" x2="864" y2="189"/>
+  <circle cx="892" cy="161" r="7" fill="#596c7a" stroke="#263746" stroke-width="2"/>
+  <line class="dash" x1="171" y1="373" x2="201" y2="344"/>
+  <line class="screw" x1="143" y1="401" x2="167" y2="377"/>
+  <circle cx="139" cy="405" r="7" fill="#596c7a" stroke="#263746" stroke-width="2"/>
+  <line class="dash" x1="699" y1="373" x2="669" y2="344"/>
+  <line class="screw" x1="727" y1="401" x2="703" y2="377"/>
+  <circle cx="731" cy="405" r="7" fill="#596c7a" stroke="#263746" stroke-width="2"/>
+
+  <!-- Fastener pairs on one representative angle; the other corners match. -->
+  <circle class="nut" cx="373" cy="233" r="5"/>
+  <circle class="nut" cx="382" cy="242" r="5"/>
+  <line class="screw" x1="373" y1="216" x2="373" y2="228"/>
+  <line class="screw" x1="390" y1="242" x2="385" y2="242"/>
+  <circle class="corner-dot" cx="362" cy="243" r="4"/>
+  <circle class="corner-dot" cx="820" cy="243" r="4"/>
+  <circle class="corner-dot" cx="206" cy="354" r="4"/>
+  <circle class="corner-dot" cx="665" cy="354" r="4"/>
+
+  <!-- Labels and leaders -->
+  <path class="leader" d="M460 145 L500 180"/>
+  <rect class="tag" x="285" y="104" width="214" height="38" rx="6"/>
+  <text class="label" x="300" y="129">2 × Pos. 1 · Profil 460 mm</text>
+  <path class="leader" d="M487 451 L500 414"/>
+  <rect class="tag" x="394" y="452" width="225" height="38" rx="6"/>
+  <text class="label" x="409" y="477">2 × Pos. 1 · Profil 460 mm</text>
+
+  <path class="leader" d="M86 287 L171 305"/>
+  <rect class="tag" x="40" y="243" width="195" height="40" rx="6"/>
+  <text class="label" x="55" y="269">Pos. 21 · M5 × 30</text>
+  <text class="small" x="55" y="301">4 Stück für Rahmen-Ecken</text>
+
+  <path class="leader" d="M965 290 L840 250"/>
+  <rect class="tag" x="955" y="266" width="205" height="44" rx="6"/>
+  <text class="label" x="970" y="286">4 × Pos. 33</text>
+  <text class="small" x="970" y="302">Winkelverbinder innen</text>
+
+  <path class="leader" d="M972 364 L854 300"/>
+  <rect class="tag" x="955" y="342" width="205" height="54" rx="6"/>
+  <text class="label" x="970" y="362">je Winkel: 2 × M5 × 8</text>
+  <text class="small" x="970" y="381">+ 2 × M5-Hammermutter</text>
+  <text class="small" x="970" y="396">Pos. 33-Satz prüfen*</text>
+
+  <!-- Legend / scope notes -->
+  <rect x="40" y="535" width="1120" height="178" rx="10" fill="#f5f8fa" stroke="#cbd5dc" stroke-width="1.5"/>
+  <text x="64" y="570" class="label">Verbindungen laut Konstruktionsunterlagen</text>
+  <line x1="68" y1="600" x2="101" y2="600" class="screw"/>
+  <text x="115" y="605" class="small">Stirnverbindung: Schraube von außen durch Seitenprofil in M5-Gewinde im Vorder-/Rückprofil</text>
+  <rect x="68" y="625" width="24" height="16" class="bracket"/>
+  <text x="115" y="639" class="small">Winkel: je ein M5 × 8 mit Hammermutter in die innere Nut beider angrenzender Profile</text>
+  <text x="64" y="672" class="small">* BOM Pos. 33 zeigt laut Produktbild Schrauben und Hammermuttern im Satz, nennt aber keine Schraubenlänge.</text>
+  <text x="64" y="693" class="small">Pos. 30 rechnet die Winkel-Hammermuttern als im Satz enthalten; Pos. 21 M5 × 8 ist dort für den Y-Kettenhalter geführt.</text>
+  <text x="64" y="733" class="small">Keine Y-Schienen, Achsen, Controller oder nummerierten Druckteile P1–P11 abgebildet.</text>
+</svg>
