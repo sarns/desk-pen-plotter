@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img" aria-labelledby="title desc">
+  <title id="title">Montageübersicht der SKR-Pico-Elektronik</title>
+  <desc id="desc">Übersicht mit Controllerhalter, vier Abstandshaltern, Anschlusspositionen, Kabelwegen und Jumper-Hinweis.</desc>
+  <rect width="1200" height="800" fill="#f7f8fa"/>
+  <style>
+    .title{font-family:Arial,sans-serif;font-size:28px;font-weight:700;fill:#17233c}
+    .label{font-family:Arial,sans-serif;font-size:16px;fill:#17233c}
+    .small{font-family:Arial,sans-serif;font-size:13px;fill:#42526e}
+    .step{font-family:Arial,sans-serif;font-size:16px;font-weight:700;fill:#fff}
+    .box{fill:#fff;stroke:#7a8799;stroke-width:2}
+    .board{fill:#263d72;stroke:#17233c;stroke-width:3}
+  </style>
+
+  <text x="40" y="48" class="title">Elektronik-Montage am hinteren Profil</text>
+  <rect x="40" y="70" width="1120" height="52" rx="8" fill="#fff1d6" stroke="#d69e2e" stroke-width="2"/>
+  <text x="60" y="102" class="label" font-weight="700">ACHTUNG: Montage immer stromlos; Netzteil und USB abziehen. Vor Einschalten Polarität prüfen.</text>
+
+  <!-- frame and rear profile -->
+  <rect x="210" y="150" width="780" height="34" rx="4" fill="#9aa6b2" stroke="#4a5568" stroke-width="2"/>
+  <text x="220" y="172" class="small" fill="#fff">hinteres 2020-Profil</text>
+
+  <!-- controller mount -->
+  <rect x="390" y="184" width="420" height="230" rx="12" fill="#edf1f5" stroke="#68758a" stroke-width="3"/>
+  <text x="410" y="210" class="label" font-weight="700">1. Controllerhalter</text>
+  <text x="410" y="232" class="small">x −110…−10 · hinter dem Profil</text>
+
+  <!-- SKR board -->
+  <rect x="455" y="250" width="290" height="138" rx="8" class="board"/>
+  <text x="475" y="278" font-family="Arial" font-size="18" font-weight="700" fill="#fff">11 · BTT SKR Pico V1.0</text>
+  <text x="475" y="302" font-family="Arial" font-size="13" fill="#dfe8ff">85 × 56 mm · 58 × 49-mm-Lochbild</text>
+
+  <!-- standoffs -->
+  <g fill="#cfd7e6" stroke="#52627a" stroke-width="2">
+    <circle cx="490" cy="290" r="10"/><circle cx="710" cy="290" r="10"/>
+    <circle cx="490" cy="368" r="10"/><circle cx="710" cy="368" r="10"/>
+  </g>
+  <text x="475" y="412" class="small">2. vier Abstandshalter Ø 6 mm · M2.5×8</text>
+
+  <!-- board connectors -->
+  <g>
+    <rect x="370" y="270" width="70" height="34" rx="5" fill="#e6f2e8" stroke="#2f855a" stroke-width="2"/>
+    <text x="380" y="292" class="label" font-size="14">X</text>
+    <text x="380" y="255" class="small">Motor A</text>
+
+    <rect x="370" y="322" width="70" height="34" rx="5" fill="#e6f2e8" stroke="#2f855a" stroke-width="2"/>
+    <text x="380" y="344" class="label" font-size="14">Y</text>
+    <text x="380" y="377" class="small">Motor B</text>
+
+    <rect x="745" y="260" width="78" height="34" rx="5" fill="#fff4df" stroke="#d69e2e" stroke-width="2"/>
+    <text x="755" y="282" class="label" font-size="14">POWER</text>
+    <text x="833" y="282" class="small">13 · 12 V</text>
+
+    <rect x="745" y="312" width="78" height="34" rx="5" fill="#feecec" stroke="#c53030" stroke-width="2"/>
+    <text x="755" y="334" class="label" font-size="14">SERVOS</text>
+    <text x="833" y="334" class="small">14 · Servo</text>
+
+    <rect x="745" y="364" width="78" height="34" rx="5" fill="#edf3ff" stroke="#2b6cb0" stroke-width="2"/>
+    <text x="755" y="386" class="label" font-size="13">STOP X/Y</text>
+    <text x="833" y="386" class="small">15 · NC</text>
+  </g>
+
+  <!-- cable routes -->
+  <path d="M355 287 C300 287 280 250 280 210" fill="none" stroke="#2f855a" stroke-width="6"/>
+  <text x="210" y="204" class="small">Motor A · 400 mm</text>
+  <path d="M355 339 C300 339 280 360 280 430" fill="none" stroke="#2f855a" stroke-width="6"/>
+  <text x="210" y="444" class="small">Motor B · 550 mm</text>
+
+  <path d="M823 277 C880 277 915 260 960 220" fill="none" stroke="#d69e2e" stroke-width="6"/>
+  <text x="905" y="210" class="small">13 · plus 12/24V</text>
+  <text x="905" y="228" class="small">minus GND</text>
+
+  <path d="M823 329 C880 329 910 330 960 350" fill="none" stroke="#c53030" stroke-width="5"/>
+  <text x="835" y="456" class="small">14 · Servo: Signal / 5 V / GND</text>
+  <text x="835" y="474" class="small">X-Kette · Ziel 1.7 m · Pos. 34</text>
+
+  <path d="M823 381 C880 381 900 400 960 430" fill="none" stroke="#2b6cb0" stroke-width="5"/>
+  <text x="835" y="532" class="small">15 · X/Y-Schalter · C + NC</text>
+  <text x="835" y="550" class="small">5 V-Leitung entfernen und isolieren</text>
+
+  <!-- routing on rear side -->
+  <rect x="210" y="610" width="780" height="130" rx="10" class="box"/>
+  <text x="230" y="636" class="label" font-weight="700">8. Kabelrouting auf der Rückseite</text>
+  <line x1="230" x2="970" y1="655" y2="655" stroke="#b4bdc9" stroke-width="2"/>
+  <line x1="230" x2="970" y1="690" y2="690" stroke="#b4bdc9" stroke-width="2"/>
+  <text x="230" y="680" class="small" font-weight="700">obere Bahn z ≈ 16 mm · Motorbündel</text>
+  <text x="230" y="716" class="small" font-weight="700">untere Bahn z ≈ 4 mm · Servo-/Endschalter-Signale</text>
+  <text x="700" y="680" class="small">Pos. 34 · Silikonkabel</text>
+  <text x="700" y="716" class="small">Pos. 38 · Kabelbinder</text>
+
+  <!-- numbered steps -->
+  <g>
+    <circle cx="70" cy="180" r="22" fill="#263d72"/><text x="63" y="186" class="step">1</text>
+    <circle cx="70" cy="250" r="22" fill="#263d72"/><text x="63" y="256" class="step">2</text>
+    <circle cx="70" cy="320" r="22" fill="#263d72"/><text x="63" y="326" class="step">3</text>
+    <circle cx="70" cy="390" r="22" fill="#263d72"/><text x="63" y="396" class="step">4</text>
+  </g>
+  <text x="105" y="186" class="label">Halter befestigen</text>
+  <text x="105" y="256" class="label">Board aufsetzen</text>
+  <text x="105" y="326" class="label">40 · Aderendhülsen</text>
+  <text x="105" y="396" class="label">43 · JST-XH-Pigtails</text>
+
+  <!-- diag warning -->
+  <rect x="40" y="480" width="330" height="100" rx="8" fill="#ffe7e7" stroke="#c53030" stroke-width="3"/>
+  <text x="60" y="512" class="label" font-weight="700" fill="#9b2c2c">10. X-DIAG / Y-DIAG</text>
+  <text x="60" y="538" class="small" fill="#9b2c2c">Jumper stromlos entfernen.</text>
+  <text x="60" y="560" class="small" fill="#9b2c2c">Nicht für reale Endschalter stecken lassen.</text>
+
+  <!-- connector legend -->
+  <rect x="390" y="480" width="380" height="100" rx="8" fill="#fff" stroke="#7a8799" stroke-width="2"/>
+  <text x="410" y="506" class="label" font-weight="700">Pinübersicht</text>
+  <text x="410" y="532" class="small">Motor: 1B/1A · 2B/2A · vierpolig</text>
+  <text x="410" y="554" class="small">Endschalter: C + NC · GND · 5 V leer</text>
+  <text x="410" y="576" class="small">Servo: Signal · 5 V · GND</text>
+</svg>

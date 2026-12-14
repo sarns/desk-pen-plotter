@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="620" viewBox="0 0 960 620" role="img" aria-labelledby="title desc">
+  <title id="title">Explosionsansicht Montage Stiftschlitten</title>
+  <desc id="desc">Explodierte Darstellung von P3 Gantryhalter, P4 Gantryplatten, P1 Stiftschlitten, P2 Stifthalter, Federn, Stahlstiften, Servo, Horn und Stiftklemme.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#3b82f6"/>
+    </marker>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="4" dy="5" stdDeviation="4" flood-opacity=".18"/>
+    </filter>
+  </defs>
+
+  <rect width="960" height="620" fill="#f8fafc"/>
+  <text x="36" y="42" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#0f172a">Stiftschlitten – Explosionsansicht</text>
+  <text x="36" y="68" font-family="Arial, sans-serif" font-size="14" fill="#475569">Die Montage erfolgt von unten. Servokabel und Schleppketten sind nicht dargestellt.</text>
+
+  <!-- Gantry profile -->
+  <g filter="url(#shadow)">
+    <rect x="95" y="125" width="500" height="78" rx="5" fill="#94a3b8" stroke="#334155" stroke-width="3"/>
+    <rect x="95" y="125" width="500" height="16" rx="4" fill="#cbd5e1"/>
+    <g fill="#64748b">
+      <circle cx="145" cy="164" r="7"/><circle cx="205" cy="164" r="7"/><circle cx="265" cy="164" r="7"/>
+      <circle cx="325" cy="164" r="7"/><circle cx="385" cy="164" r="7"/><circle cx="445" cy="164" r="7"/>
+      <circle cx="505" cy="164" r="7"/><circle cx="565" cy="164" r="7"/>
+    </g>
+  </g>
+  <text x="345" y="112" text-anchor="middle" font-family="Arial" font-size="15" font-weight="700" fill="#0f172a">500-mm-Gantryprofil</text>
+
+  <!-- P4 plates -->
+  <g filter="url(#shadow)">
+    <path d="M118 203 L118 300 L170 300 L170 238 L228 238 L228 203 Z" fill="#f59e0b" stroke="#92400e" stroke-width="3"/>
+    <path d="M505 203 L505 300 L557 300 L557 238 L615 238 L615 203 Z" fill="#f59e0b" stroke="#92400e" stroke-width="3"/>
+  </g>
+  <text x="173" y="322" text-anchor="middle" font-family="Arial" font-size="16" font-weight="700" fill="#92400e">P4 links</text>
+  <text x="560" y="322" text-anchor="middle" font-family="Arial" font-size="16" font-weight="700" fill="#92400e">P4 rechts</text>
+  <text x="366" y="247" text-anchor="middle" font-family="Arial" font-size="13" fill="#475569">2 × M4 × 10 je Platte</text>
+
+  <!-- P3 brackets -->
+  <g filter="url(#shadow)">
+    <path d="M75 330 L75 390 L145 390 L145 346 L205 346 L205 330 Z" fill="#ea580c" stroke="#7c2d12" stroke-width="3"/>
+    <path d="M528 330 L528 390 L598 390 L598 346 L658 346 L658 330 Z" fill="#ea580c" stroke="#7c2d12" stroke-width="3"/>
+  </g>
+  <text x="140" y="412" text-anchor="middle" font-family="Arial" font-size="16" font-weight="700" fill="#9a3412">P3 links</text>
+  <text x="593" y="412" text-anchor="middle" font-family="Arial" font-size="16" font-weight="700" fill="#9a3412">P3 rechts</text>
+  <text x="366" y="373" text-anchor="middle" font-family="Arial" font-size="13" fill="#475569">je 2 × M3 × 6 an Y-Schlitten</text>
+  <text x="366" y="392" text-anchor="middle" font-family="Arial" font-size="13" fill="#475569">je 2 × M5 × 6 + Hammermutter am Profil</text>
+
+  <!-- P1 carriage -->
+  <g filter="url(#shadow)">
+    <rect x="260" y="424" width="230" height="70" rx="7" fill="#fb923c" stroke="#9a3412" stroke-width="3"/>
+    <rect x="278" y="408" width="194" height="24" rx="4" fill="#fdba74" stroke="#9a3412" stroke-width="2"/>
+    <g fill="#475569">
+      <circle cx="290" cy="440" r="4"/><circle cx="460" cy="440" r="4"/><circle cx="290" cy="478" r="4"/><circle cx="460" cy="478" r="4"/>
+    </g>
+  </g>
+  <text x="375" y="513" text-anchor="middle" font-family="Arial" font-size="16" font-weight="700" fill="#9a3412">P1 Stiftschlitten</text>
+
+  <!-- P1 to P2 vertical exploded arrows -->
+  <path d="M375 508 L375 548" stroke="#3b82f6" stroke-width="3" stroke-dasharray="8 6" marker-end="url(#arrow)"/>
+  <path d="M520 454 L650 454" stroke="#3b82f6" stroke-width="3" stroke-dasharray="8 6" marker-end="url(#arrow)"/>
+
+  <!-- P2 holder -->
+  <g filter="url(#shadow)">
+    <rect x="680" y="396" width="135" height="112" rx="10" fill="#22c55e" stroke="#166534" stroke-width="3"/>
+    <path d="M710 396 L748 396 L748 468 L710 468 Z" fill="#86efac" stroke="#166534" stroke-width="2"/>
+    <circle cx="729" cy="492" r="12" fill="#fef08a" stroke="#ca8a04" stroke-width="2"/>
+  </g>
+  <text x="747" y="527" text-anchor="middle" font-family="Arial" font-size="16" font-weight="700" fill="#166534">P2 Stifthalter</text>
+
+  <!-- Pins and springs -->
+  <g>
+    <rect x="688" y="370" width="8" height="118" rx="4" fill="#64748b" stroke="#334155" stroke-width="1"/>
+    <rect x="804" y="370" width="8" height="118" rx="4" fill="#64748b" stroke="#334155" stroke-width="1"/>
+  </g>
+  <text x="747" y="354" text-anchor="middle" font-family="Arial" font-size="13" font-weight="700" fill="#334155">2 × Stahlstift Ø 3 × 45, von unten</text>
+  <g fill="none" stroke="#ef4444" stroke-width="4">
+    <path d="M680 410 q12 -10 24 0 t24 0"/>
+    <path d="M796 410 q12 -10 24 0 t24 0"/>
+  </g>
+  <text x="747" y="548" text-anchor="middle" font-family="Arial" font-size="13" fill="#b91c1c">2 × Feder 18 mm</text>
+
+  <!-- Servo and horn -->
+  <g filter="url(#shadow)">
+    <rect x="730" y="112" width="112" height="82" rx="8" fill="#3b82f6" stroke="#1e3a8a" stroke-width="3"/>
+    <circle cx="786" cy="153" r="26" fill="#93c5fd" stroke="#1e3a8a" stroke-width="3"/>
+  </g>
+  <text x="786" y="214" text-anchor="middle" font-family="Arial" font-size="16" font-weight="700" fill="#1d4ed8">Pos. 14 Servo</text>
+  <g>
+    <rect x="778" y="194" width="16" height="92" rx="8" fill="#cbd5e1" stroke="#334155" stroke-width="2"/>
+    <circle cx="786" cy="276" r="8" fill="#64748b"/>
+  </g>
+  <text x="890" y="271" text-anchor="middle" font-family="Arial" font-size="13" font-weight="700" fill="#334155">Servo-Horn</text>
+  <path d="M786 194 L786 300 L748 396" fill="none" stroke="#64748b" stroke-width="3" stroke-dasharray="6 5"/>
+  <text x="820" y="238" font-family="Arial" font-size="12" fill="#475569">Stift in P2-Nut</text>
+
+  <!-- Clamp and pen -->
+  <g>
+    <rect x="704" y="564" width="86" height="18" rx="5" fill="#e5e7eb" stroke="#475569" stroke-width="2"/>
+    <path d="M747 564 L747 584" stroke="#475569" stroke-width="8"/>
+  </g>
+  <text x="747" y="606" text-anchor="middle" font-family="Arial" font-size="13" fill="#334155">M4 × 16 Stiftklemme, Ø 8–12 mm</text>
+
+  <!-- P5 note -->
+  <rect x="40" y="535" width="190" height="52" rx="8" fill="#fff" stroke="#94a3b8" stroke-width="2"/>
+  <text x="135" y="557" text-anchor="middle" font-family="Arial" font-size="13" font-weight="700" fill="#334155">P5 Motorhalterungen</text>
+  <text x="135" y="577" text-anchor="middle" font-family="Arial" font-size="12" fill="#475569">nicht in dieser Baugruppe</text>
+
+  <g font-family="Arial" font-size="12" fill="#475569">
+    <text x="95" y="218">P4 links</text>
+    <text x="625" y="218">P4 rechts</text>
+  </g>
+</svg>

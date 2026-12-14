@@ -1,0 +1,86 @@
+# Montageachsen – Explosionsphasen
+
+Diese Anleitung ergänzt [design.md](design.md) und die [Stückliste](bom.md). Die Darstellung oben ist eine Richtdarstellung: Maße und Lage stimmen mit den Profilen, MGN-Schienen und CoreXY-Bahnen überein. Bei Abweichungen gelten die genannten Details aus `design.md`.
+
+![Explosionsphasen der Achsen](images/assembly-axes.svg)
+
+## Phase 1 – Motorhalter und Motoren
+
+**Rahmenabstützung:** Je Motorhalter P5 werden zwei 2020-Seiten-/Hinterschienen vorbereitet. P5 wird zuerst am Rahmen befestigt, danach wird Pos. 6 eingesetzt. Die Flanschschrauben der Motoren werden erst nach dem Einsetzen zugänglich.
+
+| Bauteil | Position / Menge | Befestigung |
+|---|---:|---|
+| Motorhalter links/rechts | P5, 2 Stück | M5 × 12 senkkopf in Stirnfläche; M5 × 10 senkkopf in hintere Nut |
+| NEMA17 | Pos. 6, 2 Stück | M3 × 8 senkkopf |
+| GT2-Riemenscheibe | Pos. 8, 2 Stück | 20T / 5-mm-Bohrung auf Motorwelle, Wellenzapfen festsetzen |
+| Hintere Umlenkrolle | Pos. 9, je Motorseite passend | M5-Achse durch Eckbrücke in Gewindeeinsatz/Motorhalter |
+| Eckbrücken | P7, 2 Stück | M3 × 10 + Gewindeeinsatz M3 am Fuß zum Motorhalter |
+
+Der linke Motorhalter trägt die Rolle für Riemen B; der rechte Motorhalter trägt die Rolle für Riemen A. In beide Profilbefestigungen gehören M5-Hammermuttern. Die M5 × 12-Schraube greift in die Stirnfläche der Seitenprofile ein; nicht länger wählen.
+
+## Phase 2 – Y-Schienen und vordere Umlenkung
+
+| Bauteil | Position / Menge | Befestigung |
+|---|---:|---|
+| MGN12H Y-Schienen | Pos. 3, 2 × 400 mm | M3 × 8 + M3-Schlitzmutter, Teilung 25 mm, jedes zweite Loch |
+| Umlenkblöcke | P6, 2 Stück | je 2 × M5 × 10 + M5-Hammermuttern in der oberen Nut, 15 mm Abstand |
+| Vordere Rollen | Pos. 9, 2 Stück | M5 × 16; 1-mm-Unterlegscheibe; Gewindeeinsatz M5 in P6 |
+| Flache Umlenkrollen | Pos. 10, 2 Stück | je Gantryseite; flache Bahn für den zurücklaufenden Riemen |
+
+P6 sitzt in der oberen Nut des jeweiligen Seitenprofils. Die zweite Schraube wird in einen 5-mm-Fuß hinter dem Block gesetzt. Eine Federkeilleiste 5,8 × 1,5 mm über die Nutöffnung verhindert Verdrehen, lässt P6 aber für die Spannung in Y verschieben.
+
+Die 400-mm-MGN12H-Schienen (Pos. 3) bilden die Y-Achse. Die Schienenenden, das Y-Schalterende sowie die Profilanschläge sind beim Einbau beizubehalten. Die Zwangspositionierung erfolgt nicht durch eine weitere Klemmschraube, sondern durch die Zwei-Punkt-Abstützung von P6.
+
+## Phase 3 – Gantry und X-Schiene
+
+| Bauteil | Position / Menge | Befestigung |
+|---|---:|---|
+| Gantryprofil 2020 | Pos. 2, 500 mm | mit P3/P4 als Querträger |
+| MGN12H X-Schiene | Pos. 4, 1 × 500 mm | M3 × 8 + M3-Schlitzmuttern, Teilung 25 mm |
+| Gantryhalter | P3, 2 Stück | M5 × 6 + M5-Hammermutter je Halter am Gantryprofil |
+| Gantryplatten | P4, 2 Stück | M4 × 10 + M4-Schlitzmuttern; zwei Schrauben je Platte |
+
+P3 verbindet den Y-Wagen mit dem 500-mm-Gantryprofil. P4 ist die C-förmige Rollenaufnahme an jedem Profilende. Die beiden M4 × 10-Senkkopfschrauben je Platte sitzen bei x = ±236,5 und ±226 mm, 10,5 mm auseinander. Die Rolle und die Distanzhülse werden von vorne eingeschoben; die M5 × 30-Achse kommt von oben, die M5-Mutter sitzt in der Sechskant-Tasche der unteren Platte.
+
+Die X-Schiene (Pos. 4) liegt auf dem Gantryprofil. Wegen der zwei Y-Wagen muss die X-Schiene freizügig montiert werden, bevor P4 und die Riemenklemmen am Stiftschlitten endgültig festgezogen werden.
+
+## Phase 4 – Rollen und Riemen
+
+### Rollenübersicht
+
+| Rolle | Pos. | Zahl | Lagerung |
+|---|---:|---:|---|
+| Zahnrad-Umlenkrollen | 9 | 6 | 20T, 5-mm-Bohrung, Doppelkugellager |
+| Glatte Umlenkrollen | 10 | 2 | Ø 12 angenommen, 5-mm-Bohrung |
+| Motorriemenscheiben | 8 | 2 | 20T, 5-mm-Bohrung |
+
+Alle Umlenkrollen laufen auf einer festen M5-Achse; die Rollen sind mit 1-mm-/1,5-mm-Scheiben und Ø-8-mm-/5,3-mm-Distanzhülsen höhenzentriert. Die Doppellager berühren nur ihren Innenring. Die Motorriemenscheiben sitzen auf der Motorwelle und laufen in den Motorlagerungen.
+
+### CoreXY-Riemenbahn
+
+Die beiden GT2-Riemen liegen in getrennten Ebenen übereinander und kreuzen sich nicht.
+
+- **Riemen A:** Stiftschlitten → linke Gantry-Rolle → Motor A (hinten links) → hintere Rolle rechts → vordere Rolle rechts (180°) → rechte Gantry-Rolle → Stiftschlitten.
+- **Riemen B:** spiegelbildlich zu A.
+
+Die Riemenenden werden in den beiden Schlitzpaaren des Stiftschlittens mit je M3 × 10 festgeklemmt. Die GT2-Zahnung muss in den Zahnrillen sitzen. Nach dem Festklemmen werden die Riemenbahn und die Ebenen auf Verdrehung geprüft.
+
+### Spannung
+
+1. Die P6-Frontblöcke werden vor dem endgültigen Anziehen der Befestigung um wenige Millimeter nach vorne in die Profilschlitze geschoben.
+2. Den Riemen zunächst von Hand in beide Ebenen einlegen; keine Zähne oder Lager verklemmen.
+3. P6 alternierend nach vorne verschieben, bis der Riemen gleichmäßig gespannt ist. Beide Seiten im Wechsel prüfen.
+4. P6 mit zwei M5 × 10-Kapfschrauben je Seite gegen Verdrehen sichern.
+5. Erst danach die Riemenklemmen am Stiftschlitten festziehen und die Enden prüfen.
+
+Ziel ist eine gespannte, gerade Bahn ohne Riemenlauf auf eine Kante. Übermäßige Spannung vermeiden: Die Motorlager, vorderen einseitig getragenen Rollen und die MGN-Wagen dürfen nicht zusätzlich belastet werden.
+
+## Befestigungscheck
+
+- M5-Hammermuttern: P5-/P6-/P7-Montage, Motorhalter, Umlenkblöcke, Pos. 30/ weitere M5-Anwendungen.
+- M3-Schlitzmuttern: 26 Stück + 2 Reserve für die MGN-Schienen (Pos. 18); Montage mit M3 × 8 alle 25 mm, jedes zweite Loch.
+- M4-Schlitzmuttern: 4 Stück für P4; M4 × 10-Senkkopfschrauben.
+- Hintere Rollen: M5 × 25 links und M5 × 35 rechts durch die Eckbrücken, je nach Seite.
+- Gantry-Rollen: M5 × 30 + M5-Mutter AF 8 in P4.
+- Vordere Rollen: M5 × 16 in P6, mit M5-Gewindeeinsatz.
+- Keine Senkkopfschraube im Nutgrund mit zu langem Gewinde verwenden; zu lange Schrauben stoßen in der Nut an, bevor sie festziehen.
