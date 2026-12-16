@@ -8,7 +8,7 @@ Note "not in stock": the price was read, but the page showed "no longer availabl
 
 Position numbers are kept stable. Positions 12, 16, 17, 31, 32, 35, 36 and 39 are unused. Positions are listed by group, not strictly in numeric order. For the reasoning behind parts and screw lengths see [design.md](design.md) and the [ADRs](adr/README.md). Wiring details and cable lengths are in [wiring.md](wiring.md).
 
-The exploded view below labels the parts with these position numbers; printed parts are labelled P1–P11 (see [Printed parts](#printed-parts)). A3 PDF: [exploded-overview.pdf](exploded-overview.pdf).
+The exploded view below labels the parts with these position numbers; printed parts are labelled P1–P12 (see [Printed parts](#printed-parts)). A3 PDF: [exploded-overview.pdf](exploded-overview.pdf).
 
 ![Exploded view with BOM positions](images/exploded-overview.png)
 
@@ -20,7 +20,7 @@ The exploded view below labels the parts with these position numbers; printed pa
 | 2 | Aluminium profile 2020, slot 6, gantry | 1 × 500 mm (€5.77/m) | 1 | AV | 3.36 | 3.36 | [AV configurator](https://alu-verkauf.de/en/products/aluminium-profile-profil-8s106b2020?sku=S106B2020&laenge=500) | read |
 | 3 | Linear guide MGN12H 400 mm | Rail + 1 carriage; according to the shop stiffer to move than HIWIN, origin not stated (stock: 12 pieces) | 2 | BO | 23.00 | 46.00 | [BO](https://shop.bohrers.de/linearfuehrung-400mm-mgn12h.html) | read |
 | 4 | Linear guide MGN12H 500 mm | Rail + 1 carriage; as pos 3, at least approx. 484 mm needed (stock: 14 pieces) | 1 | BO | 27.00 | 27.00 | [BO](https://shop.bohrers.de/linearfuehrung-400mm-mgn12h-556.html) | read |
-| 5 | Hammer nut M5, slot 6 (motor mounts, idler blocks, 2 each) | Can be turned into the slot afterwards; the €0.20 tier from 10 pieces applies together with pos 30 (29 pieces) | 6 | RB | 0.20 | 1.20 | [RB](https://www.roboter-bausatz.de/p/m5-hammermutter-t-schlitz-nut-6) | read |
+| 5 | Hammer nut M5, slot 6 (motor mounts 3 each, idler blocks 2 each, rear rail end pieces 1 each) | Can be turned into the slot afterwards; the €0.20 tier from 10 pieces applies together with pos 30 (35 pieces) | 12 | RB | 0.20 | 2.40 | [RB](https://www.roboter-bausatz.de/p/m5-hammermutter-t-schlitz-nut-6) | read |
 
 Rails: see [ADR 0003](adr/0003-belt-drive-linear-rails.md). Hammer nuts: see [ADR 0020](adr/0020-hammer-nuts.md).
 
@@ -61,8 +61,8 @@ Pos 11 is the whole controller since 2026-12-12. The Yukon positions are dropped
 |---|---|---|---|---|---|---|---|---|
 | 18 | Slot nut M3, slot 6 (hammer nut) | MGN12 rails, 25 mm pitch, every 2nd hole: 8 + 8 + 10 = 26, +2 spare (tier from 5: €0.40) | 28 | RB | 0.40 | 11.20 | [RB](https://roboter-bausatz.de/p/m3-hammermutter-t-schlitz) | read |
 | 19 | Slot nut M4, slot 6 | Gantry plates (design: M4) | 4 | RB | 0.65 | 2.60 | [RB](https://www.roboter-bausatz.de/p/nutenstein-m4-fuer-2020-v-slot-aluminiumprofile-nut-6) | read |
-| 20 | Countersunk hex socket screw assortment | M4/M5/M6 in 10-30 mm with 70 nuts and washers each; only M4 × 10 countersunk (gantry plates), M5 × 10 countersunk (motor mounts) and M5 nuts and washers are needed from it. Roller axles and frame corners need cap head screws, see pos 21 | 1 | RB | 15.35 | 15.35 | [RB](https://www.roboter-bausatz.de/p/sortiment-senkkopf-innensechskantschrauben-585-teile) | read |
-| 21 | Screws: M3 × 8 (countersunk 8, cap head approx. 30 for rails), M5 × 12 countersunk (2, motor mounts), M5 × 10 cap head (4, idler blocks), M5 × 8 cap head (2, chain mount Y), M5 × 6 (9: pan head 6 for gantry brackets and endstop Y, cap head 3 for aluminium bracket), cap head DIN 912 M5 × 30 (8: frame corners 4, gantry rollers 4), M5 × 16 (2, front rollers), M5 × 12 (1, endstop holder X) | Not in the assortment of pos 20 | 1 | | 8.50 | 8.50 | | estimated |
+| 20 | Countersunk hex socket screw assortment | M4/M5/M6 in 10-30 mm with 70 nuts and washers each; only M4 × 10 countersunk (gantry plates), M5 × 10 countersunk (motor mounts 6, rear rail end pieces 2) and M5 nuts and washers are needed from it. Roller axles and frame corners need cap head screws, see pos 21 | 1 | RB | 15.35 | 15.35 | [RB](https://www.roboter-bausatz.de/p/sortiment-senkkopf-innensechskantschrauben-585-teile) | read |
+| 21 | Screws: M3 × 8 (countersunk 8, cap head approx. 30 for rails), M5 × 10 cap head (4, idler blocks), M5 × 8 cap head (2, chain mount Y), M5 × 6 (9: pan head 6 for gantry brackets and endstop Y, cap head 3 for aluminium bracket), cap head DIN 912 M5 × 30 (8: frame corners 4, gantry rollers 4), M5 × 16 (2, front rollers), M5 × 12 (1, endstop holder X) | Not in the assortment of pos 20 | 1 | | 8.50 | 8.50 | | estimated |
 | 22 | Threaded insert M5 brass (Bossard BN1052, 9.5 mm) | Corner roller axles 4 + 2 spare (gantry now with nut) | 6 | BB | 0.28 | 1.68 | [BB](https://www.berrybase.de/en/bossard-bn1052-gewindeeinsatz-messing-m5-laenge-9-5mm) | read |
 | 23 | Threaded insert M3 brass (Bossard BN1052, 5.8 mm) | €0.13 read, but out of stock; alternative: RB assortment 200 pieces €10.61 | 1 | | 2.00 | 2.00 | [BB](https://www.berrybase.de/en/bossard-bn1052-gewindeeinsatz-messing-m3-laenge-5-8mm) | estimated |
 | 24 | Washers 1 mm / 1.5 mm, spacer sleeves 8/5.3 × 12.5 | Corner rollers, gantry rollers (4 + 4 + 4) | 1 | | 5.00 | 5.00 | | estimated |
@@ -93,15 +93,15 @@ Shipping: RB €4.45 flat rate below €99, free from €99 ([shipping and payme
 
 | Shop | Goods read € | Goods estimated € | Shipping € | Sum € |
 |---|---|---|---|---|
-| roboter-bausatz.de (pos 5-10, 13-15, 18-20, 25, 30, 34, 37) | 138.67 | 0.00 | 0.00 (goods value over €99) | 138.67 |
+| roboter-bausatz.de (pos 5-10, 13-15, 18-20, 25, 30, 34, 37) | 139.87 | 0.00 | 0.00 (goods value over €99) | 139.87 |
 | shop.bohrers.de (pos 3, 4) | 73.00 | 0.00 | 0.00 (goods value over €50) | 73.00 |
 | alu-verkauf.de (pos 1, 2, 33) | 24.68 | 0.00 | 6.95 (read, "from") | 31.63 |
 | berrybase.de (pos 22, 38) | 2.78 | 0.00 | 4.90 (estimated) | 7.68 |
 | tinytronics.nl (pos 11) | 28.25 | 0.00 | 9.94 (estimated) | 38.19 |
 | no shop (pos 21, 23, 24, 26-29, 40-43) | 0.00 | 47.90 | 0.00 | 47.90 |
-| **Total** | **267.38** | **47.90** | **6.95 read + 14.84 estimated** | **337.07** |
+| **Total** | **268.58** | **47.90** | **6.95 read + 14.84 estimated** | **338.27** |
 
-Split of the total: read 267.38 + 6.95 shipping = €274.33; estimated 47.90 + 14.84 = €62.74. Of the read part, €12.95 (pos 25) is a read price for an article that is currently not in stock.
+Split of the total: read 268.58 + 6.95 shipping = €275.53; estimated 47.90 + 14.84 = €62.74. Of the read part, €12.95 (pos 25) is a read price for an article that is currently not in stock.
 
 The list comes to approx. €337, about €37 over the budget of €300 (with the Yukon it was approx. €389).
 
@@ -132,4 +132,5 @@ No purchase needed. The 16 parts are printed in PETG from pos 25 (approx. 0.5 kg
 | P9 | [endstop-holder-y](../print/endstop-holder-y.stl) |
 | P10 | [chain-mount-y](../print/chain-mount-y.stl) |
 | P11 | [controller-mount](../print/controller-mount.stl) |
+| P12 | [rail-end-rear](../print/rail-end-rear.stl) (print 2) |
 

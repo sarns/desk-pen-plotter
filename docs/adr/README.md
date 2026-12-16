@@ -41,8 +41,10 @@ This folder holds the Architecture Decision Records (ADRs) of the pen plotter. A
 | [0018](0018-homing-y-before-x.md) | Homing Y first, then X | Accepted |
 | [0019](0019-kw4-endstop-switch.md) | KW4-3Z-3 endstop switches | Accepted |
 | [0020](0020-hammer-nuts.md) | Slot-6 hammer nuts instead of sliding T-nuts | Accepted |
-| [0021](0021-din912-screw-lengths.md) | DIN 912 cap screws and screw length in slot 6 | Accepted |
+| [0021](0021-din912-screw-lengths.md) | DIN 912 cap screws and screw length in slot 6 | Accepted, amended by [0026](0026-motor-mount-hammer-nuts.md) |
 | [0022](0022-soldered-servo-cable.md) | Servo cable soldered instead of extension lead | Accepted |
 | [0023](0023-yukon-mount-no-dc-jack.md) | Yukon mount without panel DC jack | Accepted, amended by [0024](0024-btt-skr-pico.md) |
 | [0024](0024-btt-skr-pico.md) | BTT SKR Pico V1.0 as controller | Accepted |
 | [0025](0025-steel-pins-45mm.md) | Standard 45 mm steel pins in thicker upper lugs | Accepted |
+| [0026](0026-motor-mount-hammer-nuts.md) | Motor mounts on hammer nuts with a corner cheek | Accepted |
+| [0027](0027-rail-centering.md) | Y rails centred at all four corners | Accepted |

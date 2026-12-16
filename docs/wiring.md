@@ -8,7 +8,7 @@ Related: controller and connector assignment in [ADR 0024](adr/0024-btt-skr-pico
 
 - **Controller:** BTT SKR Pico on `controller-mount` behind the rear profile, x -110…-10, y 458.5…547, board underside at z = 16. Motor connectors X and Y point to the rear (y ≈ 548, x -83…-57), the endstop row points to the frame (y ≈ 484, X-STOP x -78…-68, Y-STOP x -67…-57), POWER, USB-C and SERVOS point right (x ≈ -18). Each cable keeps a **controller zone of 100 mm** from the profile edge as path to the connector and service length.
 - **Power supply:** no socket. The DC plug of the power supply is cut off and its lead gets wire end ferrules and goes into the POWER screw terminal of the SKR Pico.
-- **Motor mounts:** they occupy the back of the rear profile at x < -205 and x > 205 (6 mm flange wall, y 460…466, down to the table, two triangular ribs). Below the motors (bottom edge z = 11 or 16) it is free; the ribs reach down only to y ≈ 472.
+- **Motor mounts:** they occupy the back of the rear profile at x < -205 and x > 205 (6 mm flange wall, y 460…466, down to the table, two triangular ribs; a corner cheek x ±250…±256, y 417…460, z 0…40 lies on the outer face of each side profile). Below the motors (bottom edge z = 11 or 16) it is free; the ribs reach down only to y ≈ 472.
 - **Frame:** side profiles run the full length (y 0…460). The back of the rear profile is at y = 460, slot centre z = 10. A 2020 profile has exactly one slot per side. The underside rests on the table and is not usable.
 - **Cable diameter:** silicone wire 24 AWG (0.2 mm²), outer Ø approx. 1.4 mm (typically 1.2 to 1.6 mm, not checked).
 - **Reserve:** 10 % on the sum of the sections. Cut length rounded up to 50 mm (servo 100 mm).
@@ -45,7 +45,7 @@ Terms: **signal bundle** = servo (3 cores), endstop X (2), endstop Y (2). **Moto
 ### 2.2 Left outer slot to the rear
 
 7. The signal bundle lies in the **outer slot of the left profile** (face x = -250, slot centre z = 10) from y ≈ 262 to y = 460: 198 mm, with bend allowance 253 mm. Fixed with cable clips for slot 6 at **y = 290, 360, 430** (spacing ≤ 100 mm). At y = 450 sits the head of the corner's end-face screw (z 5.75…14.25); do not place a clip there. The bundle runs below it (z ≈ 2).
-8. **Rear left corner:** the left motor mount lies with its flange wall over the whole corner (x -282…-205). For this the wall has a **cable passage 8 × 7 mm** at the bottom outside the profile (x -258…-250, z 0…7). The bundle goes through it, runs under motor A (free up to z = 11) behind the rib foot line (y ≥ 474) to the right, exits next to the mount at x ≈ -200 and arrives on the back of the rear profile. Radii ≥ 10 mm. Extra length compared with the direct path: approx. 30 mm, included in the reserve.
+8. **Rear left corner:** the left motor mount lies with its flange wall over the whole corner (x -282…-205). For this the wall has a **cable passage 8 × 7 mm** at the bottom outside the profile (x -266…-258, z 0…7; until 2026-12-16 x -258…-250, moved for the corner cheek). The bundle runs along the outside of the corner cheek, goes through the passage, runs under motor A (free up to z = 11) behind the rib foot line (y ≥ 474) to the right, exits next to the mount at x ≈ -200 and arrives on the back of the rear profile. Radii ≥ 10 mm. Extra length compared with the direct path: approx. 30 mm, included in the reserve.
 
 ### 2.3 Back of the rear profile (y = 460)
 

@@ -13,6 +13,8 @@ State: 2026-12-12. Nothing is built. Every item below is open.
 - [ ] Slot nuts are simplified as boxes with a 3.6 mm deep chamber. The screw lengths apply to flat slot nuts for slot 6. Check the height when buying.
 - [ ] Fit of the slot nuts from roboter-bausatz.de: the M4 nuts are listed for "V-Slot", and a review says the M3 hammer nuts did not fit the shop's profiles. The profile comes from alu-verkauf.de. Order a few extra and test before assembly.
 - [ ] Fit of the hammer nuts in the AV profiles ([ADR 0020](./adr/0020-hammer-nuts.md)) is not tested.
+- [ ] Motor mounts: the corner cheek ([ADR 0026](./adr/0026-motor-mount-hammer-nuts.md)) exists only in the STL files. Model it in `cad/desk-pen-plotter.sc` (bodies `Motorhalter_links`, `Motorhalter_rechts`) and export the STEP again. The same applies to the rail fork on the idler blocks and `rail-end-rear` ([ADR 0027](./adr/0027-rail-centering.md)).
+- [ ] Rail centring: fork gap 12.2 mm and the 2 mm lips under the carriage (about 1 mm clearance) are not tested. Print one rear end piece first and check against rail and carriage.
 - [ ] Gantry plates: the two M4 slot nuts sit 0.5 mm apart. That holds for slot nuts up to 10 mm long, longer ones do not fit.
 
 ## Motion

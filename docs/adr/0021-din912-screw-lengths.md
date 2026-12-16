@@ -1,6 +1,6 @@
 # 21. DIN 912 cap screws and screw length in slot 6
 
-- Status: Accepted
+- Status: Accepted, amended by [0026](0026-motor-mount-hammer-nuts.md)
 - Date: 2026-12-10
 
 ## Context
@@ -18,7 +18,7 @@ Head type:
 Length in slot 6: clamp thickness plus about 4 mm.
 
 - M5 × 6 at the gantry bracket and at `endstop-holder-y`. There is only 1.1 mm and 1.3 mm of plastic under the head.
-- Motor mount: countersunk M5 × 12 into the end face of the profile. M5 × 10 grips only 4 mm. M5 × 16 hits the corner end-face screw at y = 450. One screw per mount goes into the profile end face, with a thread cut for M5.
+- Motor mount: ~~countersunk M5 × 12 into the end face of the profile. M5 × 10 grips only 4 mm. M5 × 16 hits the corner end-face screw at y = 450. One screw per mount goes into the profile end face, with a thread cut for M5.~~ Since 2026-12-16 only countersunk M5 × 10 with hammer nuts (6 mm wall + 4 mm), see [0026](0026-motor-mount-hammer-nuts.md).
 
 ## Alternatives considered
 

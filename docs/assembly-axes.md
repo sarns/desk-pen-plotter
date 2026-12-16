@@ -10,26 +10,27 @@ Diese Anleitung ergänzt [design.md](design.md) und die [Stückliste](bom.md). D
 
 | Bauteil | Position / Menge | Befestigung |
 |---|---:|---|
-| Motorhalter links/rechts | P5, 2 Stück | M5 × 12 senkkopf in Stirnfläche; M5 × 10 senkkopf in hintere Nut |
+| Motorhalter links/rechts | P5, 2 Stück | je 3 × M5 × 10 senkkopf + M5-Hammermutter: 1 × hintere Nut des Rückprofils, 2 × äußere Nut des Seitenprofils (Eckwange) |
 | NEMA17 | Pos. 6, 2 Stück | M3 × 8 senkkopf |
 | GT2-Riemenscheibe | Pos. 8, 2 Stück | 20T / 5-mm-Bohrung auf Motorwelle, Wellenzapfen festsetzen |
 | Hintere Umlenkrolle | Pos. 9, je Motorseite passend | M5-Achse durch Eckbrücke in Gewindeeinsatz/Motorhalter |
 | Eckbrücken | P7, 2 Stück | M3 × 10 + Gewindeeinsatz M3 am Fuß zum Motorhalter |
 
-Der linke Motorhalter trägt die Rolle für Riemen B; der rechte Motorhalter trägt die Rolle für Riemen A. In beide Profilbefestigungen gehören M5-Hammermuttern. Die M5 × 12-Schraube greift in die Stirnfläche der Seitenprofile ein; nicht länger wählen.
+Der linke Motorhalter trägt die Rolle für Riemen B; der rechte Motorhalter trägt die Rolle für Riemen A. Die Profile haben kein Gewinde in der Mittelbohrung, deshalb greift jeder Motorhalter mit einer Eckwange um die hintere Rahmenecke und wird nur über Hammermuttern befestigt ([ADR 0026](adr/0026-motor-mount-hammer-nuts.md)). Erst den Rahmen fertig verschrauben: Der Kopf der Eckschraube M5 × 30 sitzt im Freistich Ø 11 der Wange und bleibt mit dem Inbus erreichbar. Hammermuttern vorher in die äußere Nut des Seitenprofils (zwei) und in die hintere Nut des Rückprofils (eine) eindrehen, Halter ansetzen, Feder der Wange in die Nutöffnung, Halter gegen die Profilenden drücken und festziehen. M5 × 10 nicht länger wählen (ADR 0021).
 
 ## Phase 2 – Y-Schienen und vordere Umlenkung
 
 | Bauteil | Position / Menge | Befestigung |
 |---|---:|---|
 | MGN12H Y-Schienen | Pos. 3, 2 × 400 mm | M3 × 8 + M3-Schlitzmutter, Teilung 25 mm, jedes zweite Loch |
-| Umlenkblöcke | P6, 2 Stück | je 2 × M5 × 10 + M5-Hammermuttern in der oberen Nut, 15 mm Abstand |
+| Umlenkblöcke | P6, 2 Stück | je 2 × M5 × 10 + M5-Hammermuttern in der oberen Nut, 15 mm Abstand; Gabel fasst den Schienenanfang |
+| Schienenendstücke hinten | P12, 2 Stück | je 1 × M5 × 10 senkkopf + M5-Hammermutter in der oberen Nut hinter dem Schienenende |
 | Vordere Rollen | Pos. 9, 2 Stück | M5 × 16; 1-mm-Unterlegscheibe; Gewindeeinsatz M5 in P6 |
 | Flache Umlenkrollen | Pos. 10, 2 Stück | je Gantryseite; flache Bahn für den zurücklaufenden Riemen |
 
 P6 sitzt in der oberen Nut des jeweiligen Seitenprofils. Die zweite Schraube wird in einen 5-mm-Fuß hinter dem Block gesetzt. Eine Federkeilleiste 5,8 × 1,5 mm über die Nutöffnung verhindert Verdrehen, lässt P6 aber für die Spannung in Y verschieben.
 
-Die 400-mm-MGN12H-Schienen (Pos. 3) bilden die Y-Achse. Die Schienenenden, das Y-Schalterende sowie die Profilanschläge sind beim Einbau beizubehalten. Die Zwangspositionierung erfolgt nicht durch eine weitere Klemmschraube, sondern durch die Zwei-Punkt-Abstützung von P6.
+Die 400-mm-MGN12H-Schienen (Pos. 3) bilden die Y-Achse. Die Schienenenden, das Y-Schalterende sowie die Profilanschläge sind beim Einbau beizubehalten. Die Zwangspositionierung erfolgt nicht durch eine weitere Klemmschraube, sondern durch die Zwei-Punkt-Abstützung von P6. Seitlich zentriert wird jede Schiene an beiden Enden: vorn durch die Gabel am P6, hinten durch P12 ([ADR 0027](adr/0027-rail-centering.md)). Reihenfolge: P6 und P12 lose setzen, Schiene einlegen, P6 und P12 festziehen, dann die M3-Schrauben der Schiene von der Mitte nach außen anziehen.
 
 ## Phase 3 – Gantry und X-Schiene
 
