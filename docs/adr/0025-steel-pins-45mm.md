@@ -1,6 +1,6 @@
 # 25. Standard 45 mm steel pins in thicker upper lugs
 
-- Status: Accepted, amends [0016](0016-steel-pins-from-below.md)
+- Status: Accepted, amends [0016](0016-steel-pins-from-below.md), amended by [0028](0028-two-part-pen-carriage.md)
 - Date: 2026-12-12
 
 ## Context

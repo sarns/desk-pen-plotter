@@ -29,6 +29,7 @@ State: 2026-12-12. Nothing is built. Every item below is open.
 ## Pen carriage
 
 - [ ] Servo and horn dimensions are assumed. The belt clamp with tooth grooves is untested. Print the carriage and pen holder first and test with the real parts.
+- [ ] Two-part carriage ([ADR 0028](./adr/0028-two-part-pen-carriage.md)): the screwed joint of base and pen module is untested; the posts leave about 1.3 mm wall beside the lower M3 holes. Insert hole Ø 4.0 is not taken from the BN1052 datasheet, check it against the bought inserts. Model the split in `cad/desk-pen-plotter.sc` (body `Stiftschlitten`, new pen module) and export the STEP again.
 - [ ] Spring rate of the pen holder is estimated. Check the contact force on the built machine.
 
 ## Electronics and firmware

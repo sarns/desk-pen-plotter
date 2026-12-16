@@ -64,7 +64,7 @@ Die beiden GT2-Riemen liegen in getrennten Ebenen übereinander und kreuzen sich
 - **Riemen A:** Stiftschlitten → linke Gantry-Rolle → Motor A (hinten links) → hintere Rolle rechts → vordere Rolle rechts (180°) → rechte Gantry-Rolle → Stiftschlitten.
 - **Riemen B:** spiegelbildlich zu A.
 
-Die Riemenenden werden in den beiden Schlitzpaaren des Stiftschlittens mit je M3 × 10 festgeklemmt. Die GT2-Zahnung muss in den Zahnrillen sitzen. Nach dem Festklemmen werden die Riemenbahn und die Ebenen auf Verdrehung geprüft.
+Die Riemenenden werden in den beiden Schlitzpaaren des Stiftschlittens (Basisschlitten P1) mit je M3 × 10 festgeklemmt. Für den ersten XY-Test genügt P1 allein; das Stiftmodul P13 mit Servo, Federn und Stifthalter wird später angeschraubt ([ADR 0028](adr/0028-two-part-pen-carriage.md), [assembly-pen.md](assembly-pen.md)). Die GT2-Zahnung muss in den Zahnrillen sitzen. Nach dem Festklemmen werden die Riemenbahn und die Ebenen auf Verdrehung geprüft.
 
 ### Spannung
 

@@ -8,7 +8,8 @@ Die gedruckten Teile aus der [BOM](bom.md#printed-parts):
 
 | Kennzeichnung | Teile | Menge | Zweck |
 |---|---|---:|---|
-| P1 | `pen-carriage.stl` | 1 | Schlitten mit Servohalterung und Riemenklemmturm |
+| P1 | `pen-carriage.stl` | 1 | Basisschlitten: Platte am X-Wagen, Riemenklemmturm, Kettenplatte, 5 Gewindeeinsätze M3 |
+| P13 | `pen-module.stl` | 1 | Stiftmodul: Laschen für die Stahlstifte und Servoaufnahme, wird an P1 geschraubt ([ADR 0028](adr/0028-two-part-pen-carriage.md)) |
 | P2 | `pen-holder.stl` | 1 | Vertikal geführter Stifthalter |
 | P3 | `gantry-bracket-left/right.stl` | 1 Paar | Verbindung zwischen Y-Schlitten und Gantryprofil |
 | P4 | `gantry-plate-left/right.stl` | 1 Paar | C-förmige Rollenhalter am Gantryprofil |
@@ -24,6 +25,7 @@ Zusätzlich:
 - P3 am Y-Schlitten: 4 × Knopf-/Inbusschraube M3 × 6
 - P1 am X-Schlitten: 4 × Knopfschraube M3 × 8 (20 × 20-mm-Lochbild)
 - Riemenklemmturm P1: 4 × M3 × 10
+- P13 an P1: 5 × Zylinderschraube M3 × 12 (DIN 912) + 5 × Gewindeeinsatz M3 × 5,8 (Pos. 23) in P1
 
 Nicht verwenden: Kabelkette, Servokabel, Endschalterkabel und deren Befestigungsteile. Die Kettenschritte kommen später.
 
@@ -40,7 +42,9 @@ Nicht verwenden: Kabelkette, Servokabel, Endschalterkabel und deren Befestigungs
 
 P5 wird nicht in diesem Schritt eingebaut. P5 sind die separaten linken/rechten Motormontagen für den Antrieb.
 
-## 2. P1 am X-Schlitten befestigen
+## 2. P1 (Basisschlitten) am X-Schlitten befestigen
+
+Vor dem Anschrauben: die 5 Gewindeeinsätze M3 von vorn mit dem Lötkolben in die Ø-4-Bohrungen der P1-Platte einschmelzen, bündig mit der Vorderseite.
 
 1. Legen Sie P1 mit dem Riemenklemmturm zum Gantry nach hinten.
 2. Richten Sie das 20 × 20-mm-Lochbild von P1 mit dem X-Schlitten aus.
@@ -48,12 +52,14 @@ P5 wird nicht in diesem Schritt eingebaut. P5 sind die separaten linken/rechten 
 4. Führen Sie die vier Riemenenden in die beiden Ebenen des Klemmturms ein. Die Zahnung des Riemens muss in die entsprechende Nut greifen.
 5. Verschließen Sie jede Ebene mit 2 × M3 × 10. Ziehen Sie die Klemmschrauben erst fest, nachdem beide Riemenenden gleichmäßig gespannt sind.
 
-## 3. P2, Federn und Führungsstifte montieren
+Ab hier kann die XY-Bewegung ohne Stiftmodul getestet werden (Riemen, Motoren, Endschalter, Referenzfahrt, Verfahrgrenzen). Das Stiftmodul P13 wird erst danach angeschraubt; Riemen und X-Wagen-Schrauben bleiben dabei unberührt.
 
-Die Montage erfolgt von unten. Ohne diese Reihenfolge können die Pins nicht vollständig eingesetzt werden.
+## 3. P2, Federn und Führungsstifte in P13 montieren
+
+Das Stiftmodul P13 wird am Tisch komplett bestückt (Schritte 3 und 4) und danach als Einheit an P1 geschraubt (Schritt 5). Die Montage der Stifte erfolgt von unten. Ohne diese Reihenfolge können die Pins nicht vollständig eingesetzt werden.
 
 1. Setzen Sie je eine Pos.-41-Feder in die 5-mm-Taschen von P2.
-2. Schieben Sie P2 zwischen die unteren und oberen Laschen von P1.
+2. Schieben Sie P2 zwischen die unteren und oberen Laschen von P13.
 3. Drücken Sie P2 gegen die Federn etwa 3 mm nach unten. Die Nut für den Stift am Horn muss dabei frei zugänglich bleiben.
 4. Halten Sie P2 in dieser Stellung. Die 45-mm-Stifte sind nicht zu kürzen.
 5. Führen Sie einen leicht angefasteten Stahlstift Ø 3 × 45 mm von unten durch die untere Lasche, P2 und die Feder in das obere Sackloch. Wiederholen Sie dies für die zweite Seite.
@@ -62,20 +68,26 @@ Die Montage erfolgt von unten. Ohne diese Reihenfolge können die Pins nicht vol
 
 ## 4. Servo und Horn montieren
 
-1. Setzen Sie das MG90S-Servo (Pos. 14) in die seitliche Servoaufnahme von P1.
+1. Setzen Sie das MG90S-Servo (Pos. 14) in die Servoaufnahme von P13.
 2. Befestigen Sie das Servo mit 2 × M2 × 8.
 3. Setzen Sie das Servo-Horn zentriert auf die Servoachse.
 4. Stecken Sie den kleinen Stift des Servo-Horns in die Längsnut von P2. Das Horn darf erst eingesetzt werden, wenn P2 und die beiden Stahlstifte vollständig montiert sind.
 5. Prüfen Sie von Hand: P2 bewegt sich nach unten und oben, ohne die Laschen zu verklemmen. Das Horn soll die Federkraft überwinden und P2 beim Hub nach oben ziehen.
 6. Wenn ein Kabel bereits am Servo befestigt ist, nur in der späteren Verkabelungsphase anschließen oder mitführen. Die Kabelmontage gehört nicht zu diesem Schritt.
 
-## 5. Stiftklemme montieren
+## 5. P13 an P1 schrauben
+
+1. Setzen Sie das bestückte P13 mit der flachen Rückseite an die Vorderseite der P1-Platte.
+2. Schrauben Sie P13 mit 5 × M3 × 12 von vorn in die Gewindeeinsätze: zwei unten in den seitlichen Pfosten, drei im oberen Block.
+3. Prüfen Sie, ob P2 weiterhin frei auf den Stiften gleitet und die Pfosten nicht berührt (1 mm Luft je Seite).
+
+## 6. Stiftklemme montieren
 
 1. Führen Sie einen Stift mit Ø 8–12 mm in den V-Sitz von P2 ein.
 2. Ziehen Sie die M4 × 16-Klemmschraube gleichmäßig fest. Die Schraube darf den Stift nicht verformen.
 3. Prüfen Sie, ob der Stift gerade steht und in P2 gehalten wird.
 
-## 6. Funktion und Endlagen prüfen
+## 7. Funktion und Endlagen prüfen
 
 1. Bewegen Sie P2 mit dem Servo langsam auf die untere und obere Endlage.
 2. Unten soll der Hornstift in der Nut frei hängen; P2 wird über die beiden Federn gegen das Papier gedrückt.
@@ -83,7 +95,7 @@ Die Montage erfolgt von unten. Ohne diese Reihenfolge können die Pins nicht vol
 4. Stellen Sie die Endpunkte erst nach dem Anschließen der Elektronik mit `M280` ein:
    - Pen unten: etwa `servo = -20°`
    - Pen oben: etwa `servo = +20°`
-5. Kontrollieren Sie die P1-Riemenklemmen, P3/P4-Schrauben und P2-Führung auf Spiel oder Verklemmen.
+5. Kontrollieren Sie die P1-Riemenklemmen, die fünf P13-Schrauben, P3/P4-Schrauben und P2-Führung auf Spiel oder Verklemmen.
 
 ## Referenz
 

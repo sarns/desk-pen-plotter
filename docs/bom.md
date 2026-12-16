@@ -64,7 +64,7 @@ Pos 11 is the whole controller since 2026-12-12. The Yukon positions are dropped
 | 20 | Countersunk hex socket screw assortment | M4/M5/M6 in 10-30 mm with 70 nuts and washers each; only M4 × 10 countersunk (gantry plates), M5 × 10 countersunk (motor mounts 6, rear rail end pieces 2) and M5 nuts and washers are needed from it. Roller axles and frame corners need cap head screws, see pos 21 | 1 | RB | 15.35 | 15.35 | [RB](https://www.roboter-bausatz.de/p/sortiment-senkkopf-innensechskantschrauben-585-teile) | read |
 | 21 | Screws: M3 × 8 (countersunk 8, cap head approx. 30 for rails), M5 × 10 cap head (4, idler blocks), M5 × 8 cap head (2, chain mount Y), M5 × 6 (9: pan head 6 for gantry brackets and endstop Y, cap head 3 for aluminium bracket), cap head DIN 912 M5 × 30 (8: frame corners 4, gantry rollers 4), M5 × 16 (2, front rollers), M5 × 12 (1, endstop holder X) | Not in the assortment of pos 20 | 1 | | 8.50 | 8.50 | | estimated |
 | 22 | Threaded insert M5 brass (Bossard BN1052, 9.5 mm) | Corner roller axles 4 + 2 spare (gantry now with nut) | 6 | BB | 0.28 | 1.68 | [BB](https://www.berrybase.de/en/bossard-bn1052-gewindeeinsatz-messing-m5-laenge-9-5mm) | read |
-| 23 | Threaded insert M3 brass (Bossard BN1052, 5.8 mm) | €0.13 read, but out of stock; alternative: RB assortment 200 pieces €10.61 | 1 | | 2.00 | 2.00 | [BB](https://www.berrybase.de/en/bossard-bn1052-gewindeeinsatz-messing-m3-laenge-5-8mm) | estimated |
+| 23 | Threaded insert M3 brass (Bossard BN1052, 5.8 mm) | Carriage base for the pen module (5, [ADR 0028](adr/0028-two-part-pen-carriage.md)); €0.13 read, but out of stock; alternative: RB assortment 200 pieces €10.61 | 1 | | 2.00 | 2.00 | [BB](https://www.berrybase.de/en/bossard-bn1052-gewindeeinsatz-messing-m3-laenge-5-8mm) | estimated |
 | 24 | Washers 1 mm / 1.5 mm, spacer sleeves 8/5.3 × 12.5 | Corner rollers, gantry rollers (4 + 4 + 4) | 1 | | 5.00 | 5.00 | | estimated |
 
 Screw lengths and why pos 20 does not cover them: see [ADR 0021](adr/0021-din912-screw-lengths.md).
@@ -83,7 +83,7 @@ These positions came from CAD steps after the first price research. Only pos 30 
 |---|---|---|---|---|---|---|---|---|
 | 26 | Drag chain | 7 × 7 mm, bending radius 18 mm, 1 m (X approx. 0.29 m, Y approx. 0.25 m) | 1 | | 6.00 | 6.00 | | estimated |
 | 27 | Aluminium angle | 20 × 20 × 2 mm, 250 mm | 1 | | 3.00 | 3.00 | | estimated |
-| 28 | Small parts carriage/chains | Steel pin Ø 3 × 45 (2, standard length, not shortened), M2 × 8 (2), M2 × 10 + nut (4), M3 flat head × 6/× 8 (12), M3 × 8/10/12 (14), M4 × 16 (1) | 1 | | 6.00 | 6.00 | | estimated |
+| 28 | Small parts carriage/chains | Steel pin Ø 3 × 45 (2, standard length, not shortened), M2 × 8 (2), M2 × 10 + nut (4), M3 flat head × 6/× 8 (12), M3 × 8/10/12 (19, of which 5 × M3 × 12 for the pen module), M4 × 16 (1) | 1 | | 6.00 | 6.00 | | estimated |
 | 29 | Cap head screws DIN 912 M5 × 25, M5 × 35, spacer sleeve, washer 1.5 mm | Corner bridges | 1 | | 1.00 | 1.00 | | estimated |
 | 30 | Hammer nut M5, slot 6 | Gantry brackets 4, endstop Y 2, aluminium angle 3, chain mount Y 2, controller mount 2, cable clips 10 (frame brackets: included in the set, pos 33) | 23 | RB | 0.20 | 4.60 | [RB](https://www.roboter-bausatz.de/p/m5-hammermutter-t-schlitz-nut-6) | read |
 
@@ -117,11 +117,11 @@ The list comes to approx. €337, about €37 over the budget of €300 (with th
 
 ## Printed parts
 
-No purchase needed. The 16 parts are printed in PETG from pos 25 (approx. 0.5 kg). What each part does: [design.md](design.md). The label column is the one used in the [exploded view](#bill-of-materials).
+No purchase needed. The 17 parts are printed in PETG from pos 25 (approx. 0.5 kg). What each part does: [design.md](design.md). The label column is the one used in the [exploded view](#bill-of-materials).
 
 | Label | Files |
 |---|---|
-| P1 | [pen-carriage](../print/pen-carriage.stl) |
+| P1 | [pen-carriage](../print/pen-carriage.stl) (carriage base) |
 | P2 | [pen-holder](../print/pen-holder.stl) |
 | P3 | [gantry-bracket-left](../print/gantry-bracket-left.stl), [gantry-bracket-right](../print/gantry-bracket-right.stl) |
 | P4 | [gantry-plate-left](../print/gantry-plate-left.stl), [gantry-plate-right](../print/gantry-plate-right.stl) |
@@ -133,4 +133,5 @@ No purchase needed. The 16 parts are printed in PETG from pos 25 (approx. 0.5 kg
 | P10 | [chain-mount-y](../print/chain-mount-y.stl) |
 | P11 | [controller-mount](../print/controller-mount.stl) |
 | P12 | [rail-end-rear](../print/rail-end-rear.stl) (print 2) |
+| P13 | [pen-module](../print/pen-module.stl) (lugs and servo frame, screwed to P1) |
 

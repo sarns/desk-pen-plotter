@@ -1,6 +1,6 @@
 # 16. Pen-holder steel pins pressed in from below
 
-- Status: Accepted, amends [0009](0009-servo-pen-lift-springs.md), amended by [0025](0025-steel-pins-45mm.md)
+- Status: Accepted, amends [0009](0009-servo-pen-lift-springs.md), amended by [0025](0025-steel-pins-45mm.md), [0028](0028-two-part-pen-carriage.md)
 - Date: 2026-12-10
 
 ## Context
