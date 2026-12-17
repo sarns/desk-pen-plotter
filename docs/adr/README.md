@@ -30,7 +30,7 @@ This folder holds the Architecture Decision Records (ADRs) of the pen plotter. A
 | [0007](0007-solidcraft-single-source.md) | SolidCraft model as single source for geometry | Accepted |
 | [0008](0008-corexy-two-belt-planes.md) | CoreXY drive with two non-crossing belt planes | Accepted |
 | [0009](0009-servo-pen-lift-springs.md) | Servo pen lift with spring-loaded pen holder | Accepted, amended by [0016](0016-steel-pins-from-below.md) |
-| [0010](0010-endstops-nc-x-left-y-rear.md) | Normally-closed endstops, X left and Y rear | Accepted (switch model changed by [0019](0019-kw4-endstop-switch.md)) |
+| [0010](0010-endstops-nc-x-left-y-rear.md) | Normally-closed endstops, X left and Y rear | Accepted (switch model changed by [0019](0019-kw4-endstop-switch.md), X switch mount by [0029](0029-gantry-brackets-with-walls.md)) |
 | [0011](0011-drag-chains.md) | Cable routing in two 7 x 7 mm drag chains | Accepted |
 | [0012](0012-corner-bridges.md) | Corner bridges above the rear corner idlers | Accepted |
 | [0013](0013-yukon-slot-assignment.md) | Yukon slot assignment | Superseded by [0024](0024-btt-skr-pico.md) |
@@ -41,7 +41,7 @@ This folder holds the Architecture Decision Records (ADRs) of the pen plotter. A
 | [0018](0018-homing-y-before-x.md) | Homing Y first, then X | Accepted |
 | [0019](0019-kw4-endstop-switch.md) | KW4-3Z-3 endstop switches | Accepted |
 | [0020](0020-hammer-nuts.md) | Slot-6 hammer nuts instead of sliding T-nuts | Accepted |
-| [0021](0021-din912-screw-lengths.md) | DIN 912 cap screws and screw length in slot 6 | Accepted, amended by [0026](0026-motor-mount-hammer-nuts.md) |
+| [0021](0021-din912-screw-lengths.md) | DIN 912 cap screws and screw length in slot 6 | Accepted, amended by [0026](0026-motor-mount-hammer-nuts.md), [0029](0029-gantry-brackets-with-walls.md) |
 | [0022](0022-soldered-servo-cable.md) | Servo cable soldered instead of extension lead | Accepted |
 | [0023](0023-yukon-mount-no-dc-jack.md) | Yukon mount without panel DC jack | Accepted, amended by [0024](0024-btt-skr-pico.md) |
 | [0024](0024-btt-skr-pico.md) | BTT SKR Pico V1.0 as controller | Accepted |
@@ -49,3 +49,4 @@ This folder holds the Architecture Decision Records (ADRs) of the pen plotter. A
 | [0026](0026-motor-mount-hammer-nuts.md) | Motor mounts on hammer nuts with a corner cheek | Accepted |
 | [0027](0027-rail-centering.md) | Y rails centred at all four corners | Accepted |
 | [0028](0028-two-part-pen-carriage.md) | Two-part pen carriage: carriage base and pen module | Accepted |
+| [0029](0029-gantry-brackets-with-walls.md) | Thicker gantry brackets with back wall and built-in X endstop console | Accepted |

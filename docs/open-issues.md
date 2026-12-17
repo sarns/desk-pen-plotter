@@ -19,7 +19,8 @@ State: 2026-12-12. Nothing is built. Every item below is open.
 
 ## Motion
 
-- [ ] Thread depth in the MGN12H carriage is not checked. Shorten M3 screws that are too long.
+- [ ] Thread depth in the MGN12H carriage is not checked. Shorten M3 screws that are too long. Since 2026-12-17 the gantry brackets are 5 mm thick, so M3 × 8 countersunk sticks out 3.0 mm ([ADR 0029](./adr/0029-gantry-brackets-with-walls.md)).
+- [ ] Gantry brackets ([ADR 0029](./adr/0029-gantry-brackets-with-walls.md)): exist only in the STL files. Model them in `cad/desk-pen-plotter.sc` (raise the gantry group by 1 mm, delete `Endschalterhalter_X`) and export the STEP again. Decide whether to bring the corner rollers and motor pulleys up by 1 mm too ([design.md](./design.md#gantry-brackets)).
 - [ ] Gantry plates: approx. 1.6 mm remain between web and roller, and 1.3 mm (left) or 2.3 mm (right) between web and belt. Measure the rollers first.
 - [ ] Roller dimensions are assumed (width 9 mm, flange Ø 18 mm). Measure the purchased rollers before printing.
 - [ ] Front idler rollers are supported on one side only. Whether the roller tilts and the belt wanders shows only after assembly. If so, add a bridge as at the rear.
