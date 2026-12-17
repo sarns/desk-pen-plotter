@@ -134,4 +134,5 @@ No purchase needed. The 17 parts are printed in PETG from pos 25 (approx. 0.5 kg
 | P11 | [controller-mount](../print/controller-mount.stl) |
 | P12 | [rail-end-rear](../print/rail-end-rear.stl) (print 2) |
 | P13 | [pen-module](../print/pen-module.stl) (lugs and servo frame, screwed to P1) |
+| P14 | [idler-washer-1.0mm](../print/idler-washer-1.0mm.stl) (print 4), [idler-washer-1.5mm](../print/idler-washer-1.5mm.stl) (print 4), [idler-washer-2.0mm](../print/idler-washer-2.0mm.stl) (spare thickness); stepped washers for the front and rear toothed rollers |
 

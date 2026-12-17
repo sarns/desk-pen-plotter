@@ -55,7 +55,7 @@ Die X-Schiene (Pos. 4) liegt auf dem Gantryprofil. Wegen der zwei Y-Wagen muss d
 | Glatte Umlenkrollen | 10 | 2 | Ø 12 angenommen, 5-mm-Bohrung |
 | Motorriemenscheiben | 8 | 2 | 20T, 5-mm-Bohrung |
 
-Alle Umlenkrollen laufen auf einer festen M5-Achse; die Rollen sind mit 1-mm-/1,5-mm-Scheiben und Ø-8-mm-/5,3-mm-Distanzhülsen höhenzentriert. Die Doppellager berühren nur ihren Innenring. Die Motorriemenscheiben sitzen auf der Motorwelle und laufen in den Motorlagerungen.
+Alle Umlenkrollen laufen auf einer festen M5-Achse; die Rollen sind mit 1-mm-/1,5-mm-Scheiben und Ø-8-mm-/5,3-mm-Distanzhülsen höhenzentriert. Die Doppellager berühren nur ihren Innenring. An den vorderen Umlenkblöcken und den hinteren Rollen am Motorhalter sitzen dafür gedruckte Stufenscheiben P14 (Bund zur Rolle, 1,0 mm unten, 1,5 mm unter dem Kopf; Schraube mit mittelfester Schraubensicherung). Die Motorriemenscheiben sitzen auf der Motorwelle und laufen in den Motorlagerungen.
 
 ### CoreXY-Riemenbahn
 
