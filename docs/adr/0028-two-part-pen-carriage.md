@@ -10,12 +10,12 @@ The pen carriage (`pen-carriage.stl`, P1) was one part: a 6 mm plate on the fron
 ## Decision
 
 - The carriage is split in the plane y = 201, the front face of the plate on the X carriage.
-- **Carriage base** (`pen-carriage.stl`, P1, keeps its file name): plate on the X carriage (4 × M3, 20 × 20 pattern, unchanged), arm, belt clamp tower, chain plate. New: 5 holes Ø 4.0 through the plate for brass threaded inserts M3 × 5.8 (BOM pos 23), melted in from the front, flush. Positions (x, z): (±26, 42), (−22, 80), (−22, 100), (−3, 100). The left plate edge still triggers the X endstop.
-- **Pen module** (`pen-module.stl`, P13, new): the old lower and upper lugs and the servo frame, unchanged in shape and position, plus a frame in the same depth (y 192…201) that joins them: two posts x ±(23…29), z 29…69, beside the pen holder (which reaches x ±22, 1 mm clearance), and an upper block x −29…29, z 69…107 around the servo window. Fixed from the front with 5 × M3 × 12 (DIN 912) into the inserts.
+- **Carriage base** (`pen-carriage.stl`, P1, keeps its file name): plate on the X carriage (4 × M3, 20 × 20 pattern, unchanged), arm, belt clamp tower, chain plate. New: 5 holes Ø 4.0 through the plate for brass threaded inserts M3 × 5.8 (BOM pos 23), melted in from the front, flush. Positions (x, z): (±26, 42), (−22, 80), (−22, 100), (−13, 100) (until 2026-12-17 the last one was at (−3, 100), inside the pen). The left plate edge still triggers the X endstop.
+- **Pen module** (`pen-module.stl`, P13, new): the old lower and upper lugs and the servo frame, unchanged in shape and position, plus a frame in the same depth (y 192…201) that joins them: two posts x ±(23…29), z 29…69, beside the pen holder (which reaches x ±22, 1 mm clearance), and an upper block x −29…29, z 69…107 around the servo window. Since 2026-12-17 the frame has a Ø 14 clearance round the pen axis (z 60…112): before, the block reached 3 mm into the Ø 10 pen. Fixed from the front with 5 × M3 × 12 (DIN 912) into the inserts.
 - Pen centre, pin bores, springs, servo frame and pen holder (P2) stay where they were. The pen centre stays at y = `gy` − 40.
 - Assembly order: the module is assembled on the bench (springs, holder, pins pressed in from below as in ADR 0016, servo, horn) and screwed on as one unit. The four X carriage screws (counterbores at x ±10, z 37 / 57) stay reachable with the module fitted.
 - Both parts print lying on the face y = 201, without supports.
-- The STL files are made with `cad/pen-carriage-split.py` from the one-part STL (state of ADR 0025). The SolidCraft master does not contain the split yet.
+- The STL files are made with `cad/pen-carriage-split.py` from the one-part STL (state of ADR 0025). The SolidCraft master contains the split since 2026-12-17.
 
 ## Alternatives considered
 

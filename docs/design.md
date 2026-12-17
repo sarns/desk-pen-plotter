@@ -25,8 +25,8 @@ State: 2026-12-10. Everything described here is modelled in CAD. Nothing is buil
 | Total footprint with motors | approx. 564 × 534 mm |
 | Travel | 430 × 332 mm by model limits (A3 landscape: 420 × 297 mm) |
 | Limits in the model | `cx` -215 to 215, `gy` 75 to 407 |
-| Belt plane A (red) | 68 mm above the table |
-| Belt plane B (green) | 79 mm above the table |
+| Belt plane A (red) | 68 mm above the table (69 mm at the gantry since 2026-12-17, see [Gantry brackets](#gantry-brackets)) |
+| Belt plane B (green) | 79 mm above the table (80 mm at the gantry) |
 
 The usable Y travel after homing is quoted as approx. 327 mm elsewhere in this repository (`Y_MAX` in `config.py` is 327.0). The 332 mm figure is the raw range of the model limits.
 
@@ -40,7 +40,7 @@ Requirement: the plotter finds its own zero after power-up, so the software is a
 - Homing runs with the pen raised: Y first towards the rear, then X to the left ([ADR 0018](./adr/0018-homing-y-before-x.md)). Afterwards the travel limits apply. With the Y switch at the rear, the front limit stays at `gy` ≥ 75. Y travel is then about 327 mm (A3 needs 297 mm).
 - The firmware side is in [firmware/README.md](../firmware/README.md).
 
-In the model, `Endschalterhalter_X` sits at the left end face of the gantry profile. The left edge of the pen carriage triggers it. `Endschalterhalter_Y` sits on the rear profile. The rear edge of the left gantry bracket triggers it.
+The X switch sits on a console of the left gantry bracket, in front of the left end of the gantry profile (since 2026-12-17, [ADR 0029](./adr/0029-gantry-brackets-with-walls.md); before that on `Endschalterhalter_X`, screwed into the profile end). The left edge of the pen carriage triggers it. `Endschalterhalter_Y` sits on the rear profile. The rear edge of the left gantry bracket triggers it.
 
 The endstops give the zero point and the travel limits. Steps per millimetre and squareness are calibrated additionally with a drawn test figure.
 
@@ -75,7 +75,7 @@ Since 2026-12-16 both ends of each Y rail are held sideways, so the rails sit ce
 - **Front:** fork on the idler block. Two cheeks beside the rail (y 29…46, z 20…26) and a bridge over the rail start (y 30…36, z 28.4…31). The Y carriage only reaches y ≈ 52.6 at `gy` = 75. The block can still slide forward for belt tension.
 - **Rear:** `rail-end-rear.stl` (2 ×) in the upper slot behind the rail end, y 416…458, 6 mm thick, one countersunk M5 × 10 with a hammer nut at y = 445, key in the slot opening. Two flat lips (z 20…22) hold the rail from y 416 to 430. The carriage reaches y = 430 at `gy` = 407 and has about 3 mm clearance above the profile (MGN12H H1 = 3), hence only 2 mm.
 - Fit the rails with the front blocks and rear end pieces in place, then tighten the M3 rail screws.
-- Built with `cad/rail-centering.py` from the idler block STL state before 2026-12-16; not yet in the SolidCraft master.
+- Built with `cad/rail-centering.py` from the idler block STL state before 2026-12-16. In the SolidCraft master since 2026-12-17 (fork features `ub27_*` on `Umlenkblock_links`/`_rechts`, bodies `Druck_Schienenende_hinten_links`/`_rechts`).
 
 ### Roller bearings
 
@@ -108,9 +108,9 @@ The M5 axle screw of the front and rear toothed rollers is tightened firmly into
 
 ![Carriage base and pen module](./images/pen-carriage-split.png)
 
-- **Carriage base** (`pen-carriage.stl`, P1): plate at the front of the X carriage (4 × M3, 20 × 20 mm pattern), an arm over the gantry to a clamp tower behind it. The tower has one slot per belt plane with GT2 tooth grooves and two M3 clamp screws, so four belt ends in total. Five holes Ø 4.0 through the plate take brass inserts M3 × 5.8, melted in from the front and flush, at (x, z) = (±26, 42), (−22, 80), (−22, 100), (−3, 100).
-- **Pen module** (`pen-module.stl`, P13): lower and upper lugs for the steel pins and the servo frame, in the same place as before, joined by two posts x ±(23…29), z 29…69 (1 mm beside the pen holder) and an upper block x −29…29, z 69…107. Depth y 192…201. Fixed with 5 × M3 × 12 from the front into the inserts. The X carriage screws stay reachable with the module fitted. Assemble the module completely on the bench (springs, holder, pins, servo), then screw it on.
-- Both parts print lying on the face y = 201, without supports. Made with `cad/pen-carriage-split.py` from the one-part STL; not yet in the SolidCraft master.
+- **Carriage base** (`pen-carriage.stl`, P1): plate at the front of the X carriage (4 × M3, 20 × 20 mm pattern), an arm over the gantry to a clamp tower behind it. The tower has one slot per belt plane with GT2 tooth grooves and two M3 clamp screws, so four belt ends in total. Five holes Ø 4.0 through the plate take brass inserts M3 × 5.8, melted in from the front and flush, at (x, z) = (±26, 42), (−22, 80), (−22, 100), (−13, 100).
+- **Pen module** (`pen-module.stl`, P13): lower and upper lugs for the steel pins and the servo frame, in the same place as before, joined by two posts x ±(23…29), z 29…69 (1 mm beside the pen holder) and an upper block x −29…29, z 69…107 with a Ø 14 clearance round the pen axis (x 0, y = `gy` − 40), so pens Ø 8–12 do not touch the block. Depth y 192…201. Fixed with 5 × M3 × 12 from the front into the inserts. The X carriage screws stay reachable with the module fitted. Assemble the module completely on the bench (springs, holder, pins, servo), then screw it on.
+- Both parts print lying on the face y = 201, without supports. Made with `cad/pen-carriage-split.py` from the one-part STL. In the SolidCraft master since 2026-12-17 (bodies `Druck_Stiftschlitten` and `Druck_Stiftmodul`, screws `Schrauben_Stiftmodul`).
 - **Pen holder** (`pen-holder.stl`): slides on two steel pins Ø 3 mm. V-seat and M4 clamp screw for pens Ø 8–12 mm.
 - **Lift:** servo MG90S. A pin on the servo horn engages a slot in the holder and lifts it at the top edge of the slot. Lift 5.2 mm ([ADR 0009](./adr/0009-servo-pen-lift-springs.md)).
 - **Contact force:** on each steel pin sits a compression spring (wire 0.3 mm, outer Ø 4 mm, free length 18 mm) between the upper tab of the carriage and a 5 mm deep pocket in the holder. With the pen down it is compressed to 15 mm, with the pen up to 9.8 mm. With an estimated 0.16 N/mm per spring, the pen presses with approx. 1 N on the paper. When lifting, the servo has to overcome approx. 2.7 N (it delivers approx. 18 N at the horn). With the pen down the pin hangs 2.3 mm free below the top edge of the slot. So the spring presses the pen down, and paper or pen height may vary by up to 2.3 mm. The spring force is calculated, not measured. Pens that press too hard scratch, then use a softer spring.
@@ -161,20 +161,20 @@ Files are in [`print/`](../print/). The CAD model keeps the original German body
 | `motor-mount-left.stl` | `Motorhalter_links` | Motor A, roller for belt B behind it; cable passage 8 × 7 mm at the bottom of the flange wall; corner cheek on hammer nuts (see [Motor mounts](#motor-mounts)) |
 | `motor-mount-right.stl` | `Motorhalter_rechts` | Motor B, roller for belt A in front of it; corner cheek on hammer nuts (see [Motor mounts](#motor-mounts)) |
 | `idler-block-left.stl`, `idler-block-right.stl` | `Umlenkblock_links`, `Umlenkblock_rechts` | front rollers; fork that centres the Y rail start |
-| `rail-end-rear.stl` (2 ×) | none (generated by `cad/rail-centering.py`) | centres the rear end of each Y rail |
+| `rail-end-rear.stl` (2 ×) | `Schienenende_hinten_links`, `Schienenende_hinten_rechts` (generated by `cad/rail-centering.py`) | centres the rear end of each Y rail |
 | `gantry-plate-left.stl`, `gantry-plate-right.stl` | `Gantryplatte_links`, `Gantryplatte_rechts` | roller carrier in C shape on the gantry profile (bottom, top, web at the rear) |
-| `gantry-bracket-left.stl`, `gantry-bracket-right.stl` | `Gantryhalter_links`, `Gantryhalter_rechts` | connect Y carriage and gantry profile |
+| `gantry-bracket-left.stl`, `gantry-bracket-right.stl` | `Gantryhalter_links`, `Gantryhalter_rechts` (generated by `cad/gantry-bracket-walls.py`) | connect Y carriage and gantry profile; back wall, left also X switch console (see [Gantry brackets](#gantry-brackets)) |
 | `pen-carriage.stl` | `Stiftschlitten` (only the part behind y = 201; split by `cad/pen-carriage-split.py`) | carriage base: plate on the X carriage, belt clamps, chain plate, 5 inserts M3 for the pen module |
-| `pen-module.stl` | none yet (front part of `Stiftschlitten`, generated by `cad/pen-carriage-split.py`) | pen module: lugs for the steel pins, servo frame, screwed to the carriage base |
+| `pen-module.stl` | `Stiftmodul` (front part of the old `Stiftschlitten`, generated by `cad/pen-carriage-split.py`) | pen module: lugs for the steel pins, servo frame, screwed to the carriage base |
 | `pen-holder.stl` | `Stifthalter` | pen holder that moves vertically, with spring pockets |
-| `endstop-holder-x.stl`, `endstop-holder-y.stl` | `Endschalterhalter_X`, `Endschalterhalter_Y` | holders for the micro switches |
+| `endstop-holder-y.stl` | `Endschalterhalter_Y` | holder for the Y micro switch (the X switch sits on the left gantry bracket; `endstop-holder-x.stl` was dropped on 2026-12-17) |
 | `corner-bridge-left.stl`, `corner-bridge-right.stl` | `Eckbruecke_links`, `Eckbruecke_rechts` | upper support of the rear corner rollers |
 | `chain-mount-y.stl` | `Kettenhalter_Y` | fixed end of the Y drag chain at the left profile |
 | `controller-mount.stl` | `Controllerhalter` | carrier for the SKR Pico behind the rear profile |
 | `drill-jig-2020.stl` | none (tool, generated by `cad/drill-jig-2020.py`) | drill jig for the Ø 5.5 cross holes of the end-face joints, 10 mm from the side profile ends |
 | `idler-washer-1.0mm.stl`, `idler-washer-1.5mm.stl`, `idler-washer-2.0mm.stl` | none (generated by `cad/idler-washer.py`) | stepped washers for the toothed rollers on the idler blocks and motor mounts; clamp only the bearing inner ring (see [Idler washers](#idler-washers)) |
 
-Proposal: PETG, 4 perimeters, 40 % infill. Motor mounts need supports. Carriage base and pen module print without supports, lying on the face y = 201. Print the gantry plates lying on the web. Print the controller mount lying on its base, without supports.
+Proposal: PETG, 4 perimeters, 40 % infill. Motor mounts need supports. Carriage base and pen module print without supports, lying on the face y = 201. Print the gantry plates lying on the web. Print the gantry brackets lying on their underside (z = 33), without supports. Print the controller mount lying on its base, without supports.
 
 ### Motor mounts
 
@@ -187,9 +187,9 @@ The purchased profiles have no thread in the core bore, so the motor mounts no l
 - **Corner screw:** the cheek has a Ø 11 clearance hole at y = 450 for the head of the frame corner screw M5 × 30, which stays reachable with the hex key. Fit the motor mount after the frame is screwed together.
 - The old hole in the end face (x = ±240) is closed.
 - Left only: the cable passage in the flange wall moved outwards to x -266…-258, z 0…7, so the signal bundle runs past the outside of the cheek.
-- Below z = 33 nothing moves outside the side profiles at the rear (gantry bracket and X endstop holder start at z = 33 and 37.5). The Y drag chain lies at x ≈ -280…-268, outside the cheek (outer face x = -256).
+- Below z = 33 nothing moves outside the side profiles at the rear (the gantry brackets start at z = 33). The Y drag chain lies at x ≈ -280…-268, outside the cheek (outer face x = -256).
 
-The cheek was added to the STL files with `cad/motor-mount-hammer-nuts.py` (manifold3d + trimesh), starting from the STL state before 2026-12-16. The SolidCraft master `cad/desk-pen-plotter.sc` does not contain it yet ([open issues](./open-issues.md)).
+The cheek was added to the STL files with `cad/motor-mount-hammer-nuts.py` (manifold3d + trimesh), starting from the STL state before 2026-12-16. Since 2026-12-17 it is also in the SolidCraft master `cad/desk-pen-plotter.sc` (features `mh26_*`).
 
 ### Gantry plates
 
@@ -198,6 +198,32 @@ The cheek was added to the STL files with `cad/motor-mount-hammer-nuts.py` (mani
 Lower and upper plate are one part, joined by a 4 mm thick web at the rear ([ADR 0014](./adr/0014-c-shaped-gantry-plates.md)). Roller and sleeves are slid in from the front, the M5 screw comes from above, and the nut sits in a hexagonal pocket on top of the lower plate. The pocket is rotated so that it does not cut into the M4 countersinks. The nut takes about 3 mm of thread with M5 × 30. The web is 27 mm long on the left and only 12 mm on the right, because on the right the X drag chain reaches the plate when the carriage is fully right.
 
 On the profile the lower plate sits with two M4 countersunk screws in the upper slot, at x = ±236.5 and ±226, 10.5 mm apart so that two slot nuts fit side by side. For the inner screw, the lower plate has a tongue (13 × 20 × 5 mm) out to x = ±219. Further out did not work: there is no room for a slot nut before the profile end, and the countersink would cut into the nut pocket of the roller.
+
+### Gantry brackets
+
+![New gantry brackets](./images/gantry-bracket-walls.png)
+
+Since 2026-12-17 ([ADR 0029](./adr/0029-gantry-brackets-with-walls.md)). The old 4 mm plates were too thin for the M3 screws, their two M5 screws were only 8 mm apart, and the X endstop holder needed a thread in the profile end that the profiles do not have.
+
+- **Base plate 5 mm** (z 33…38). The gantry profile and everything on it now sits **1 mm higher** (profile z 38…58).
+- **To the Y carriage:** 4 × countersunk M3 × 8 (DIN 7991) in 90° countersinks at the top, 20 × 20 mm pattern. The screw sticks out 3.0 mm, the carriage thread is 3.5 mm deep. Screw the brackets to the carriages first, then lay the profile in.
+- **Back wall** 6 mm, up to z = 57.5, on the rear face of the profile. Countersunk M5 × 10 + hammer nut in the rear slot: right 1 × at x = 241, left 2 × at x = -240 / -220. The right wall ends at x = 232, before the X chain angle.
+- **Lip at the front** up to z = 40.5 (the X rail starts at z = 42). The profile lies between lip and wall.
+- **Bottom:** 2 × countersunk M5 × 10 from below + hammer nut in the bottom slot, at x = ±204 and ±219 (15 mm apart), inside the Y carriage. The screw sticks out 5 mm into the slot, as the old M5 × 6 pan head did.
+- **Left only:** end wall x -256…-250 as a stop for the profile end; console for the X switch (KW4-3Z-3, 2 × M2 × 10, holes x = -258, y = 199 / 209, nuts from below through Ø 5 holes), at the same place as before and 1 mm higher; arm for the moving end of the Y chain (unchanged). The console leaves 3 mm free at x -253…-250 for the carriage overtravel.
+- The rear edge of the left bracket stays at y = 252.5 and triggers the Y switch as before.
+- Checked against the frame parts over `gy` 75…407 and against carriage, gantry plates, X rail and chain angle over `cx` -219…219: no new contacts.
+
+**Belt height.** The gantry rollers and the belt clamps on the carriage are now 1 mm higher than the rollers at the corners. Over the shortest belt runs (about 50 mm at the front, 80 mm at the rear) that is about 1°. To bring the corners up as well:
+
+| Place | Change |
+|---|---|
+| Motor pulleys A and B | loosen the grub screws, move 1 mm up the shaft |
+| Front rollers (idler blocks) | 2.0 mm washer below instead of 1.0 mm; the M5 × 16 axle then has 1 mm less thread in the insert |
+| Rear left roller (belt B) | below 2.0 mm instead of 1.0 mm, above 0.5 mm shim (DIN 988, 5 × 10 × 0.5) instead of 1.5 mm |
+| Rear right roller (belt A) | below 2.0 mm instead of 1.0 mm, spacer sleeve 11.5 mm instead of 12.5 mm (file 1 mm off) |
+
+Generated with `cad/gantry-bracket-walls.py` (manifold3d + trimesh) from scratch, not from the old STL. In the SolidCraft master since 2026-12-17: brackets rebuilt as features `gh29_*` (they follow `gy`), screws and hammer nuts `v29_*`. Everything on the gantry is lifted by the user parameter `gz` = 1 mm (feature `f_Gantry_anheben_ADR0029`). The pen body `Stift` is not lifted, its tip stays on the paper. The Y belt runs between corner and gantry (`Riemen_A2`, `_A5`, `_B2`, `_B5`) stay at corner height, so in the model they touch the lifted gantry roller flanges by 0.5 mm until the corners are raised as in the table above.
 
 ## Frame corners
 
@@ -225,7 +251,7 @@ Quantities and totals are in the [BOM](./bom.md). Here only lengths, head types 
 
 **Slot nuts.** All M5 slot nuts are hammer nuts for slot 6 ([ADR 0020](./adr/0020-hammer-nuts.md)). They can be put into the slot from above after assembly and turned across with the screw. Sliding T-nuts would have to be pushed in from the profile end before assembly.
 
-**Screw length in slot 6:** clamp thickness plus approx. 4 mm. A longer screw bottoms out in the slot before it tightens. That is why the screws at the gantry bracket and at endstop holder Y are only 6 mm long: under the head there is only 1.1 mm or 1.3 mm of plastic.
+**Screw length in slot 6:** clamp thickness plus approx. 4 mm. A longer screw bottoms out in the slot before it tightens. That is why the screws at endstop holder Y are only 6 mm long: under the head there is only 1.3 mm of plastic. The gantry brackets use countersunk M5 × 10 through 5 or 6 mm of plastic.
 
 ### Belt drive
 
@@ -263,15 +289,14 @@ Assembly order: first screw the motor mounts to the frame, then insert the motor
 | Part | Where |
 |---|---|
 | Button head screw M3 × 8 (DIN 7984) | carriage to X carriage |
-| Button head screw M3 × 6 | gantry bracket to Y carriage |
+| Countersunk screw M3 × 8 (DIN 7991) | gantry bracket to Y carriage (4 per bracket) |
 | Screw M3 × 10 | belt clamps |
 | Cap screw M3 × 12 (DIN 912) + threaded insert M3 × 5.8 | pen module to carriage base (5 ×, [ADR 0028](./adr/0028-two-part-pen-carriage.md)) |
-| Low-head screw M5 × 6 (ISO 7380) + slot nut M5 | gantry bracket to gantry profile |
+| Countersunk screw M5 × 10 + hammer nut M5 | gantry bracket to gantry profile: left 2 bottom + 2 back wall, right 2 bottom + 1 back wall |
 | Low-head screw M5 × 6 (ISO 7380) + slot nut M5 | endstop holder Y |
-| Cap screw M5 × 12 (DIN 912) | endstop holder X (thread in the profile end face) |
 | Screw M4 × 16 | pen clamp |
 | Screw M2 × 8 | servo |
-| Screw M2 × 10 + nut | micro switch KW4-3Z-3 (holes in the holder 10 mm apart) |
+| Screw M2 × 10 + nut | micro switch KW4-3Z-3 (holes in the holder or bracket console 10 mm apart) |
 | Steel pin Ø 3 × 45 mm | pen guide (press fit, pressed in from below), standard length ([ADR 0025](./adr/0025-steel-pins-45mm.md)) |
 | Screw M3 × 8 + slot nut M3 | rails (25 mm pitch; the model has every hole, the BOM counts every second one plus reserve) |
 
