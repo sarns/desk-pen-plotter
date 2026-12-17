@@ -13,14 +13,13 @@ State: 2026-12-12. Nothing is built. Every item below is open.
 - [ ] Slot nuts are simplified as boxes with a 3.6 mm deep chamber. The screw lengths apply to flat slot nuts for slot 6. Check the height when buying.
 - [ ] Fit of the slot nuts from roboter-bausatz.de: the M4 nuts are listed for "V-Slot", and a review says the M3 hammer nuts did not fit the shop's profiles. The profile comes from alu-verkauf.de. Order a few extra and test before assembly.
 - [ ] Fit of the hammer nuts in the AV profiles ([ADR 0020](./adr/0020-hammer-nuts.md)) is not tested.
-- [ ] Motor mounts: the corner cheek ([ADR 0026](./adr/0026-motor-mount-hammer-nuts.md)) exists only in the STL files. Model it in `cad/desk-pen-plotter.sc` (bodies `Motorhalter_links`, `Motorhalter_rechts`) and export the STEP again. The same applies to the rail fork on the idler blocks and `rail-end-rear` ([ADR 0027](./adr/0027-rail-centering.md)).
 - [ ] Rail centring: fork gap 12.2 mm and the 2 mm lips under the carriage (about 1 mm clearance) are not tested. Print one rear end piece first and check against rail and carriage.
 - [ ] Gantry plates: the two M4 slot nuts sit 0.5 mm apart. That holds for slot nuts up to 10 mm long, longer ones do not fit.
 
 ## Motion
 
 - [ ] Thread depth in the MGN12H carriage is not checked. Shorten M3 screws that are too long. Since 2026-12-17 the gantry brackets are 5 mm thick, so M3 × 8 countersunk sticks out 3.0 mm ([ADR 0029](./adr/0029-gantry-brackets-with-walls.md)).
-- [ ] Gantry brackets ([ADR 0029](./adr/0029-gantry-brackets-with-walls.md)): exist only in the STL files. Model them in `cad/desk-pen-plotter.sc` (raise the gantry group by 1 mm, delete `Endschalterhalter_X`) and export the STEP again. Decide whether to bring the corner rollers and motor pulleys up by 1 mm too ([design.md](./design.md#gantry-brackets)).
+- [ ] Gantry brackets ([ADR 0029](./adr/0029-gantry-brackets-with-walls.md)): decide whether to bring the corner rollers and motor pulleys up by 1 mm too ([design.md](./design.md#gantry-brackets)). Until then the Y belt runs in the CAD model (`Riemen_A2`, `_A5`, `_B2`, `_B5`) touch the lifted gantry roller flanges by 0.5 mm.
 - [ ] Gantry plates: approx. 1.6 mm remain between web and roller, and 1.3 mm (left) or 2.3 mm (right) between web and belt. Measure the rollers first.
 - [ ] Roller dimensions are assumed (width 9 mm, flange Ø 18 mm). Measure the purchased rollers before printing.
 - [ ] Front idler rollers are supported on one side only. Whether the roller tilts and the belt wanders shows only after assembly. If so, add a bridge as at the rear.
@@ -30,7 +29,8 @@ State: 2026-12-12. Nothing is built. Every item below is open.
 ## Pen carriage
 
 - [ ] Servo and horn dimensions are assumed. The belt clamp with tooth grooves is untested. Print the carriage and pen holder first and test with the real parts.
-- [ ] Two-part carriage ([ADR 0028](./adr/0028-two-part-pen-carriage.md)): the screwed joint of base and pen module is untested; the posts leave about 1.3 mm wall beside the lower M3 holes. Insert hole Ø 4.0 is not taken from the BN1052 datasheet, check it against the bought inserts. Model the split in `cad/desk-pen-plotter.sc` (body `Stiftschlitten`, new pen module) and export the STEP again.
+- [ ] Two-part carriage ([ADR 0028](./adr/0028-two-part-pen-carriage.md)): the screwed joint of base and pen module is untested; the posts leave about 1.3 mm wall beside the lower M3 holes. Insert hole Ø 4.0 is not taken from the BN1052 datasheet, check it against the bought inserts.
+- [ ] Pen module collides with the pen: the upper block (x −29…29, y 192…201, z 69…107) reaches 3 mm into the Ø 10 pen at y = `gy` − 40 (pen back at y 195), about 740 mm³ in the CAD interference check, and the head of the M3 screw at (−3, 100) sits in the pen as well. The one-part carriage had no such overlap. Needs a pen slot or recess in the block (and moving that screw) before `pen-module.stl` is printed.
 - [ ] Spring rate of the pen holder is estimated. Check the contact force on the built machine.
 
 ## Electronics and firmware

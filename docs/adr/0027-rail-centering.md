@@ -29,7 +29,7 @@ Each rail end is held sideways by a printed fork with 12.2 mm gap:
 
 - Two more printed parts, two more hammer nuts and countersunk M5 × 10.
 - Low rear lips: only about 1 mm clearance to the carriage underside, not tested.
-- Geometry exists only in the STL files (`cad/rail-centering.py`), not in the SolidCraft master.
+- Geometry was first built in the STL files (`cad/rail-centering.py`) and brought into the SolidCraft master on 2026-12-17.
 
 ## Related
 

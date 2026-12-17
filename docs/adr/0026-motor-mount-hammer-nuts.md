@@ -34,7 +34,7 @@ The end face screw is dropped. Each mount gets a corner cheek that reaches aroun
 
 - Four more hammer nuts M5 (BOM pos 5: 6 → 10). The M5 × 12 countersunk screws are no longer needed.
 - The mount can only be fitted after the frame corner screw is in, because its head sits in the cheek's clearance hole.
-- The cheek exists only in the STL files (built by `cad/motor-mount-hammer-nuts.py`). The SolidCraft master has to be updated ([0007](0007-solidcraft-single-source.md)).
+- The cheek was first built in the STL files (`cad/motor-mount-hammer-nuts.py`) and brought into the SolidCraft master on 2026-12-17 ([0007](0007-solidcraft-single-source.md)).
 
 ## Related
 

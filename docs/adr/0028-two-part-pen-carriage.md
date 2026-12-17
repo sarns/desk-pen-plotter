@@ -15,7 +15,7 @@ The pen carriage (`pen-carriage.stl`, P1) was one part: a 6 mm plate on the fron
 - Pen centre, pin bores, springs, servo frame and pen holder (P2) stay where they were. The pen centre stays at y = `gy` − 40.
 - Assembly order: the module is assembled on the bench (springs, holder, pins pressed in from below as in ADR 0016, servo, horn) and screwed on as one unit. The four X carriage screws (counterbores at x ±10, z 37 / 57) stay reachable with the module fitted.
 - Both parts print lying on the face y = 201, without supports.
-- The STL files are made with `cad/pen-carriage-split.py` from the one-part STL (state of ADR 0025). The SolidCraft master does not contain the split yet.
+- The STL files are made with `cad/pen-carriage-split.py` from the one-part STL (state of ADR 0025). The SolidCraft master contains the split since 2026-12-17.
 
 ## Alternatives considered
 
