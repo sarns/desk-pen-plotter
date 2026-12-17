@@ -8,7 +8,7 @@ Note "not in stock": the price was read, but the page showed "no longer availabl
 
 Position numbers are kept stable. Positions 12, 16, 17, 31, 32, 35, 36 and 39 are unused. Positions are listed by group, not strictly in numeric order. For the reasoning behind parts and screw lengths see [design.md](design.md) and the [ADRs](adr/README.md). Wiring details and cable lengths are in [wiring.md](wiring.md).
 
-The exploded view below labels the parts with these position numbers; printed parts are labelled P1–P12 (see [Printed parts](#printed-parts)). A3 PDF: [exploded-overview.pdf](exploded-overview.pdf).
+The exploded view below labels the parts with these position numbers; printed parts are labelled P1–P13, P8 is dropped (see [Printed parts](#printed-parts)). A3 PDF: [exploded-overview.pdf](exploded-overview.pdf).
 
 ![Exploded view with BOM positions](images/exploded-overview.png)
 
