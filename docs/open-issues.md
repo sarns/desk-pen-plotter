@@ -30,7 +30,6 @@ State: 2026-12-12. Nothing is built. Every item below is open.
 
 - [ ] Servo and horn dimensions are assumed. The belt clamp with tooth grooves is untested. Print the carriage and pen holder first and test with the real parts.
 - [ ] Two-part carriage ([ADR 0028](./adr/0028-two-part-pen-carriage.md)): the screwed joint of base and pen module is untested; the posts leave about 1.3 mm wall beside the lower M3 holes. Insert hole Ø 4.0 is not taken from the BN1052 datasheet, check it against the bought inserts.
-- [ ] Pen module collides with the pen: the upper block (x −29…29, y 192…201, z 69…107) reaches 3 mm into the Ø 10 pen at y = `gy` − 40 (pen back at y 195), about 740 mm³ in the CAD interference check, and the head of the M3 screw at (−3, 100) sits in the pen as well. The one-part carriage had no such overlap. Needs a pen slot or recess in the block (and moving that screw) before `pen-module.stl` is printed.
 - [ ] Spring rate of the pen holder is estimated. Check the contact force on the built machine.
 
 ## Electronics and firmware
