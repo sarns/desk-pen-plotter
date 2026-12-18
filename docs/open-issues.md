@@ -14,6 +14,8 @@ State: 2026-12-12. Nothing is built. Every item below is open.
 - [ ] Fit of the slot nuts from roboter-bausatz.de: the M4 nuts are listed for "V-Slot", and a review says the M3 hammer nuts did not fit the shop's profiles. The profile comes from alu-verkauf.de. Order a few extra and test before assembly.
 - [ ] Fit of the hammer nuts in the AV profiles ([ADR 0020](./adr/0020-hammer-nuts.md)) is not tested.
 - [ ] Rail centring: fork gap 12.2 mm and the 2 mm lips under the carriage (about 1 mm clearance) are not tested. Print one rear end piece first and check against rail and carriage.
+- [ ] Gantry plates collide with the X carriage at the ends of X travel: the lower plate's front lip (|x| 232…267, y 212…220, top of the profile) is in the path of the MGN12H carriage (y 207…217, 3.5 mm above the profile top) from |`cx`| ≈ 209.3. CAD interference about 100 mm³ at `cx` = ±215, 170 mm³ at ±219, both sides, every `gy`. Found 2026-12-18 once the carriage was modelled 10 mm deep. Proposed fix: notch the lip at |x| 231…243.5 (removes about 0.3 cm³ per plate, the plate stays one piece); reprint both plates. Until then keep X travel within ±209.
+- [ ] At `cx` = ±219 (carriage on the hard stop) and `gy` = 75 the pen touches the front corner brackets (`Winkel_VL`/`_VR` and their screws, about 30 mm³); at ±215 it is clear.
 - [ ] Gantry plates: the two M4 slot nuts sit 0.5 mm apart. That holds for slot nuts up to 10 mm long, longer ones do not fit.
 
 ## Motion
