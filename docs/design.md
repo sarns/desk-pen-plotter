@@ -199,6 +199,8 @@ The cheek was added to the STL files with `cad/motor-mount-hammer-nuts.py` (mani
 
 Lower and upper plate are one part, joined by a 4 mm thick web at the rear ([ADR 0014](./adr/0014-c-shaped-gantry-plates.md)). Roller and sleeves are slid in from the front, the M5 screw comes from above, and the nut sits in a hexagonal pocket on top of the lower plate. The pocket is rotated so that it does not cut into the M4 countersinks. The nut takes about 3 mm of thread with M5 × 30. The web is 27 mm long on the left and only 12 mm on the right, because on the right the X drag chain reaches the plate when the carriage is fully right.
 
+**Notch for the X carriage** (since 2026-12-18, `cad/gantry-plate-notch.py`): the MGN12H X carriage reaches back to y = 217 and up to z = 61.5 and ran into the front edge of the lower plate from |`cx`| ≈ 210. The lower plate now has a notch through its full thickness at |x| 231.5…242.7, y 212…218. Roller axle, sleeve and nut pocket lie behind it.
+
 On the profile the lower plate sits with two M4 countersunk screws in the upper slot, at x = ±236.5 and ±226, 10.5 mm apart so that two slot nuts fit side by side. For the inner screw, the lower plate has a tongue (13 × 20 × 5 mm) out to x = ±219. Further out did not work: there is no room for a slot nut before the profile end, and the countersink would cut into the nut pocket of the roller.
 
 ### Gantry brackets
