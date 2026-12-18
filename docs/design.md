@@ -208,9 +208,9 @@ On the profile the lower plate sits with two M4 countersunk screws in the upper 
 Since 2026-12-17 ([ADR 0029](./adr/0029-gantry-brackets-with-walls.md)). The old 4 mm plates were too thin for the M3 screws, their two M5 screws were only 8 mm apart, and the X endstop holder needed a thread in the profile end that the profiles do not have.
 
 - **Base plate 5 mm** (z 33…38). The gantry profile and everything on it now sits **1 mm higher** (profile z 38…58).
-- **To the Y carriage:** 4 × countersunk M3 × 8 (DIN 7991) in 90° countersinks at the top, 20 × 20 mm pattern. The screw sticks out 3.0 mm, the carriage thread is 3.5 mm deep. Screw the brackets to the carriages first, then lay the profile in.
+- **To the Y carriage:** 3 × countersunk M3 × 8 (DIN 7991) in 90° countersinks at the top, in the 20 × 20 mm pattern without the inner front hole (its head would sit in the path of the X carriage). The screw sticks out 3.0 mm, the carriage thread is 3.5 mm deep. Screw the brackets to the carriages first, then lay the profile in.
 - **Back wall** 6 mm, up to z = 57.5, on the rear face of the profile. Countersunk M5 × 10 + hammer nut in the rear slot: right 1 × at x = 241, left 2 × at x = -240 / -220. The right wall ends at x = 232, before the X chain angle.
-- **Lip at the front** up to z = 40.5 (the X rail starts at z = 42). The profile lies between lip and wall.
+- **Front edge** at y = 218 wherever the X carriage passes (|x| ≤ 243.5). The MGN12H X carriage reaches back to y = 217 and down to z = 34.5, and at `cx` = ±219 out to |x| = 241.7 (fixed 2026-12-18; until then the bracket started at y = 213 and the carriage ran into it). Further out (|x| 243.5…256) the plate reaches forward to y = 213 with a **lip** up to z = 40.5 (the X rail starts at z = 42). The profile lies between lip and wall.
 - **Bottom:** 2 × countersunk M5 × 10 from below + hammer nut in the bottom slot, at x = ±204 and ±219 (15 mm apart), inside the Y carriage. The screw sticks out 5 mm into the slot, as the old M5 × 6 pan head did.
 - **Left only:** end wall x -256…-250 as a stop for the profile end; console for the X switch (KW4-3Z-3, 2 × M2 × 10, holes x = -258, y = 199 / 209, nuts from below through Ø 5 holes), at the same place as before and 1 mm higher; arm for the moving end of the Y chain (unchanged). The console leaves 3 mm free at x -253…-250 for the carriage overtravel.
 - The rear edge of the left bracket stays at y = 252.5 and triggers the Y switch as before.
@@ -291,7 +291,7 @@ Assembly order: first screw the motor mounts to the frame, then insert the motor
 | Part | Where |
 |---|---|
 | Button head screw M3 × 8 (DIN 7984) | carriage to X carriage |
-| Countersunk screw M3 × 8 (DIN 7991) | gantry bracket to Y carriage (4 per bracket) |
+| Countersunk screw M3 × 8 (DIN 7991) | gantry bracket to Y carriage (3 per bracket) |
 | Screw M3 × 10 | belt clamps |
 | Cap screw M3 × 12 (DIN 912) + threaded insert M3 × 5.8 | pen module to carriage base (5 ×, [ADR 0028](./adr/0028-two-part-pen-carriage.md)) |
 | Countersunk screw M5 × 10 + hammer nut M5 | gantry bracket to gantry profile: left 2 bottom + 2 back wall, right 2 bottom + 1 back wall |

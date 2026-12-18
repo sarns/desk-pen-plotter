@@ -38,10 +38,10 @@ Die 400-mm-MGN12H-Schienen (Pos. 3) bilden die Y-Achse. Die Schienenenden, das Y
 |---|---:|---|
 | Gantryprofil 2020 | Pos. 2, 500 mm | mit P3/P4 als Querträger |
 | MGN12H X-Schiene | Pos. 4, 1 × 500 mm | M3 × 8 + M3-Schlitzmuttern, Teilung 25 mm |
-| Gantryhalter | P3, 2 Stück | je 4 × M3 × 8 Senkkopf (DIN 7991) zum Y-Wagen; M5 × 10 Senkkopf + M5-Hammermutter ins Gantryprofil: links 4 (2 unten, 2 Rückwand), rechts 3 (2 unten, 1 Rückwand) |
+| Gantryhalter | P3, 2 Stück | je 3 × M3 × 8 Senkkopf (DIN 7991) zum Y-Wagen (das innere vordere Loch des Wagens bleibt frei); M5 × 10 Senkkopf + M5-Hammermutter ins Gantryprofil: links 4 (2 unten, 2 Rückwand), rechts 3 (2 unten, 1 Rückwand) |
 | Gantryplatten | P4, 2 Stück | M4 × 10 + M4-Schlitzmuttern; zwei Schrauben je Platte |
 
-P3 verbindet den Y-Wagen mit dem 500-mm-Gantryprofil ([ADR 0029](adr/0029-gantry-brackets-with-walls.md)). Reihenfolge: P3 mit 4 × M3 × 8 auf den Y-Wagen schrauben, Hammermuttern in die untere und hintere Nut des Profils setzen, Profil zwischen Lippe und Rückwand legen und links an die Stirnwand schieben, dann erst die M5 unten und an der Rückwand anziehen. Der X-Endschalter sitzt auf der Konsole des linken P3 (2 × M2 × 10, Muttern von unten). P4 ist die C-förmige Rollenaufnahme an jedem Profilende. Die beiden M4 × 10-Senkkopfschrauben je Platte sitzen bei x = ±236,5 und ±226 mm, 10,5 mm auseinander. Die Rolle und die Distanzhülse werden von vorne eingeschoben; die M5 × 30-Achse kommt von oben, die M5-Mutter sitzt in der Sechskant-Tasche der unteren Platte.
+P3 verbindet den Y-Wagen mit dem 500-mm-Gantryprofil ([ADR 0029](adr/0029-gantry-brackets-with-walls.md)). Reihenfolge: P3 mit 3 × M3 × 8 auf den Y-Wagen schrauben, Hammermuttern in die untere und hintere Nut des Profils setzen, Profil zwischen Lippe und Rückwand legen und links an die Stirnwand schieben, dann erst die M5 unten und an der Rückwand anziehen. Der X-Endschalter sitzt auf der Konsole des linken P3 (2 × M2 × 10, Muttern von unten). P4 ist die C-förmige Rollenaufnahme an jedem Profilende. Die beiden M4 × 10-Senkkopfschrauben je Platte sitzen bei x = ±236,5 und ±226 mm, 10,5 mm auseinander. Die Rolle und die Distanzhülse werden von vorne eingeschoben; die M5 × 30-Achse kommt von oben, die M5-Mutter sitzt in der Sechskant-Tasche der unteren Platte.
 
 Die X-Schiene (Pos. 4) liegt auf dem Gantryprofil. Wegen der zwei Y-Wagen muss die X-Schiene freizügig montiert werden, bevor P4 und die Riemenklemmen am Stiftschlitten endgültig festgezogen werden.
 

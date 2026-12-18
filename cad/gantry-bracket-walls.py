@@ -28,6 +28,16 @@ Neu (Koordinaten wie im Gesamtmodell, Gantry bei gy = 226):
 - Links bleibt der Arm für das bewegte Ende der Y-Kette (2 x Ø 3,4).
 - Hinterkante y = 252,5 links unverändert: sie löst den Y-Endschalter aus.
 
+Korrektur 2026-12-18: Der X-Wagen (MGN12H, 27 breit, 10 tief: y 207…217,
+z 34,5…61,5) fuhr am Profilende gegen die Vorderkante der Halter (Grundplatte
+und Lippe ab y = 213). Im SolidCraft-Modell war der Wagen nur 5 mm tief
+(y 207…212) modelliert, daher fiel es nicht auf. Jetzt:
+- Wo der X-Wagen hinkommt (|x| ≤ 243,5; Wagenende bei cx = ±219 auf
+  ±241,7), beginnt der Halter erst bei y = 218 (1 mm Luft). Lippe nur noch
+  außen bei |x| 243,5…256.
+- Die innere vordere M3 (|x| 230, y 220) entfällt, ihr Kopf läge im
+  Fahrweg. Je Halter bleiben 3 × M3 × 8.
+
 Aufruf: python3 gantry-bracket-walls.py <ausgabe-links.stl> <ausgabe-rechts.stl>
 Benötigt: pip install manifold3d trimesh
 Druck: PETG, auf der Unterseite (z = 33) liegend, ohne Stützen.
@@ -52,6 +62,8 @@ M3_D, M3_SENK_D, M3_FREI_D = 3.4, 6.4, 6.6
 M5_D, M5_SENK_D = 5.5, 10.4
 WAGEN_X = (230.0, 250.0)     # M3-Lochbild MGN12H (|x|)
 WAGEN_Y = (220.0, 240.0)
+X_WAGEN_FREI = 243.5         # X-Wagen fährt bis |x| = 241,7 (cx = ±219)
+Y_WAGEN_FREI = 218.0         # X-Wagen reicht nach hinten bis y = 217
 X_INNEN = 196.0
 UNTEN_X = (204.0, 219.0)
 
@@ -100,14 +112,17 @@ def halter(s):
         lo, hi = sorted((s * a, s * b))
         return box(lo, hi, *r)
 
-    k = bx(xi, xa, Y_F, Y_B, Z0, ZP)                                  # Grundplatte
-    k += bx(xi, xa, Y_F, PY0 - SPIEL, ZP, LIPPE_Z)                    # Lippe vorn
+    k = bx(xi, xa, Y_WAGEN_FREI, Y_B, Z0, ZP)                         # Grundplatte
+    k += bx(X_WAGEN_FREI, xa, Y_F, Y_WAGEN_FREI, Z0, ZP)              # vorn nur außerhalb des X-Wagens
+    k += bx(X_WAGEN_FREI, xa, Y_F, PY0 - SPIEL, ZP, LIPPE_Z)          # Lippe vorn, nur außen
     w0 = 232.0 if s > 0 else 212.0
     k += bx(w0, xa, PY1 + SPIEL, PY1 + WAND_T, ZP, WAND_TOP)          # Rückwand
 
     loecher = []
     for x in WAGEN_X:
         for y in WAGEN_Y:
+            if y < 230 and x < X_WAGEN_FREI:
+                continue            # Kopf läge im Fahrweg des X-Wagens
             loecher.append(senk_oben(s * x, y, ZP, M3_D, M3_SENK_D, Z0))
             loecher.append(zyl_z(s * x, y, ZP - 0.01, P_TOP + 5, M3_FREI_D))
     for x in UNTEN_X:
