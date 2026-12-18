@@ -2,7 +2,7 @@
 
 State: 2026-12-12 (controller changed to the BTT SKR Pico; the rest unchanged since 2026-12-10). This file is the single source of truth for quantities, shops and prices. All prices include VAT. Status "read" means the price was on the linked product page on 2026-12-10 (price tier for 1-4 pieces, or configurator). "estimated" means the price is a guess. Nothing has been ordered and nothing has been put in a shopping cart.
 
-Shop codes: **RB** = roboter-bausatz.de, **AV** = alu-verkauf.de, **BB** = berrybase.de, **TT** = tinytronics.nl (shipped from the Netherlands), **BO** = shop.bohrers.de. The Pimoroni shop (PI) is no longer used.
+Shop codes: **RB** = roboter-bausatz.de, **AV** = alu-verkauf.de, **BB** = berrybase.de, **TT** = tinytronics.nl (shipped from the Netherlands), **BO** = shop.bohrers.de, **WIBTEC** = wib-tec.de (Traunstein). The Pimoroni shop (PI) is no longer used.
 
 Note "not in stock": the price was read, but the page showed "no longer available". Look for a replacement. The price is then only a guide.
 
@@ -65,7 +65,8 @@ Pos 11 is the whole controller since 2026-12-12. The Yukon positions are dropped
 | 21 | Screws: M3 × 8 (countersunk 8, cap head approx. 30 for rails), M5 × 10 cap head (4, idler blocks), M5 × 8 cap head (2, chain mount Y), M5 × 6 (5: pan head 2 for endstop Y, cap head 3 for aluminium bracket), cap head DIN 912 M5 × 30 (8: frame corners 4, gantry rollers 4), M5 × 16 (2, front rollers) | Not in the assortment of pos 20 | 1 | | 8.50 | 8.50 | | estimated |
 | 22 | Threaded insert M5 brass (Bossard BN1052, 9.5 mm) | Corner roller axles 4 + 2 spare (gantry now with nut) | 6 | BB | 0.28 | 1.68 | [BB](https://www.berrybase.de/en/bossard-bn1052-gewindeeinsatz-messing-m5-laenge-9-5mm) | read |
 | 23 | Threaded insert M3 brass (Bossard BN1052, 5.8 mm) | Carriage base for the pen module (5, [ADR 0028](adr/0028-two-part-pen-carriage.md)); €0.13 read, but out of stock; alternative: RB assortment 200 pieces €10.61 | 1 | | 2.00 | 2.00 | [BB](https://www.berrybase.de/en/bossard-bn1052-gewindeeinsatz-messing-m3-laenge-5-8mm) | estimated |
-| 24 | Washers 1 mm / 1.5 mm, spacer sleeves 8/5.3 × 12.5 | Corner rollers, gantry rollers (4 + 4 + 4) | 1 | | 5.00 | 5.00 | | estimated |
+| 24 | Washers 1 mm / 1.5 mm | Corner rollers, gantry rollers | 1 | | 2.00 | 2.00 | | estimated |
+| 24a | Spacer sleeve aluminium 8 × 5.3 × 12 mm + shim DIN 988 5 × 10 × 0.5 | Optional, replaced by printed P15. 5 sleeves: 4 gantry rollers + 1 rear right corner roller (`Dist_Bruecke_HR`); model length 12.5 = 12 mm sleeve + 0.5 mm shim; after raising the corners by 1 mm (ADR 0029) the rear right one needs 11.5 = 12 mm sleeve, no shim, filed 0.5 mm (or 10 mm sleeve + 1.5 mm washer). Not printed. | 0 | WIBTEC | 1.19 | 0.00 | [WIBTEC](https://wib-tec.de/Distanzhuelsen/Aluminium/Distanzhuelse-8x53x12-Aluminium) | read |
 
 Screw lengths and why pos 20 does not cover them: see [ADR 0021](adr/0021-din912-screw-lengths.md).
 
@@ -84,7 +85,7 @@ These positions came from CAD steps after the first price research. Only pos 30 
 | 26 | Drag chain | 7 × 7 mm, bending radius 18 mm, 1 m (X approx. 0.29 m, Y approx. 0.25 m) | 1 | | 6.00 | 6.00 | | estimated |
 | 27 | Aluminium angle | 20 × 20 × 2 mm, 250 mm | 1 | | 3.00 | 3.00 | | estimated |
 | 28 | Small parts carriage/chains | Steel pin Ø 3 × 45 (2, standard length, not shortened), M2 × 8 (2), M2 × 10 + nut (4), M3 button head × 8 (4, carriage), M3 countersunk × 8 DIN 7991 (8, gantry brackets), M3 × 8/10/12 (19, of which 5 × M3 × 12 for the pen module), M4 × 16 (1) | 1 | | 6.00 | 6.00 | | estimated |
-| 29 | Cap head screws DIN 912 M5 × 25, M5 × 35, spacer sleeve, washer 1.5 mm | Corner bridges | 1 | | 1.00 | 1.00 | | estimated |
+| 29 | Cap head screws DIN 912 M5 × 25, M5 × 35, spacer sleeve (see pos 24a), washer 1.5 mm | Corner bridges | 1 | | 1.00 | 1.00 | | estimated |
 | 30 | Hammer nut M5, slot 6 | Gantry brackets 7, endstop Y 2, aluminium angle 3, chain mount Y 2, controller mount 2, cable clips 7 (frame brackets: included in the set, pos 33) | 23 | RB | 0.20 | 4.60 | [RB](https://www.roboter-bausatz.de/p/m5-hammermutter-t-schlitz-nut-6) | read |
 
 ## Totals per shop
@@ -135,4 +136,5 @@ No purchase needed. The 16 parts are printed in PETG from pos 25 (approx. 0.5 kg
 | P12 | [rail-end-rear](../print/rail-end-rear.stl) (print 2) |
 | P13 | [pen-module](../print/pen-module.stl) (lugs and servo frame, screwed to P1) |
 | P14 | [idler-washer-1.0mm](../print/idler-washer-1.0mm.stl) (print 4), [idler-washer-1.5mm](../print/idler-washer-1.5mm.stl) (print 4), [idler-washer-2.0mm](../print/idler-washer-2.0mm.stl) (spare thickness); stepped washers for the front and rear toothed rollers |
+| P15 | [spacer-sleeve-12.5mm](../print/spacer-sleeve-12.5mm.stl) (print 5: 4 gantry rollers + rear right corner roller), [spacer-sleeve-11.5mm](../print/spacer-sleeve-11.5mm.stl) (rear right, only after raising the corners by 1 mm, ADR 0029); spacer sleeves Ø 8 / 5.3 with collar Ø 6.4 × 0.5 towards the roller, replace pos 24a |
 
