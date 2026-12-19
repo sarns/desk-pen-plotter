@@ -25,12 +25,25 @@ z 37/57) bleiben frei zugänglich.
 
 Koordinaten wie im SolidCraft-Modell bei cx = 0 (Stiftmitte y = gy - 40).
 
+Änderung 2026-12-19 (nach Probedruck):
+- Platte am X-Wagen 9 statt 6 mm dick (wächst 3 mm nach vorn, y 198…207) mit
+  90°-Senkungen für M3 x 12 Senkkopf (DIN 7991) statt der 2-mm-Flachsenkungen
+  für Knopfschrauben. Unter dem Kopf bleiben ca. 7,1 mm, die Schraube ragt
+  3,0 mm in den Wagen (Gewindetiefe MGN12H 3,5 mm).
+- Deshalb sitzen Stiftmodul und Stifthalter 3 mm weiter vorn: Stiftmitte
+  y = gy - 43. Der Halter (`pen-holder.stl`) wird nur verschoben.
+- Riemenschlitze 3,0 statt 1,8 mm breit und 7,4 statt 6,8 mm hoch; die
+  Zahnrillen bleiben, die Klemmschrauben ziehen die Backe zu.
+
 Druck: beide Teile auf der Fläche y = 201 liegend (Basis mit der Plattenvorderseite,
 Modul mit der Rückseite nach unten), ohne Stützen.
 
-Aufruf: python3 pen-carriage-split.py <alt-pen-carriage.stl> <pen-carriage.stl> <pen-module.stl>
-Eingabe ist pen-carriage.stl vor 2026-12-16 (Stand ADR 0025), z. B.
+Aufruf: python3 pen-carriage-split.py <alt-pen-carriage.stl> <pen-carriage.stl> <pen-module.stl> \
+           [<alt-pen-holder.stl> <pen-holder.stl>]
+Eingabe ist pen-carriage.stl vor 2026-12-16 (Stand ADR 0025) und pen-holder.stl
+vor 2026-12-19, z. B.
   git show bb9db73:print/pen-carriage.stl | git lfs smudge > alt.stl
+  git show bb9db73:print/pen-holder.stl | git lfs smudge > alt-halter.stl
 Benötigt: manifold3d, trimesh.
 """
 import sys
@@ -50,6 +63,19 @@ SERVO_FENSTER = (10.5, 23.1, 78.8, 102.0)   # x0, x1, z0, z1 (bleibt frei)
 STIFT_X, STIFT_Y, STIFT_FREI_D, STIFT_Z = 0.0, 190.0, 14.0, (60.0, 112.0)
 
 D_DURCH = 3.4         # M3 Durchgang
+
+# Platte am X-Wagen (seit 2026-12-19)
+VOR = 3.0             # Platte wächst nach vorn; Modul und Halter rücken mit
+Y_PLATTE_HINTEN = 207.0
+PLATTE_UMRISS = [(-34.0, 34.0, 29.0, 62.0), (-29.0, 29.0, 62.0, 108.0)]   # x0, x1, z0, z1
+WAGEN_SCHRAUBEN = [(-10.0, 37.0), (10.0, 37.0), (-10.0, 57.0), (10.0, 57.0)]
+SENK_D, SENK_TIEF = 6.4, 0.2   # Senkung 90°, Kopf (DIN 7991 M3, dk 6,0) 0,2 mm versenkt
+EINSATZ_TIEF = 6.5
+
+# Riemenschlitze (seit 2026-12-19): vordere Wand mit Zahnrillen bei y 229,1 bleibt,
+# Backe von 230,9 auf 232,1 zurück (Schlitz 3,0 mm), Höhe je Ebene ±0,3 mm.
+SCHLITZ_Y = (229.1, 232.1)
+SCHLITZ_Z = [(64.3, 71.7), (75.3, 82.7)]   # vorher 64,6…71,4 und 75,6…82,4
 D_EINSATZ = 4.0       # Bohrung für Gewindeeinsatz M3 (BN1052, 5,8 mm)
 
 # (x, z) der Verbindungsschrauben M3 x 12, Achse in y
@@ -76,10 +102,27 @@ def bohrung_y(x, z, d, y0, y1):
             .rotate([-90, 0, 0]).translate([x, y0, z]))
 
 
+def senkung(x, z, y_front):
+    r0 = SENK_D / 2
+    tief = r0 - D_DURCH / 2            # 90°: Tiefe = Radiusdifferenz
+    zyl = bohrung_y(x, z, SENK_D, y_front - 1, y_front + SENK_TIEF)
+    kegel = (m3d.Manifold.cylinder(tief, r0, D_DURCH / 2, SEG)
+             .rotate([-90, 0, 0]).translate([x, y_front + SENK_TIEF, z]))
+    return zyl + kegel
+
+
 def basis(alt):
+    y_vorn = Y_TEIL - VOR
     b = alt ^ box(-60, 60, Y_TEIL, 300, 0, 150)
+    # Platte nach vorn verdicken; alte Flachsenkungen werden dabei zugefüllt
+    for x0, x1, z0, z1 in PLATTE_UMRISS:
+        b = b + box(x0, x1, y_vorn, Y_PLATTE_HINTEN, z0, z1)
+    for x, z in WAGEN_SCHRAUBEN:
+        b = b - bohrung_y(x, z, D_DURCH, y_vorn - 1, Y_PLATTE_HINTEN + 1) - senkung(x, z, y_vorn)
     for x, z in SCHRAUBEN:
-        b = b - bohrung_y(x, z, D_EINSATZ, Y_TEIL - 1, Y_TEIL + 6.5)
+        b = b - bohrung_y(x, z, D_EINSATZ, y_vorn - 1, y_vorn + EINSATZ_TIEF)
+    for z0, z1 in SCHLITZ_Z:
+        b = b - box(-20, 20, SCHLITZ_Y[0], SCHLITZ_Y[1], z0, z1)
     return b
 
 
@@ -100,7 +143,7 @@ def modul(alt):
     m = vorn + rahmen
     for x, z in SCHRAUBEN:
         m = m - bohrung_y(x, z, D_DURCH, Y_VORN - 1, Y_TEIL + 1)
-    return m
+    return m.translate([0, -VOR, 0])
 
 
 def export(teil, out):
@@ -116,3 +159,5 @@ if __name__ == "__main__":
     alt = to_manifold(alt_pfad)
     export(basis(alt), basis_pfad)
     export(modul(alt), modul_pfad)
+    if len(sys.argv) > 5:
+        export(to_manifold(sys.argv[4]).translate([0, -VOR, 0]), sys.argv[5])

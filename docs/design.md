@@ -37,7 +37,7 @@ Requirement: the plotter finds its own zero after power-up, so the software is a
 - One micro switch KW4-3Z-3 each for X and Y (20 × 10 × 6 mm, hole spacing 10 mm, metal lever). They are wired as normally closed (NC) against GND, so a cable break looks like a triggered switch ([ADR 0010](./adr/0010-endstops-nc-x-left-y-rear.md), [ADR 0019](./adr/0019-kw4-endstop-switch.md)).
 - **X:** left, triggers at `cx` approx. -216. From `cx` approx. -219 the pen carriage hits the gantry roller, so about 3 mm of overtravel remain.
 - **Y:** rear, triggers at `gy` approx. 404. The Y carriage reaches the rail end at `gy` approx. 407. There is no room at the front, where the pen would hit the frame brackets.
-- Homing runs with the pen raised: Y first towards the rear, then X to the left ([ADR 0018](./adr/0018-homing-y-before-x.md)). Afterwards the travel limits apply. With the Y switch at the rear, the front limit stays at `gy` ≥ 75. Y travel is then about 327 mm (A3 needs 297 mm).
+- Homing runs with the pen raised: Y first towards the rear, then X to the left ([ADR 0018](./adr/0018-homing-y-before-x.md)). Afterwards the travel limits apply. With the Y switch at the rear, the front limit stays at `gy` ≥ 75 (≥ 78 since 2026-12-19, because the pen module sits 3 mm further forward; `Y_MIN` = 3.0). Y travel is then about 324 mm (A3 needs 297 mm).
 - The firmware side is in [firmware/README.md](../firmware/README.md).
 
 The X switch sits on a console of the left gantry bracket, in front of the left end of the gantry profile (since 2026-12-17, [ADR 0029](./adr/0029-gantry-brackets-with-walls.md); before that on `Endschalterhalter_X`, screwed into the profile end). The left edge of the pen carriage triggers it. `Endschalterhalter_Y` sits on the rear profile. The rear edge of the left gantry bracket triggers it.
@@ -109,9 +109,9 @@ The M5 axle screw of the front and rear toothed rollers is tightened firmly into
 
 ![Carriage base and pen module](./images/pen-carriage-split.png)
 
-- **Carriage base** (`pen-carriage.stl`, P1): plate at the front of the X carriage (4 × M3, 20 × 20 mm pattern), an arm over the gantry to a clamp tower behind it. The tower has one slot per belt plane with GT2 tooth grooves and two M3 clamp screws, so four belt ends in total. Five holes Ø 4.0 through the plate take brass inserts M3 × 5.8, melted in from the front and flush, at (x, z) = (±26, 42), (−22, 80), (−22, 100), (−13, 100).
-- **Pen module** (`pen-module.stl`, P13): lower and upper lugs for the steel pins and the servo frame, in the same place as before, joined by two posts x ±(23…29), z 29…69 (1 mm beside the pen holder) and an upper block x −29…29, z 69…107 with a Ø 14 clearance round the pen axis (x 0, y = `gy` − 40), so pens Ø 8–12 do not touch the block. Depth y 192…201. Fixed with 5 × M3 × 12 from the front into the inserts. The X carriage screws stay reachable with the module fitted. Assemble the module completely on the bench (springs, holder, pins, servo), then screw it on.
-- Both parts print lying on the face y = 201, without supports. Made with `cad/pen-carriage-split.py` from the one-part STL. In the SolidCraft master since 2026-12-17 (bodies `Druck_Stiftschlitten` and `Druck_Stiftmodul`, screws `Schrauben_Stiftmodul`).
+- **Carriage base** (`pen-carriage.stl`, P1): plate at the front of the X carriage, 9 mm thick since 2026-12-19 (y 198…207), with 4 countersunk M3 × 12 in 90° countersinks (20 × 20 mm pattern), an arm over the gantry to a clamp tower behind it. The tower has one slot per belt plane with GT2 tooth grooves and two M3 clamp screws, so four belt ends in total. The belt slots are 3.0 mm wide and 7.4 mm high per plane (were 1.8 × 6.8, too tight for printed parts). Five blind holes Ø 4.0 × 6.5 take brass inserts M3 × 5.8, melted in from the front and flush, at (x, z) = (±26, 42), (−22, 80), (−22, 100), (−13, 100).
+- **Pen module** (`pen-module.stl`, P13): lower and upper lugs for the steel pins and the servo frame, in the same place as before, joined by two posts x ±(23…29), z 29…69 (1 mm beside the pen holder) and an upper block x −29…29, z 69…107 with a Ø 14 clearance round the pen axis (x 0, y = `gy` − 43), so pens Ø 8–12 do not touch the block. Depth y 189…198 (3 mm further forward since 2026-12-19 because of the thicker plate). Fixed with 5 × M3 × 12 from the front into the inserts. The X carriage screws stay reachable with the module fitted. Assemble the module completely on the bench (springs, holder, pins, servo), then screw it on.
+- Both parts print lying on the face y = 201, without supports. Made with `cad/pen-carriage-split.py` from the one-part STL. In the SolidCraft master since 2026-12-17 (bodies `Druck_Stiftschlitten` and `Druck_Stiftmodul`, screws `Schrauben_Stiftmodul`), but without the update of 2026-12-19 (thicker plate, module 3 mm forward, wider belt slots).
 - **Pen holder** (`pen-holder.stl`): slides on two steel pins Ø 3 mm. V-seat and M4 clamp screw for pens Ø 8–12 mm.
 - **Lift:** servo MG90S. A pin on the servo horn engages a slot in the holder and lifts it at the top edge of the slot. Lift 5.2 mm ([ADR 0009](./adr/0009-servo-pen-lift-springs.md)).
 - **Contact force:** on each steel pin sits a compression spring (wire 0.3 mm, outer Ø 4 mm, free length 18 mm) between the upper tab of the carriage and a 5 mm deep pocket in the holder. With the pen down it is compressed to 15 mm, with the pen up to 9.8 mm. With an estimated 0.16 N/mm per spring, the pen presses with approx. 1 N on the paper. When lifting, the servo has to overcome approx. 2.7 N (it delivers approx. 18 N at the horn). With the pen down the pin hangs 2.3 mm free below the top edge of the slot. So the spring presses the pen down, and paper or pen height may vary by up to 2.3 mm. The spring force is calculated, not measured. Pens that press too hard scratch, then use a softer spring.
@@ -290,7 +290,7 @@ Assembly order: first screw the motor mounts to the frame, then insert the motor
 
 | Part | Where |
 |---|---|
-| Button head screw M3 × 8 (DIN 7984) | carriage to X carriage |
+| Countersunk screw M3 × 12 (DIN 7991) | carriage base to X carriage (since 2026-12-19, was button head M3 × 8) |
 | Countersunk screw M3 × 8 (DIN 7991) | gantry bracket to Y carriage (3 per bracket) |
 | Screw M3 × 10 | belt clamps |
 | Cap screw M3 × 12 (DIN 912) + threaded insert M3 × 5.8 | pen module to carriage base (5 ×, [ADR 0028](./adr/0028-two-part-pen-carriage.md)) |
@@ -322,7 +322,7 @@ Assembly order: first screw the motor mounts to the frame, then insert the motor
 ## CAD files and parameters
 
 - `cad/desk-pen-plotter.sc`: SolidCraft model ([ADR 0007](./adr/0007-solidcraft-single-source.md)). `cad/desk-pen-plotter.step`: export for other CAD programs. The SKR Pico model in it comes from [bigtreetech/SKR-Pico](https://github.com/bigtreetech/SKR-Pico) (`3D/BTT SKR Pico V1.0.step`); a local copy and the BTT PDFs live in `cad/skr-pico/`, which is gitignored.
-- **`gy`** moves the gantry in Y, **`cx`** moves the carriage in X. Belts follow. The pen centre is at y = `gy` - 40. Limits: `cx` -215 to 215, `gy` 75 to 407.
+- **`gy`** moves the gantry in Y, **`cx`** moves the carriage in X. Belts follow. The pen centre is at y = `gy` - 40 in the SolidCraft model; the STL files since 2026-12-19 have it at `gy` - 43 (front limit then `gy` 78). Limits: `cx` -215 to 215, `gy` 75 to 407.
 - **`servo`** lifts the pen: -20° down, +20° up.
 - **Motion studies:** `Verfahrweg` drives once through all four corners of the travel area (as GIF: [travel.gif](./images/travel.gif)). `Stifthub` lifts and lowers the pen once ([pen-lift.gif](./images/pen-lift.gif)).
 - The profiles reproduce the slot-6 cross section in simplified form (parameters `p20`, `nut6`, `wand`, `kern`): four slots with 6.2 mm opening and a rectangular chamber, core bore Ø 4.2.

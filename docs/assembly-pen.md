@@ -23,7 +23,7 @@ Zusätzlich:
 - P4-Befestigung: 4 × M4 × 10 Senkkopf + 4 × Nut-Mutter M4, Schlitz 6
 - P3 am Gantryprofil: 4 × Schraube M5 × 6 + 4 × Hammermutter M5, Schlitz 6 (Pos. 30)
 - P3 am Y-Schlitten: je 3 × Senkschraube M3 × 8 (DIN 7991)
-- P1 am X-Schlitten: 4 × Knopfschraube M3 × 8 (20 × 20-mm-Lochbild)
+- P1 am X-Schlitten: 4 × Senkschraube M3 × 12 (DIN 7991, 20 × 20-mm-Lochbild)
 - Riemenklemmturm P1: 4 × M3 × 10
 - P13 an P1: 5 × Zylinderschraube M3 × 12 (DIN 912) + 5 × Gewindeeinsatz M3 × 5,8 (Pos. 23) in P1
 
@@ -48,7 +48,7 @@ Vor dem Anschrauben: die 5 Gewindeeinsätze M3 von vorn mit dem Lötkolben in di
 
 1. Legen Sie P1 mit dem Riemenklemmturm zum Gantry nach hinten.
 2. Richten Sie das 20 × 20-mm-Lochbild von P1 mit dem X-Schlitten aus.
-3. Ziehen Sie P1 mit 4 × M3 × 8 gleichmäßig fest.
+3. Ziehen Sie P1 mit 4 × M3 × 12 Senkkopf gleichmäßig fest. Die Köpfe liegen ganz in den Senkungen.
 4. Führen Sie die vier Riemenenden in die beiden Ebenen des Klemmturms ein. Die Zahnung des Riemens muss in die entsprechende Nut greifen.
 5. Verschließen Sie jede Ebene mit 2 × M3 × 10. Ziehen Sie die Klemmschrauben erst fest, nachdem beide Riemenenden gleichmäßig gespannt sind.
 

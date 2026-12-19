@@ -42,11 +42,14 @@ CURRENT_SCALE = 0.15            # CHECK
 # the frame brackets in the corners limit the pen).
 # X = 0 is at the left switch (cx -216), Y = 0 is at gy 75, the rear
 # switch triggers at gy 404, so at Y = 329.
+# Since 2026-12-19 the pen module sits 3 mm further forward (thicker carriage
+# plate, ADR 0028), so the front limit is gy 78 = Y 3 to keep the pen parts
+# where they were at gy 75.
 X_SWITCH = 0.0
 Y_SWITCH = 329.0
 BACKOFF_MM = 3.0                # behind the switches there is only approx. 3 mm of room
 X_MIN, X_MAX = 1.0, 430.0
-Y_MIN, Y_MAX = 0.0, 327.0
+Y_MIN, Y_MAX = 3.0, 327.0
 MAX_MOVE_UNHOMED = 50.0         # before homing only short G91 moves
 
 # --- Speeds (mm/s) ----------------------------------------------------------

@@ -17,6 +17,16 @@ The pen carriage (`pen-carriage.stl`, P1) was one part: a 6 mm plate on the fron
 - Both parts print lying on the face y = 201, without supports.
 - The STL files are made with `cad/pen-carriage-split.py` from the one-part STL (state of ADR 0025). The SolidCraft master contains the split since 2026-12-17.
 
+## Update 2026-12-19: thicker plate, wider belt slots
+
+After a test print:
+
+- The plate on the X carriage is 9 mm thick instead of 6 mm. It grows 3 mm to the front (y 198…207); the back stays on the X carriage. The four X carriage screws are now countersunk M3 × 12 (DIN 7991) in 90° countersinks (Ø 6.4, head 0.2 mm below the surface) instead of button heads in 2 mm flat counterbores. About 7.1 mm of plate remains under the head; the screw reaches 3.0 mm into the carriage (thread depth MGN12H 3.5 mm).
+- Pen module and pen holder move 3 mm forward with the plate front: module y 189…198, pen centre y = `gy` − 43. Shapes are unchanged. To keep all pen parts at the front where they were, the front limit becomes `gy` = 78 (`Y_MIN` = 3.0 in `config.py`); Y travel after homing is about 324 mm (A3 needs 297 mm).
+- Insert holes are now 6.5 mm deep blind holes from the plate front.
+- Belt slots in the clamp tower: 3.0 mm wide instead of 1.8 mm (the jaw face moves from y 230.9 to 232.1, the tooth grooves on the front wall stay) and 7.4 mm high instead of 6.8 mm (z 64.3…71.7 and 75.3…82.7), so the printed belt ends slide in. The M3 clamp screws pull the jaw shut over the larger gap.
+- The SolidCraft master does not contain this update yet.
+
 ## Alternatives considered
 
 - Pen module with its own back plate in front of the carriage plate: the pen moves forward by the plate thickness. At `gy` = 75 and `cx` = ±215 the lower lug would then reach the bridge of the rail fork (y 30…36, z 28.4…31, [ADR 0027](0027-rail-centering.md)); with 6 mm the lug overlaps it. Firmware limits would change as well.
