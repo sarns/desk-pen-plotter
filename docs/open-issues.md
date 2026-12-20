@@ -45,7 +45,6 @@ State: 2026-12-12. Nothing is built. Every item below is open.
 - [ ] SKR Pico: remove the X-DIAG and Y-DIAG jumpers before connecting the endstops.
 - [ ] SKR Pico model: PCB in the STEP file is 0.62 mm thick, the real board probably 1.6 mm. Board hole Ø 2.7 (M2.5) taken from the model, not measured.
 - [ ] JST-XH pigtails (BOM pos 43): price and wire colours not read; pin order to be checked before soldering.
-- [ ] KW4-3Z-3 endstop: hole spacing 8.5 mm (measured by the user) or 9.5 mm (from the photo) not settled. Print `endstop-pin-test.stl` and regenerate the holders with the spacing that fits ([ADR 0030](./adr/0030-endstop-switch-on-pins.md)).
 
 ## Wiring and cable routing
 
