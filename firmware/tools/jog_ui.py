@@ -223,6 +223,7 @@ class Plotter:
         self.b = board
         self.homed = False
         self.abort = False
+        self.path_i = 0           # point of the running sequence (1-based), 0 = none
         self.cal = {}
         if os.path.exists(CALIBRATION):
             with open(CALIBRATION) as f:
@@ -260,7 +261,7 @@ class Plotter:
     def state(self):
         return {"stops": self.stops, "x": round(self.x, 2), "y": round(self.y, 2), "enabled": self.enabled,
                 "trusted": self.trusted, "busy": self.busy, "message": self.message,
-                "homed": self.homed, "limits": self.limits(), "cal": self.cal}
+                "homed": self.homed, "path_i": self.path_i, "limits": self.limits(), "cal": self.cal}
 
     def _move(self, x, y, speed, acc=100.0):
         """One move on the board; returns 1/2 if the X/Y switch stopped it."""
@@ -288,6 +289,7 @@ class Plotter:
         speed = max(1.0, min(60.0, speed))
         self.busy, self.enabled, self.abort = True, True, False
         self.message = ""
+        self.path_i = 0
         try:
             hit = self._move(x, y, speed, acc)
             if hit:
@@ -298,6 +300,36 @@ class Plotter:
             self.message = str(e)
         finally:
             self.busy = False
+
+    def run_path(self, points, speed, acc=100.0):
+        """Move through up to 10 points in order, straight lines, inside the work area."""
+        lim = self.limits()
+        if not lim:
+            raise RuntimeError("Punktfolge geht erst nach der Referenzfahrt.")
+        pts = [(float(x), float(y)) for x, y in points]
+        if not 1 <= len(pts) <= 10:
+            raise RuntimeError("1 bis 10 Punkte erlaubt.")
+        for i, (x, y) in enumerate(pts, 1):
+            if not (lim[0] <= x <= lim[1] and lim[2] <= y <= lim[3]):
+                raise RuntimeError("Punkt %d (X %.1f / Y %.1f) liegt außerhalb des Arbeitsbereichs." % (i, x, y))
+        speed = max(1.0, min(60.0, speed))
+        self.busy, self.enabled, self.abort = True, True, False
+        try:
+            for i, (x, y) in enumerate(pts, 1):
+                self.path_i = i
+                self.message = "Punktfolge: fahre zu Punkt %d von %d …" % (i, len(pts))
+                hit = self._move(x, y, speed, acc)
+                if hit:
+                    self.message = "Endschalter %s ausgelöst – Punktfolge bei Punkt %d gestoppt." % ("XY"[hit - 1], i)
+                    return
+            self.message = "Punktfolge fertig (%d Punkte)." % len(pts)
+        except Abort:
+            self.message = "Punktfolge bei Punkt %d gestoppt." % self.path_i
+        except RuntimeError as e:
+            self.message = str(e)
+        finally:
+            self.busy = False
+            self.path_i = 0
 
     def _home_axis(self, axis):
         # towards the switch: X to the left (-1), Y to the rear (+1)
@@ -393,6 +425,9 @@ PAGE = r"""<!DOCTYPE html>
  .stops{font-size:14px}.stop{padding:4px 10px;border-radius:12px;background:#e5e7eb}
  #plan{width:100%;background:#fff;border:1px solid #ddd;border-radius:8px;margin:8px 0;cursor:crosshair}
  .goto input{width:80px;font-size:16px;padding:6px}.goto button{font-size:15px;padding:8px 14px}
+ #plist{font:14px ui-monospace,monospace;margin:4px 0;padding-left:28px}
+ #plist li{padding:2px 0}#plist li.cur{color:#dc2626;font-weight:700}
+ #plist button{font-size:12px;padding:1px 7px;margin-left:8px;border-radius:5px}
  .box{font-size:14px;border-radius:8px;padding:8px 12px;margin:8px 0}
  .box.no{background:#fef3c7;color:#92400e}.box.yes{background:#e0f2fe;color:#075985}
  .stop.free{background:#dcfce7;color:#166534}.stop.hit{background:#fee2e2;color:#991b1b;font-weight:700}
@@ -409,7 +444,14 @@ PAGE = r"""<!DOCTYPE html>
  <span></span><button class="mv" data-d="0,-1">▼ −Y</button><span></span>
 </div>
 <div class="box" id="ref"></div>
+<div class="row sel" id="mode"><label>Klick in Plan</label>
+ <button data-m="target">Einzelziel</button><button data-m="path">Punktfolge</button></div>
 <svg id="plan" viewBox="-30 -22 460 375" xmlns="http://www.w3.org/2000/svg"></svg>
+<div id="pathbox" hidden>
+ <ol id="plist"></ol>
+ <div class="row tools"><button class="mv" id="prun">Punktfolge abfahren</button><button id="pclear">Alle löschen</button>
+ <small id="phint"></small></div>
+</div>
 <div class="row goto"><label>Anfahren</label>
  X <input id="gx" type="number" step="0.1"> Y <input id="gy" type="number" step="0.1">
  <button class="mv" id="go">Anfahren</button></div>
@@ -456,10 +498,24 @@ function draw(){
  else if(!st.trusted){s.className='status warn';s.textContent='Motoren waren aus – Position evtl. falsch. Mitte neu setzen.'}
  else {s.className='status';s.textContent=st.enabled?'Motoren an (halten)':'Motoren aus'}
  document.querySelectorAll('.mv,#zero,#on,#off').forEach(b=>b.disabled=!!st.busy);
+ document.querySelectorAll('#mode button').forEach(b=>b.classList.toggle('on',b.dataset.m===mode));
+ $('pathbox').hidden=mode!=='path';
+ $('pclear').disabled=!!st.busy;
+ if(!st.homed||!pts.length)$('prun').disabled=true;
  if(!st.homed){$('savex').disabled=true;$('savey').disabled=true;$('go').disabled=true}
+ plist();
  plan();
 }
 const NS='http://www.w3.org/2000/svg';let planKey='';
+let mode='target', pts=[];
+document.querySelectorAll('#mode button').forEach(b=>b.onclick=()=>{mode=b.dataset.m;draw()});
+function inArea(x,y){const l=st.limits||[0,400,-320,0];return x>=l[0]&&x<=l[1]&&y>=l[2]&&y<=l[3]}
+function plist(){const o=$('plist');o.innerHTML='';
+ pts.forEach(([x,y],i)=>{const li=document.createElement('li');li.textContent='X '+x.toFixed(1)+'  Y '+y.toFixed(1);
+  if(st.path_i===i+1)li.className='cur';
+  const b=document.createElement('button');b.textContent='×';b.className='mv';b.title='Punkt löschen';
+  b.onclick=()=>{pts.splice(i,1);draw()};li.append(b);o.append(li)});
+ $('phint').textContent=pts.length+'/10 Punkte'+(st.homed?'':' · abfahren erst nach Referenzfahrt');}
 function el(t,a,txt){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;return e}
 function plan(){const p=$('plan'), l=st.limits||[0,400,-320,0];
  const key=l.join(',');
@@ -475,6 +531,7 @@ function plan(){const p=$('plan'), l=st.limits||[0,400,-320,0];
   p.append(el('text',{x:l[1],y:-l[3]-6,'font-size':11,'text-anchor':'end',fill:'#374151'},'hinten'));
   p.append(el('text',{x:(l[0]+l[1])/2,y:-l[2]+28,'font-size':11,'text-anchor':'middle',fill:'#374151'},
    'vorn · X '+l[0]+'…'+l[1]+' mm, Y '+l[2]+'…'+l[3]+' mm'));
+  p.append(el('g',{id:'pts'}));
   p.append(el('circle',{id:'tgt',r:4,fill:'none',stroke:'#2563eb','stroke-width':1.5,visibility:'hidden'}));
   p.append(el('circle',{id:'dot',r:5,fill:'#dc2626'}));
  }
@@ -482,10 +539,28 @@ function plan(){const p=$('plan'), l=st.limits||[0,400,-320,0];
  const gx=parseFloat($('gx').value), gy=parseFloat($('gy').value), t=$('tgt');
  if(isFinite(gx)&&isFinite(gy)){t.setAttribute('cx',gx);t.setAttribute('cy',-gy);t.setAttribute('visibility','visible')}
  else t.setAttribute('visibility','hidden');
+ if(mode!=='target')t.setAttribute('visibility','hidden');
+ const g=$('pts');g.innerHTML='';
+ if(mode==='path'&&pts.length){
+  g.append(el('polyline',{points:[[st.x,st.y]].concat(pts).map(([x,y])=>x+','+(-y)).join(' '),fill:'none',
+   stroke:'#2563eb','stroke-width':1.2,'stroke-dasharray':'4 3'}));
+  g.append(el('polyline',{points:pts.map(([x,y])=>x+','+(-y)).join(' '),fill:'none',stroke:'#2563eb','stroke-width':1.5}));
+  pts.forEach(([x,y],i)=>{const cur=st.path_i===i+1;
+   g.append(el('circle',{cx:x,cy:-y,r:7,fill:cur?'#dc2626':'#2563eb'}));
+   g.append(el('text',{x:x,y:-y+3.5,'font-size':9,'text-anchor':'middle',fill:'#fff','font-weight':700},i+1))});
+ }
 }
 $('plan').addEventListener('click',e=>{const p=$('plan'),pt=p.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;
- const q=pt.matrixTransform(p.getScreenCTM().inverse());
- $('gx').value=(Math.round(q.x*10)/10);$('gy').value=(Math.round(-q.y*10)/10);plan()});
+ const q=pt.matrixTransform(p.getScreenCTM().inverse()), x=Math.round(q.x*10)/10, y=Math.round(-q.y*10)/10;
+ if(mode==='target'){$('gx').value=x;$('gy').value=y;plan();return}
+ const s=$('status');
+ if(st.busy)return;
+ if(pts.length>=10){s.className='status err';s.textContent='Höchstens 10 Punkte.';return}
+ if(!inArea(x,y)){s.className='status err';s.textContent='Punkt liegt außerhalb des Arbeitsbereichs.';return}
+ pts.push([x,y]);draw()});
+$('pclear').onclick=()=>{if(!st.busy){pts=[];draw()}};
+$('prun').onclick=async()=>{if(st.busy||!st.homed||!pts.length)return;
+ st.busy=true;draw();await api('path',{points:pts,speed})};
 ['gx','gy'].forEach(id=>{$(id).addEventListener('input',plan);
  $(id).addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter')goTo()})});
 async function goTo(){if(st.busy||!st.homed)return;
@@ -558,6 +633,8 @@ def make_handler(plotter):
                 if self.path == "/api/goto":
                     plotter.goto(float(body["x"]), float(body["y"]), float(body.get("speed", 20)),
                                  float(body.get("acc", 100)), bool(body.get("strict")))
+                elif self.path == "/api/path":
+                    plotter.run_path(body["points"], float(body.get("speed", 20)))
                 elif self.path == "/api/home":
                     plotter.home()
                 elif self.path == "/api/savemax":
