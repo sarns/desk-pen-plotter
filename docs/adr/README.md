@@ -39,7 +39,7 @@ This folder holds the Architecture Decision Records (ADRs) of the pen plotter. A
 | [0016](0016-steel-pins-from-below.md) | Pen-holder steel pins pressed in from below | Accepted, amended by [0025](0025-steel-pins-45mm.md), [0028](0028-two-part-pen-carriage.md) |
 | [0017](0017-standard-corner-brackets.md) | Four standard aluminium corner brackets S206WS20A | Accepted |
 | [0018](0018-homing-y-before-x.md) | Homing Y first, then X | Accepted |
-| [0019](0019-kw4-endstop-switch.md) | KW4-3Z-3 endstop switches | Accepted |
+| [0019](0019-kw4-endstop-switch.md) | KW4-3Z-3 endstop switches | Accepted, amended by [0030](0030-endstop-switch-on-pins.md) |
 | [0020](0020-hammer-nuts.md) | Slot-6 hammer nuts instead of sliding T-nuts | Accepted |
 | [0021](0021-din912-screw-lengths.md) | DIN 912 cap screws and screw length in slot 6 | Accepted, amended by [0026](0026-motor-mount-hammer-nuts.md), [0029](0029-gantry-brackets-with-walls.md) |
 | [0022](0022-soldered-servo-cable.md) | Servo cable soldered instead of extension lead | Accepted |
@@ -49,4 +49,5 @@ This folder holds the Architecture Decision Records (ADRs) of the pen plotter. A
 | [0026](0026-motor-mount-hammer-nuts.md) | Motor mounts on hammer nuts with a corner cheek | Accepted |
 | [0027](0027-rail-centering.md) | Y rails centred at all four corners | Accepted |
 | [0028](0028-two-part-pen-carriage.md) | Two-part pen carriage: carriage base and pen module | Accepted |
-| [0029](0029-gantry-brackets-with-walls.md) | Thicker gantry brackets with back wall and built-in X endstop console | Accepted |
+| [0029](0029-gantry-brackets-with-walls.md) | Thicker gantry brackets with back wall and built-in X endstop console | Accepted, amended by [0030](0030-endstop-switch-on-pins.md) |
+| [0030](0030-endstop-switch-on-pins.md) | Endstop switches pushed onto two printed pins | Accepted |

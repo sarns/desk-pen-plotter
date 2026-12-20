@@ -41,7 +41,7 @@ Rails: see [ADR 0003](adr/0003-belt-drive-linear-rails.md). Hammer nuts: see [AD
 | 11 | BTT SKR Pico V1.0 | RP2040, 4 × TMC2209 (UART), 12/24 V screw terminal, USB-C, 85 × 56 mm; price read on 2026-12-11 in the controller comparison | 1 | TT | 28.25 | 28.25 | [TT](https://www.tinytronics.nl/en/development-boards/3d-printing/bigtreetech-skr-pico-v1.0-3d-printer-motherboard) | read |
 | 13 | Power supply 12 V / 3 A | DC 5.5 × 2.1 mm | 1 | RB | 9.55 | 9.55 | [RB](https://www.roboter-bausatz.de/p/yourdroid-netzteil-12v-3a-5-5x2-1mm-dc-stecker) | read |
 | 14 | Servo MG90S (Tower Pro) | Metal gears | 1 | RB | 10.95 | 10.95 | [RB](https://www.roboter-bausatz.de/p/tower-pro-mg90s-digitaler-micro-servo-mit-metallgetriebe) | read |
-| 15 | Endstop switch KW4-3Z-3 | 20 × 10 × 6 mm, hole spacing 10 mm, metal lever, SPDT (NC usable); fits the switch holders. The earlier miniature switch (12 × 6 × 6 mm) did not fit | 2 | RB | 0.86 | 1.72 | [RB](https://www.roboter-bausatz.de/p/kw4-3z-3-mechanischer-endschalter) | read |
+| 15 | Endstop switch KW4-3Z-3 | 20 × 10 × 6.4 mm, holes Ø 2.5 off-centre (spacing 9.5 mm, see ADR 0030), pushed onto printed pins, metal lever, SPDT (NC usable); fits the switch holders. The earlier miniature switch (12 × 6 × 6 mm) did not fit | 2 | RB | 0.86 | 1.72 | [RB](https://www.roboter-bausatz.de/p/kw4-3z-3-mechanischer-endschalter) | read |
 | 34 | Silicone wire 24 AWG, 1 m, black + red (RBS15722) | Motors, servo, switches (tier 5-19 pieces) | 8 | RB | 1.21 | 9.68 | [RB](https://www.roboter-bausatz.de/p/1-meter-silikonkabel-24-awg-flexibel-schwarz-rot) | read |
 | 37 | Heat-shrink tubing assortment 8 × 1 m (RBS12223) | Solder joints | 1 | RB | 2.59 | 2.59 | [RB](https://www.roboter-bausatz.de/p/8x-1m-schrumpfschlauch-sortiment-2mm-12mm) | read |
 | 38 | Cable ties 200 × 2.5 mm, 100 pieces | Gantry, strain relief | 1 | BB | 1.10 | 1.10 | [BB](https://www.berrybase.de/en/kabelbinder-uv-bestaendig-nylon-100-stueck/color-clear/masse-200x2-5mm) | read |
@@ -84,7 +84,7 @@ These positions came from CAD steps after the first price research. Only pos 30 
 |---|---|---|---|---|---|---|---|---|
 | 26 | Drag chain | 7 × 7 mm, bending radius 18 mm, 1 m (X approx. 0.29 m, Y approx. 0.25 m) | 1 | | 6.00 | 6.00 | | estimated |
 | 27 | Aluminium angle | 20 × 20 × 2 mm, 250 mm | 1 | | 3.00 | 3.00 | | estimated |
-| 28 | Small parts carriage/chains | Steel pin Ø 3 × 45 (2, standard length, not shortened), M2 × 8 (2), M2 × 10 + nut (4), M3 countersunk × 12 DIN 7991 (4, carriage base to X carriage), M3 countersunk × 8 DIN 7991 (6, gantry brackets), M3 × 8/10/12 (19, of which 5 × M3 × 12 for the pen module), M4 × 16 (1) | 1 | | 6.00 | 6.00 | | estimated |
+| 28 | Small parts carriage/chains | Steel pin Ø 3 × 45 (2, standard length, not shortened), M2 × 8 (2), M3 countersunk × 12 DIN 7991 (4, carriage base to X carriage), M3 countersunk × 8 DIN 7991 (6, gantry brackets), M3 × 8/10/12 (19, of which 5 × M3 × 12 for the pen module), M4 × 16 (1) | 1 | | 6.00 | 6.00 | | estimated |
 | 29 | Cap head screws DIN 912 M5 × 25, M5 × 35, spacer sleeve (see pos 24a), washer 1.5 mm | Corner bridges | 1 | | 1.00 | 1.00 | | estimated |
 | 30 | Hammer nut M5, slot 6 | Gantry brackets 7, endstop Y 2, aluminium angle 3, chain mount Y 2, controller mount 2, cable clips 7 (frame brackets: included in the set, pos 33) | 23 | RB | 0.20 | 4.60 | [RB](https://www.roboter-bausatz.de/p/m5-hammermutter-t-schlitz-nut-6) | read |
 

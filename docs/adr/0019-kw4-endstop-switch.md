@@ -1,6 +1,6 @@
 # 19. KW4-3Z-3 endstop switches
 
-- Status: Accepted
+- Status: Accepted, amended by [0030](0030-endstop-switch-on-pins.md) (measured hole position, pins instead of M2 screws)
 - Date: 2026-12-10
 
 ## Context

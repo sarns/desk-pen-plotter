@@ -23,8 +23,10 @@ Neu (Koordinaten wie im Gesamtmodell, Gantry bei gy = 226):
   (x = ±204 / ±219), innen neben dem Y-Wagen. Die Schraube ragt 5 mm in die
   Nut, wie bisher die M5 x 6 Flachkopf (4,9 mm).
 - Links: Stirnwand x -256…-250 als Anschlag für das Profilende und
-  Endschalter-Konsole wie bisher am Endschalterhalter X (KW4, 2 x M2,
-  Löcher x -258, y 199/209), 1 mm höher. Endschalterhalter X entfällt.
+  Endschalter-Konsole wie bisher am Endschalterhalter X, 1 mm höher.
+  Endschalterhalter X entfällt. Seit 2026-12-20 trägt die Konsole zwei
+  glatte Stifte Ø 2,4 x 6 (x -260,4, y 204 ± Lochabstand/2) statt
+  2 x M2 mit Mutter; der Schalter wird aufgeschoben.
 - Links bleibt der Arm für das bewegte Ende der Y-Kette (2 x Ø 3,4).
 - Hinterkante y = 252,5 links unverändert: sie löst den Y-Endschalter aus.
 
@@ -38,7 +40,7 @@ und Lippe ab y = 213). Im SolidCraft-Modell war der Wagen nur 5 mm tief
 - Die innere vordere M3 (|x| 230, y 220) entfällt, ihr Kopf läge im
   Fahrweg. Je Halter bleiben 3 × M3 × 8.
 
-Aufruf: python3 gantry-bracket-walls.py <ausgabe-links.stl> <ausgabe-rechts.stl>
+Aufruf: python3 gantry-bracket-walls.py <ausgabe-links.stl> <ausgabe-rechts.stl> [lochabstand]
 Benötigt: pip install manifold3d trimesh
 Druck: PETG, auf der Unterseite (z = 33) liegend, ohne Stützen.
 """
@@ -66,6 +68,13 @@ X_WAGEN_FREI = 243.5         # X-Wagen fährt bis |x| = 241,7 (cx = ±219)
 Y_WAGEN_FREI = 218.0         # X-Wagen reicht nach hinten bis y = 217
 X_INNEN = 196.0
 UNTEN_X = (204.0, 219.0)
+# Endschalter (seit 2026-12-20, nachgemessen): 20 x 10 mm, Löcher Ø ~2,5
+# (M2,5 geht durch), Lochmitte SW_LOCH_RAND von der Kontaktseite.
+SW_LOCH_ABSTAND = float(sys.argv[3]) if len(sys.argv) > 3 else 9.5
+SW_LOCH_RAND = 2.6
+SW_STIFT_D = 2.4     # Schiebesitz im Ø 2,5-Loch
+SW_STIFT_H = 6.0     # Schalter 6,4 dick: Stift endet knapp unter der Oberseite
+SW_STIFT_FASE = 0.4
 
 
 def box(x0, x1, y0, y1, z0, z1):
@@ -145,15 +154,29 @@ def halter_links():
     ks0, ks1 = 37.5 + 1.0, 41.0 + 1.0
     k += box(-263.0, -253.0, 194.0, 220.0, ks0, ks1)     # 3 mm frei für Schlitten-Überlauf
     k += box(-263.0, -253.0, 194.0, 220.0, Z0, ks0)                    # Fuß bis aufs Druckbett
-    for y in (199.0, 209.0):
-        loecher.append(zyl_z(-258.0, y, Z0 - 1, ks1 + 1, 2.2))         # M2
-        loecher.append(zyl_z(-258.0, y, Z0 - 1, ks0, 5.0))             # Mutter M2 von unten
-    return k, loecher
+    # Seit 2026-12-20 zwei Stifte statt 2 x M2: der Schalter wird aufgeschoben.
+    # Kontaktseite außen (x -263), Hebel zum Schlitten (x -253).
+    stifte = endschalter_stifte(-263.0 + SW_LOCH_RAND, 204.0, ks1)
+    return k, loecher, stifte
 
 
-def bauen(k, loecher):
+def endschalter_stifte(x, y_mitte, z_top):
+    """Zwei glatte Stifte (Achse z) im Lochabstand des Schalters, Achse in y."""
+    h, f = SW_STIFT_H, SW_STIFT_FASE
+    r = SW_STIFT_D / 2
+    st = None
+    for dy in (-SW_LOCH_ABSTAND / 2, SW_LOCH_ABSTAND / 2):
+        p = m3d.Manifold.cylinder(h - f, r, r, SEG).translate([x, y_mitte + dy, z_top - 0.01])
+        p += m3d.Manifold.cylinder(f + 0.01, r, r - f, SEG).translate([x, y_mitte + dy, z_top + h - f - 0.02])
+        st = p if st is None else st + p
+    return st
+
+
+def bauen(k, loecher, dazu=None):
     for l in loecher:
         k -= l
+    if dazu is not None:
+        k += dazu
     return k
 
 

@@ -1,6 +1,6 @@
 # 29. Thicker gantry brackets with back wall and built-in X endstop console
 
-- Status: Accepted
+- Status: Accepted, amended by [0030](0030-endstop-switch-on-pins.md) (X switch on two pins)
 - Date: 2026-12-17
 
 ## Context
