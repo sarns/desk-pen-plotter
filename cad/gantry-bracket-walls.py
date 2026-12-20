@@ -25,8 +25,10 @@ Neu (Koordinaten wie im Gesamtmodell, Gantry bei gy = 226):
 - Links: Stirnwand x -256…-250 als Anschlag für das Profilende und
   Endschalter-Konsole wie bisher am Endschalterhalter X, 1 mm höher.
   Endschalterhalter X entfällt. Seit 2026-12-20 trägt die Konsole zwei
-  glatte Stifte Ø 2,4 x 6 (x -260,4, y 204 ± Lochabstand/2) statt
-  2 x M2 mit Mutter; der Schalter wird aufgeschoben.
+  glatte Stifte Ø 2,4 x 6 statt 2 x M2 mit Mutter; der Schalter wird
+  aufgeschoben. Seit 2026-12-20 abends sitzt die Konsole 10 mm weiter rechts
+  (x -253…-243, Stifte x -250,4, y 201,5 ± Lochabstand/2), der Schalter löst
+  bei cx ~ -206 aus (vorher -216, Stiftschlitten stieß an den Y-Wagen).
 - Links bleibt der Arm für das bewegte Ende der Y-Kette (2 x Ø 3,4).
 - Hinterkante y = 252,5 links unverändert: sie löst den Y-Endschalter aus.
 
@@ -75,6 +77,7 @@ SW_LOCH_RAND = 2.6
 SW_STIFT_D = 2.4     # Schiebesitz im Ø 2,5-Loch
 SW_STIFT_H = 6.0     # Schalter 6,4 dick: Stift endet knapp unter der Oberseite
 SW_STIFT_FASE = 0.4
+SW_Y = 201.5         # Mitte X-Schalter in y (Gehäuse y 191,5…211,5)
 
 
 def box(x0, x1, y0, y1, z0, z1):
@@ -152,11 +155,14 @@ def halter_links():
         loecher.append(zyl_z(-274.5, y, Z0 - 1, Z0 + 7, M3_D))
     # Endschalter-Konsole (bisher Endschalterhalter X, jetzt 1 mm höher)
     ks0, ks1 = 37.5 + 1.0, 41.0 + 1.0
-    k += box(-263.0, -253.0, 194.0, 220.0, ks0, ks1)     # 3 mm frei für Schlitten-Überlauf
-    k += box(-263.0, -253.0, 194.0, 220.0, Z0, ks0)                    # Fuß bis aufs Druckbett
+    # Seit 2026-12-20 abends 10 mm weiter rechts (x -253…-243): vorher fuhr der
+    # Stiftschlitten gegen den Y-Wagen, bevor der Schalter auslöste. Oben nur
+    # bis y 211,5, weil rechts von x -250 ab y 212 die X-Schiene (z >= 42) liegt.
+    k += box(-253.0, -243.0, SW_Y - 10.0, SW_Y + 10.0, ks0, ks1)
+    k += box(-253.0, -243.0, SW_Y - 10.0, 218.0, Z0, ks0)              # Fuß bis aufs Druckbett
     # Seit 2026-12-20 zwei Stifte statt 2 x M2: der Schalter wird aufgeschoben.
-    # Kontaktseite außen (x -263), Hebel zum Schlitten (x -253).
-    stifte = endschalter_stifte(-263.0 + SW_LOCH_RAND, 204.0, ks1)
+    # Kontaktseite außen (x -253), Hebel zum Schlitten (x -243…-240).
+    stifte = endschalter_stifte(-253.0 + SW_LOCH_RAND, SW_Y, ks1)
     return k, loecher, stifte
 
 

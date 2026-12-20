@@ -17,7 +17,7 @@ The holders had two M2 holes 10 mm apart in the middle of the housing (X console
 
 - Both holders get two smooth printed pins Ø 2.4 × 6 mm instead of the M2 holes. The switch is pushed onto them. No M2 screws and nuts.
 - Pin position: 2.6 mm from the contact side of the housing, centred along the housing. The housing and the lever stay where they were, so the trigger points do not change.
-  - X (left gantry bracket console): pins at x = -260.4, y = 204 ± spacing/2, from z = 42. Contact lugs point outwards (-x), lever to the carriage (+x).
+  - X (left gantry bracket console): pins at x = -250.4, y = 201.5 ± spacing/2, from z = 42. Contact lugs point outwards (-x), lever to the carriage (+x). On 2026-12-20 the console was moved 10 mm right (now x -253…-243, first x -263…-253 with pins at x = -260.4, y = 204): at the old place the pen carriage hit the Y carriage before the switch triggered. The switch now triggers at cx approx. -206.
   - Y (`endstop-holder-y`): pins at y = 436.9, x = -215.5 ± spacing/2, from z = 31.8. Contact lugs point to the rear (+y), lever to the front.
 - `endstop-holder-y` gets a cut-out in the wall above the console (x -226…-205, z 31.8…40) for the contact lugs and wires. Its console now runs over the full width (x -228…-203) so it rests on the bed when the part is printed standing on its end face (x = -228). Printed like this, the pins lie horizontally and do not break off at a layer line.
 - The pin spacing is a parameter of both scripts (`cad/gantry-bracket-walls.py`, `cad/endstop-holder-y.py`), default 9.5 mm. A fit-test plate with both spacings (`print/endstop-pin-test.stl`, 8.5 and 9.5 mm) confirmed 9.5 mm on 2026-12-20.
