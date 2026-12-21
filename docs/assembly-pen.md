@@ -63,12 +63,12 @@ Das Stiftmodul P13 wird am Tisch komplett bestückt (Schritte 3 und 4) und danac
 3. Drücken Sie P2 gegen die Federn etwa 3 mm nach unten. Die Nut für den Stift am Horn muss dabei frei zugänglich bleiben.
 4. Halten Sie P2 in dieser Stellung. Die 45-mm-Stifte sind nicht zu kürzen.
 5. Führen Sie einen leicht angefasteten Stahlstift Ø 3 × 45 mm von unten durch die untere Lasche, P2 und die Feder in das obere Sackloch. Wiederholen Sie dies für die zweite Seite.
-6. Drücken Sie beide Stifte bis zum festen Sitz in die oberen Blindlöcher ein. Unten verbleibt jeweils 1 mm Abstand zur Lasche. Die Passung ist eine Presspassung in PETG.
+6. Schieben Sie beide Stifte bis zum Anschlag in die oberen Blindlöcher. Unten verbleibt jeweils 1 mm Abstand zur Lasche. Seit 2026-12-21 werden die Stifte eingeklebt (Bohrungen Ø 3,4): einen Tropfen Klebstoff (z. B. 2K-Epoxid) ins obere Blindloch geben und die Stiftstelle in der unteren Lasche von unten benetzen. Kein Kleber auf den Stiftabschnitt zwischen den Laschen, sonst klemmt P2. Vor dem Aushärten prüfen, dass P2 frei gleitet.
 7. Ziehen Sie P2 nicht zusätzlich fest; P2 muss entlang der Stifte gleiten.
 
 ## 4. Servo und Horn montieren
 
-1. Setzen Sie das MG90S-Servo (Pos. 14) in die Servoaufnahme von P13.
+1. Führen Sie den Servostecker von vorn durch das Servofenster von P13 und oben durch den Kabelschlitz nach außen. Setzen Sie dann das MG90S-Servo (Pos. 14) mit der Welle nach unten in die Servoaufnahme.
 2. Befestigen Sie das Servo mit 2 × M2 × 8.
 3. Setzen Sie das Servo-Horn zentriert auf die Servoachse.
 4. Stecken Sie den kleinen Stift des Servo-Horns in die Längsnut von P2. Das Horn darf erst eingesetzt werden, wenn P2 und die beiden Stahlstifte vollständig montiert sind.

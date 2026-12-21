@@ -110,15 +110,15 @@ The M5 axle screw of the front and rear toothed rollers is tightened firmly into
 ![Carriage base and pen module](./images/pen-carriage-split.png)
 
 - **Carriage base** (`pen-carriage.stl`, P1): plate at the front of the X carriage, 9 mm thick since 2026-12-19 (y 198…207), with 4 countersunk M3 × 12 in 90° countersinks (20 × 20 mm pattern), an arm over the gantry to a clamp tower behind it. The tower has one slot per belt plane with GT2 tooth grooves and two M3 clamp screws, so four belt ends in total. The belt slots are 3.0 mm wide and 7.4 mm high per plane (were 1.8 × 6.8, too tight for printed parts). Five blind holes Ø 4.0 × 6.5 take brass inserts M3 × 5.8, melted in from the front and flush, at (x, z) = (±26, 42), (−22, 80), (−22, 100), (−13, 100).
-- **Pen module** (`pen-module.stl`, P13): lower and upper lugs for the steel pins and the servo frame, in the same place as before, joined by two posts x ±(23…29), z 29…69 (1 mm beside the pen holder) and an upper block x −29…29, z 69…107 with a Ø 14 clearance round the pen axis (x 0, y = `gy` − 43), so pens Ø 8–12 do not touch the block. Depth y 189…198 (3 mm further forward since 2026-12-19 because of the thicker plate). Fixed with 5 × M3 × 12 from the front into the inserts. The X carriage screws stay reachable with the module fitted. Assemble the module completely on the bench (springs, holder, pins, servo), then screw it on.
-- Both parts print lying on the face y = 201, without supports. Made with `cad/pen-carriage-split.py` from the one-part STL. In the SolidCraft master since 2026-12-17 (bodies `Druck_Stiftschlitten` and `Druck_Stiftmodul`, screws `Schrauben_Stiftmodul`), but without the update of 2026-12-19 (thicker plate, module 3 mm forward, wider belt slots).
+- **Pen module** (`pen-module.stl`, P13): lower and upper lugs for the steel pins and the servo frame, in the same place as before, joined by two posts x ±(23…29), z 29…69 (1 mm beside the pen holder) and an upper block x −29…29, z 69…107 with a Ø 14 clearance round the pen axis (x 0, y = `gy` − 43), so pens Ø 8–12 do not touch the block. Depth y 189…198 (3 mm further forward since 2026-12-19 because of the thicker plate). Since 2026-12-21 the servo window is 13.0 × 23.6 mm with a cable slot (4.6 mm wide, open to the top) in the upper frame bar for the MG90S cable, and the steel pins are glued into Ø 3.4 bores; the pen holder slides on them in Ø 3.5 bores ([ADR 0028](./adr/0028-two-part-pen-carriage.md)). Fixed with 5 × M3 × 12 from the front into the inserts. The X carriage screws stay reachable with the module fitted. Assemble the module completely on the bench (springs, holder, pins, servo), then screw it on.
+- Both parts print lying on the face y = 201, without supports. Made with `cad/pen-carriage-split.py` from the one-part STL. In the SolidCraft master since 2026-12-17 (bodies `Druck_Stiftschlitten` and `Druck_Stiftmodul`, screws `Schrauben_Stiftmodul`), including the updates of 2026-12-19 and 2026-12-21.
 - **Pen holder** (`pen-holder.stl`): slides on two steel pins Ø 3 mm. V-seat and M4 clamp screw for pens Ø 8–12 mm.
 - **Lift:** servo MG90S. A pin on the servo horn engages a slot in the holder and lifts it at the top edge of the slot. Lift 5.2 mm ([ADR 0009](./adr/0009-servo-pen-lift-springs.md)).
 - **Contact force:** on each steel pin sits a compression spring (wire 0.3 mm, outer Ø 4 mm, free length 18 mm) between the upper tab of the carriage and a 5 mm deep pocket in the holder. With the pen down it is compressed to 15 mm, with the pen up to 9.8 mm. With an estimated 0.16 N/mm per spring, the pen presses with approx. 1 N on the paper. When lifting, the servo has to overcome approx. 2.7 N (it delivers approx. 18 N at the horn). With the pen down the pin hangs 2.3 mm free below the top edge of the slot. So the spring presses the pen down, and paper or pen height may vary by up to 2.3 mm. The spring force is calculated, not measured. Pens that press too hard scratch, then use a softer spring.
 - **Steel pin assembly** ([ADR 0016](./adr/0016-steel-pins-from-below.md), [ADR 0025](./adr/0025-steel-pins-45mm.md)): standard pins Ø 3 × 45 mm, not shortened. The holes in the lower tab go through, those in the upper tab are 6.2 mm deep blind holes (above it sits the servo mount on the right). The upper tabs are 6.5 mm thick, so a 45 mm pin fits.
   1. Put the springs into the pockets of the holder.
   2. Slide the holder between the tabs and press it down approx. 3 mm against the springs (holder 24 mm plus spring protrusion 13 mm, gap 34 mm).
-  3. Press the pins, with slightly chamfered ends, from below through the lower tab, the holder and the spring into the upper blind hole (press fit in both tabs). At the bottom they stay 1 mm short.
+  3. Press the pins, with slightly chamfered ends, from below through the lower tab, the holder and the spring into the upper blind hole. Since 2026-12-21 they are glued in both tabs (bores Ø 3.4; no glue between the tabs). At the bottom they stay 1 mm short.
   4. Only then fit the servo horn with the pin in the slot and clamp the pen.
 - Firmware: `Z5` or `M5` lifts, `Z0` or `M3` lowers. The end positions are set with `M280`.
 
@@ -300,7 +300,7 @@ Assembly order: first screw the motor mounts to the frame, then insert the motor
 | Low-head screw M5 × 6 (ISO 7380) + slot nut M5 | endstop holder Y |
 | Screw M4 × 16 | pen clamp |
 | Screw M2 × 8 | servo |
-| Steel pin Ø 3 × 45 mm | pen guide (press fit, pressed in from below), standard length ([ADR 0025](./adr/0025-steel-pins-45mm.md)) |
+| Steel pin Ø 3 × 45 mm | pen guide (glued into the lugs since 2026-12-21, inserted from below), standard length ([ADR 0025](./adr/0025-steel-pins-45mm.md)) |
 | Screw M3 × 8 + slot nut M3 | rails (25 mm pitch; the model has every hole, the BOM counts every second one plus reserve) |
 
 ### Cable routing
@@ -323,7 +323,7 @@ Assembly order: first screw the motor mounts to the frame, then insert the motor
 ## CAD files and parameters
 
 - `cad/desk-pen-plotter.sc`: SolidCraft model ([ADR 0007](./adr/0007-solidcraft-single-source.md)). `cad/desk-pen-plotter.step`: export for other CAD programs. The SKR Pico model in it comes from [bigtreetech/SKR-Pico](https://github.com/bigtreetech/SKR-Pico) (`3D/BTT SKR Pico V1.0.step`); a local copy and the BTT PDFs live in `cad/skr-pico/`, which is gitignored.
-- **`gy`** moves the gantry in Y, **`cx`** moves the carriage in X. Belts follow. The pen centre is at y = `gy` - 40 in the SolidCraft model; the STL files since 2026-12-19 have it at `gy` - 43 (front limit then `gy` 78). Limits: `cx` -215 to 215, `gy` 75 to 407.
+- **`gy`** moves the gantry in Y, **`cx`** moves the carriage in X. Belts follow. The pen centre is at y = `gy` - 43 (since 2026-12-19; front limit `gy` 78). Limits: `cx` -215 to 215, `gy` 75 to 407.
 - **`servo`** lifts the pen: -20° down, +20° up.
 - **Motion studies:** `Verfahrweg` drives once through all four corners of the travel area (as GIF: [travel.gif](./images/travel.gif)). `Stifthub` lifts and lowers the pen once ([pen-lift.gif](./images/pen-lift.gif)).
 - The profiles reproduce the slot-6 cross section in simplified form (parameters `p20`, `nut6`, `wand`, `kern`): four slots with 6.2 mm opening and a rectangular chamber, core bore Ø 4.2.

@@ -25,7 +25,14 @@ After a test print:
 - Pen module and pen holder move 3 mm forward with the plate front: module y 189…198, pen centre y = `gy` − 43. Shapes are unchanged. To keep all pen parts at the front where they were, the front limit becomes `gy` = 78 (`Y_MIN` = 3.0 in `config.py`); Y travel after homing is about 324 mm (A3 needs 297 mm).
 - Insert holes are now 6.5 mm deep blind holes from the plate front.
 - Belt slots in the clamp tower: 3.0 mm wide instead of 1.8 mm (the jaw face moves from y 230.9 to 232.1, the tooth grooves on the front wall stay) and 7.4 mm high instead of 6.8 mm (z 64.3…71.7 and 75.3…82.7), so the printed belt ends slide in. The M3 clamp screws pull the jaw shut over the larger gap.
-- The SolidCraft master does not contain this update yet.
+- The SolidCraft master contains this update since 2026-12-21.
+
+## Update 2026-12-21: servo cable, pin bores
+
+After fitting the real parts:
+
+- The MG90S cable leaves the servo body at its upper end face, deep in the window (shaft at the bottom, z ≈ 86 in the model), so the servo could not be pushed into the window. The upper frame bar now has a cable slot 4.6 mm wide (x 14.5…19.1), open to the top, from the back face 8 mm to the front. The M2 tab screws engage further forward and are not affected. The servo window is 13.0 × 23.6 mm (was 12.6 × 23.2, now 0.4 mm clearance per side). Fitting: push the plug from the front through the window and out of the slot, then insert the servo.
+- The printed pin bores were too tight for the press fit. The steel pins are now glued in: bores in the lugs Ø 3.4 (glue gap 0.2 mm), in the pen holder Ø 3.5 (sliding fit, was 3.2). The upper blind bores keep their depth.
 
 ## Alternatives considered
 

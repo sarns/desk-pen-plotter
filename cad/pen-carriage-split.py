@@ -35,6 +35,15 @@ Koordinaten wie im SolidCraft-Modell bei cx = 0 (Stiftmitte y = gy - 40).
 - Riemenschlitze 3,0 statt 1,8 mm breit und 7,4 statt 6,8 mm hoch; die
   Zahnrillen bleiben, die Klemmschrauben ziehen die Backe zu.
 
+Änderung 2026-12-21 (Probe mit echtem MG90S): Der Kabelabgang sitzt an der
+oberen Stirnseite des Servokörpers (Welle unten bei z ≈ 86, Kabel oben), tief
+im Fenster. Neu: Kabeldurchlass im oberen Rahmensteg, 4,6 mm breit, von der
+Rückseite 8 mm tief nach vorn, nach oben offen. Die M2-Schrauben der Laschen
+greifen weiter vorn und bleiben unberührt. Fenster 13,0 × 23,6 statt
+12,6 × 23,2 mm (0,4 mm Luft je Seite).
+Stiftbohrungen: gedruckt zu eng für den Pressitz, die Stahlstifte werden
+eingeklebt. Laschen Ø 3,4 (Klebespalt 0,2 mm), Stifthalter Ø 3,5 (Gleitsitz).
+
 Druck: beide Teile auf der Fläche y = 201 liegend (Basis mit der Plattenvorderseite,
 Modul mit der Rückseite nach unten), ohne Stützen.
 
@@ -58,6 +67,12 @@ X_HALTER = 22.0       # Stifthalter reicht bis x = ±22
 X_PFOSTEN = (23.0, 29.0)
 Z_UNTEN, Z_LASCHE_OBEN, Z_OBEN = 29.0, 69.0, 107.0
 SERVO_FENSTER = (10.5, 23.1, 78.8, 102.0)   # x0, x1, z0, z1 (bleibt frei)
+SERVO_FENSTER_NEU = (10.3, 23.3, 78.6, 102.2)   # seit 2026-12-21: 0,4 mm Luft je Seite
+KABEL = (14.5, 19.1, 8.0)   # x0, x1, Tiefe von der Rückseite (y) des Kabeldurchlasses oben
+STIFTE_X, STIFTE_Y = (-17.5, 17.5), 196.0   # Achsen der Stahlstifte Ø 3 (vor der Verschiebung)
+D_STIFT_LASCHE = 3.4     # seit 2026-12-21: Klebesitz statt Pressitz
+D_STIFT_HALTER = 3.5     # Gleitsitz im Stifthalter
+Z_SACKLOCH_ENDE = 75.0   # Ende der oberen Sacklöcher (Tiefe unverändert)
 # Freiraum für den Stift (seit 2026-12-17): Stiftmitte x = 0, y = 190, Halter nimmt Ø 8…12.
 # Ohne ihn lief der Ø-10-Stift 3 mm in den oberen Block. Nur aus dem Rahmen geschnitten.
 STIFT_X, STIFT_Y, STIFT_FREI_D, STIFT_Z = 0.0, 190.0, 14.0, (60.0, 112.0)
@@ -143,6 +158,13 @@ def modul(alt):
     m = vorn + rahmen
     for x, z in SCHRAUBEN:
         m = m - bohrung_y(x, z, D_DURCH, Y_VORN - 1, Y_TEIL + 1)
+    x0, x1, z0, z1 = SERVO_FENSTER_NEU
+    m = m - box(x0, x1, 180.0, Y_TEIL + 1, z0, z1)
+    for xs in STIFTE_X:
+        m = m - (m3d.Manifold.cylinder(Z_SACKLOCH_ENDE - (Z_UNTEN - 1), D_STIFT_LASCHE / 2,
+                                       D_STIFT_LASCHE / 2, SEG).translate([xs, STIFTE_Y, Z_UNTEN - 1]))
+    k0, k1, kt = KABEL
+    m = m - box(k0, k1, Y_TEIL - kt, Y_TEIL + 1, z1 - 0.3, Z_OBEN + 1)
     return m.translate([0, -VOR, 0])
 
 
@@ -160,4 +182,8 @@ if __name__ == "__main__":
     export(basis(alt), basis_pfad)
     export(modul(alt), modul_pfad)
     if len(sys.argv) > 5:
-        export(to_manifold(sys.argv[4]).translate([0, -VOR, 0]), sys.argv[5])
+        h = to_manifold(sys.argv[4])
+        for xs in STIFTE_X:
+            h = h - (m3d.Manifold.cylinder(30.0, D_STIFT_HALTER / 2, D_STIFT_HALTER / 2, SEG)
+                     .translate([xs, STIFTE_Y, 33.0]))
+        export(h.translate([0, -VOR, 0]), sys.argv[5])
