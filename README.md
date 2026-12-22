@@ -1,8 +1,8 @@
 # Desk Pen Plotter
 
-A DIY A3 pen plotter. It uses a CoreXY belt drive, a 2020 aluminium extrusion frame (slot 6) and 3D-printed PETG parts. A BTT SKR Pico V1.0 (RP2040, 4 × TMC2209) is the controller. The custom MicroPython firmware takes G-code over USB; it was written for the earlier Pimoroni Yukon and still has to be ported to the SKR Pico. The mechanics are modelled in SolidCraft, a parametric CAD program.
+A DIY A3 pen plotter. It uses a CoreXY belt drive, a 2020 aluminium extrusion frame (slot 6) and 3D-printed PETG parts. A BTT SKR Pico V1.0 (RP2040, 4 × TMC2209) is the controller. It runs grblHAL and is operated in the browser with CNCjs on a Raspberry Pi. The mechanics are modelled in SolidCraft, a parametric CAD program.
 
-**Status (2026-12-22):** built and moving. Frame, axes, belts, motors and both endstops are connected; on 2026-12-20 XY jogging, homing and a 100 mm circle ran with stock MicroPython and `firmware/tools/jog_ui.py`. Nothing has been drawn with a pen yet, the servo/pen module is not reported as tested, and drag chains and cable clips are not finished. The controller changed from the Pimoroni Yukon to the BTT SKR Pico ([ADR 0024](docs/adr/0024-btt-skr-pico.md)); the own firmware in `firmware/src` is not ported yet and has only been simulated on a PC.
+**Status (2026-12-22):** built and drawing. The plotter runs grblHAL ([ADR 0031](docs/adr/0031-grblhal.md)) with CNCjs; homing, pen lift and a first drawing (60 mm square with diagonals and circle) work on the machine. A pen holder with leaf springs is mounted instead of the one with steel pins; its files are not in this repository yet. Still open: the run to the edges of the travel range, the size check of the first drawing, drag chains and cable clips. See [open issues](docs/open-issues.md).
 
 ![Overview](docs/images/overview-iso.png)
 
@@ -12,13 +12,13 @@ A DIY A3 pen plotter. It uses a CoreXY belt drive, a 2020 aluminium extrusion fr
 
 | Item | Value |
 |---|---|
-| Drawing area | design target A3 landscape, 420 × 297 mm; the full 420 mm width is probably not reachable (see Travel) |
-| Travel | CAD model: approx. 430 × 327 mm (X usable approx. 415 mm). Measured 2026-12-20: X 403 mm (with the X switch at its old place), Y 343 mm. The switch then moved 10 mm right; X not re-measured, expected approx. 393 mm |
+| Drawing area | 392 × 322 mm. The design target A3 landscape (420 × 297 mm) does not fit in width |
+| Travel | CAD model: approx. 430 × 327 mm (X usable approx. 415 mm). Measured 2026-12-22: free to X 397 and Y -327 mm from the zero point; limits set 5 mm before that |
 | Frame | 500 × 460 mm |
 | Footprint including motors | approx. 564 × 534 mm |
 | Kinematics | CoreXY: 2 fixed NEMA17 motors at the rear, 2 GT2 belts in two planes |
 | Guides | MGN12H linear rails (2 × 400 mm Y, 1 × 500 mm X) |
-| Pen lift | Servo MG90S with spring-loaded pen holder |
+| Pen lift | Servo MG90S; leaf spring pen holder (mounted since 2026-12-22) |
 | Controller | BTT SKR Pico V1.0 (RP2040, 4 × TMC2209 via UART, 12/24 V), servo and endstops on the board |
 | Homing | 2 endstops (X left, Y rear) |
 | Printed parts | 16 parts, own printer with bed of 220 mm or more |
@@ -33,9 +33,10 @@ docs/adr/              architecture decision records
 docs/images/           images
 cad/                   SolidCraft model and STEP export
 print/                 STL files of the printed parts
-firmware/README.md     commissioning guide
-firmware/src/          config.py, gcode.py, main.py, plotter.py (still for the Yukon, port to the SKR Pico open)
-firmware/tools/        jog_ui.py, send.py, simulation.py (run on the PC)
+firmware/README.md     operation and overview
+firmware/grblhal/      grblHAL for the SKR Pico: settings, build, flashing, CNCjs (in use)
+firmware/tools/        send_grblhal.py (in use); jog_ui.py, send.py, simulation.py (older tools)
+firmware/src/          own MicroPython firmware for the Yukon (superseded)
 firmware/examples/     test-square.gcode
 ```
 
@@ -52,7 +53,7 @@ firmware/examples/     test-square.gcode
 - [Verification](docs/verification.md): what was checked in CAD and on the machine
 - [Open issues](docs/open-issues.md): open points and known risks
 - [Architecture decision records](docs/adr/README.md): why the design is the way it is
-- [Firmware and commissioning](firmware/README.md)
+- [Firmware and operation](firmware/README.md), [grblHAL setup](firmware/grblhal/README.md)
 
 ## Getting started
 
@@ -65,4 +66,4 @@ The order for building one:
    2. [Axes and CoreXY drive](docs/assembly-axes.md)
    3. [Pen carriage](docs/assembly-pen.md)
    4. [Electronics](docs/assembly-electronics.md), using [wiring.md](docs/wiring.md)
-4. Install the firmware and commission the machine with [firmware/README.md](firmware/README.md). Note: the firmware still targets the Yukon and must be ported to the SKR Pico first. Until then, XY motion and homing have been run with stock MicroPython and `firmware/tools/jog_ui.py`.
+4. Flash grblHAL and commission the machine with [firmware/grblhal/README.md](firmware/grblhal/README.md). Daily operation is in [firmware/README.md](firmware/README.md).

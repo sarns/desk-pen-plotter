@@ -120,7 +120,7 @@ Vor der Inbetriebnahme:
 6. Platte, Motoren und Beltlaufzone visuell von Kabeln freimachen.
 7. Prüfen, dass die X-DIAG- und Y-DIAG-Jumper entfernt sind (Schritt 2).
 
-Erst nach dieser Prüfung Netzteil anschließen. Dann erst USB anschließen und die Hardware per Firmware prüfen. Bei normal geschlossenen Endschaltern muss die Firmware in Ruhe `M119` nicht als ausgelöst melden.
+Erst nach dieser Prüfung Netzteil anschließen. Dann erst USB anschließen und die Hardware per Firmware prüfen. Bei normal geschlossenen Endschaltern darf grblHAL in Ruhe keinen Endschalter als ausgelöst melden. Die Prüfschritte stehen in der [grblHAL-Anleitung](../firmware/grblhal/README.md#first-start).
 
 ## Anschlussübersicht
 

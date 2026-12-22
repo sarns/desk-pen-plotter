@@ -1,6 +1,6 @@
 # Mechanical design
 
-State: 2026-12-22. Everything described here is modelled in CAD. The plotter is built and moves; nothing has been drawn with a pen yet, and drag chains and cable clips are not finished. Quantities and prices are in the [bill of materials](./bom.md). The reasoning behind the main choices is in the [decision records](./adr/README.md).
+State: 2026-12-22. Everything described here is modelled in CAD. The plotter is built and moves; a first drawing worked on 2026-12-22, drag chains and cable clips are not finished. Quantities and prices are in the [bill of materials](./bom.md). The reasoning behind the main choices is in the [decision records](./adr/README.md).
 
 ![Overview](./images/overview-iso.png)
 
@@ -26,18 +26,18 @@ State: 2026-12-22. Everything described here is modelled in CAD. The plotter is 
 | Travel | 430 × 332 mm by model limits (A3 landscape: 420 × 297 mm); usable X is less, see below |
 | Limits in the model | `cx` -215 to 215, `gy` 75 to 407 |
 | Usable X (CAD) | approx. 415 mm: from the X switch (`cx` ≈ -206) to the gantry plate (\|`cx`\| ≈ 209.3) |
-| Measured 2026-12-20 | X 403 mm (X switch at its old place; not re-measured since, expected approx. 393 mm), Y 343 mm |
+| Measured 2026-12-22 | free to X 397, Y -327 mm (zero is 3 mm before the switches). Limits X 0 to 392, Y -322 to 0, see [firmware/README.md](../firmware/README.md#travel) |
 | Belt plane A (red) | 68 mm above the table (69 mm at the gantry since 2026-12-17, see [Gantry brackets](#gantry-brackets)) |
 | Belt plane B (green) | 79 mm above the table (80 mm at the gantry) |
 
-The usable Y travel after homing is quoted as approx. 327 mm elsewhere in this repository (`Y_MAX` in `config.py` is 327.0). The 332 mm figure is the raw range of the model limits. On the machine, 343 mm were measured in Y. The approx. 20 mm between the CAD value for usable X and the real travel are unexplained. A3 landscape needs 420 mm in X, so the full width is probably not reachable.
+The usable Y travel after homing is quoted as approx. 327 mm elsewhere in this repository (`Y_MAX` in `config.py` is 327.0). The 332 mm figure is the raw range of the model limits. On the machine, X is free for approx. 400 mm and Y for approx. 330 mm from the switch (2026-12-22, with the leaf spring pen holder). Why X is approx. 15 mm less than in CAD is unexplained. A3 landscape needs 420 mm in X, so it does not fit.
 
 ## Endstops
 
 Requirement: the plotter finds its own zero after power-up, so the software is always calibrated to the same position.
 
 - One micro switch KW4-3Z-3 each for X and Y (20 × 10 × 6.4 mm, metal lever). Measured 2026-12-20: holes Ø approx. 2.5, 2.6 mm from the contact side, spacing 9.5 mm (confirmed with the test plate). The switch is pushed onto two printed pins Ø 2.4 × 6 ([ADR 0030](./adr/0030-endstop-switch-on-pins.md)). They are wired as normally closed (NC) against GND, so a cable break looks like a triggered switch ([ADR 0010](./adr/0010-endstops-nc-x-left-y-rear.md), [ADR 0019](./adr/0019-kw4-endstop-switch.md)).
-- **X:** left, triggers at `cx` approx. -206 since 2026-12-20 (switch moved 10 mm right: before, at `cx` approx. -216, the pen carriage hit the Y carriage before the switch triggered). `X_MAX` in `config.py` is still 420, which is too large; it is corrected after X has been measured again.
+- **X:** left, triggers at `cx` approx. -206 since 2026-12-20 (switch moved 10 mm right: before, at `cx` approx. -216, the pen carriage hit the Y carriage before the switch triggered). The limit on the right is set in grblHAL with `$130=395`.
 - **Y:** rear, triggers at `gy` approx. 404. The Y carriage reaches the rail end at `gy` approx. 407. There is no room at the front, where the pen would hit the frame brackets.
 - Homing runs with the pen raised: Y first towards the rear, then X to the left ([ADR 0018](./adr/0018-homing-y-before-x.md)). Afterwards the travel limits apply. With the Y switch at the rear, the front limit stays at `gy` ≥ 75 (≥ 78 since 2026-12-19, because the pen module sits 3 mm further forward; `Y_MIN` = 3.0). Y travel is then about 324 mm (A3 needs 297 mm).
 - The firmware side is in [firmware/README.md](../firmware/README.md).
@@ -107,6 +107,8 @@ The M5 axle screw of the front and rear toothed rollers is tightened firmly into
 
 ![Pen carriage](./images/pen-carriage.png)
 
+**Mounted since 2026-12-22: a one-part pen holder with leaf springs**, instead of pen module, pen holder, steel pins and compression springs described below. It is screwed to the same carriage base. The servo sits in it turned by 180° and the lift direction is reversed: pen down 1500 µs, pen up 1750 µs. Its files are not in this repository yet and it is not in the SolidCraft master.
+
 - **Two parts** (since 2026-12-16, [ADR 0028](./adr/0028-two-part-pen-carriage.md)): carriage base and pen module, joined in the plane y = 201 (front face of the plate on the X carriage). XY can be built and tested with the base only; the pen module is screwed on later.
 
 ![Carriage base and pen module](./images/pen-carriage-split.png)
@@ -122,15 +124,15 @@ The M5 axle screw of the front and rear toothed rollers is tightened firmly into
   2. Slide the holder between the tabs and press it down approx. 3 mm against the springs (holder 24 mm plus spring protrusion 13 mm, gap 34 mm).
   3. Press the pins, with slightly chamfered ends, from below through the lower tab, the holder and the spring into the upper blind hole. Since 2026-12-21 they are glued in both tabs (bores Ø 3.4; no glue between the tabs). At the bottom they stay 1 mm short.
   4. Only then fit the servo horn with the pin in the slot and clamp the pen.
-- Firmware: `Z5` or `M5` lifts, `Z0` or `M3` lowers. The end positions are set with `M280`.
+- Firmware: `M5` lifts, `M3 S…` lowers (pulse in µs). The end positions are set as described in [firmware/grblhal/README.md](../firmware/grblhal/README.md#pen).
 
 ![Pen lift](./images/pen-lift.gif)
 
-In the model the parameter `servo` controls the lift: -20° pen down, +20° pen up. Servo horn, holder, pen and springs follow. The lift is `hub` = max(0; 11 mm · sin `servo` + 1.46 mm). The holder therefore only lifts from approx. -7.6° and reaches 5.2 mm at +20°. The motion study `Stifthub` lifts and lowers once. Set the `M280` end positions so that the pin hangs free at the bottom and the pen is approx. 5 mm clear at the top.
+In the model the parameter `servo` controls the lift: -20° pen down, +20° pen up. Servo horn, holder, pen and springs follow. The lift is `hub` = max(0; 11 mm · sin `servo` + 1.46 mm). The holder therefore only lifts from approx. -7.6° and reaches 5.2 mm at +20°. The motion study `Stifthub` lifts and lowers once. Set the end positions so that the pin hangs free at the bottom and the pen is approx. 5 mm clear at the top.
 
 ## Electronics
 
-Controller: [BTT SKR Pico V1.0](https://github.com/bigtreetech/SKR-Pico) with RP2040 and four TMC2209 drivers in UART mode ([ADR 0024](./adr/0024-btt-skr-pico.md)). It replaces the Pimoroni Yukon with its modules ([ADR 0004](./adr/0004-pimoroni-yukon.md), superseded). The firmware in [`firmware/`](../firmware/) still targets the Yukon; it gets a new hardware layer for the SKR Pico later (STEP/DIR pulses, TMC2209 over UART, new pins).
+Controller: [BTT SKR Pico V1.0](https://github.com/bigtreetech/SKR-Pico) with RP2040 and four TMC2209 drivers in UART mode ([ADR 0024](./adr/0024-btt-skr-pico.md)). It replaces the Pimoroni Yukon with its modules ([ADR 0004](./adr/0004-pimoroni-yukon.md), superseded). It runs grblHAL ([ADR 0031](./adr/0031-grblhal.md), [firmware/README.md](../firmware/README.md)).
 
 | Board connector | Connected |
 |---|---|
@@ -146,8 +148,8 @@ Controller: [BTT SKR Pico V1.0](https://github.com/bigtreetech/SKR-Pico) with RP
 - **Plugs:** motors, switches and servo plug in with JST-XH 2.54 housings (pre-crimped pigtails soldered to the wires). Pin details: [wiring.md](./wiring.md#5-skr-pico-connections).
 - **Power:** the board takes 12/24 V on a screw terminal. The DC plug of the power supply is cut off, the cores get ferrules. A cable tie on the controller mount serves as strain relief.
 - **Endstops:** normally closed between signal and GND; the 5 V pin of the connectors stays empty. Remove the DIAG jumpers of X and Y.
-- **Current:** set over UART, at present by `firmware/tools/jog_ui.py`: approx. 0.77 A run, 0.39 A hold. BTT recommends a fan on the drivers above 0.8 A (the motors are rated 1.7 A). No fan for now; one is needed if the current is raised above 0.8 A.
-- **Operation:** the board has no user buttons; homing and drawing are started from the PC. Buttons could be added on free pins later.
+- **Current:** set over UART by grblHAL (`$140`, `$141`): 0.77 A run, 50 % hold. BTT recommends a fan on the drivers above 0.8 A (the motors are rated 1.7 A). No fan for now; one is needed if the current is raised above 0.8 A.
+- **Operation:** the board has no user buttons; homing and drawing are started in the browser with CNCjs. Buttons could be added on free pins later.
 - Size of the SKR Pico: 85 × 56 mm, four holes Ø 2.7 on a 58 × 49 mm pattern, 3.5 mm from the left and the top edge (BTT size drawing and STEP model).
 
 ![Controller mount with SKR Pico](./images/controller-mount.png)
