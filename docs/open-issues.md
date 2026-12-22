@@ -15,7 +15,7 @@ State: 2026-12-22. The plotter is built and moves (XY jog, homing and a 100 mm c
 
 ## Motion
 
-- [ ] X travel: measure it again after the X switch moved 10 mm right, then set `X_MAX` in `config.py` (420 is too large). Measured 403 mm on 2026-12-20 with the switch at its old place; now expected approx. 393 mm (not measured). A3 landscape needs 420 mm, so the full width is probably not reachable. In CAD the X carriage hits the gantry plate at |`cx`| ≈ 209.3, which gives approx. 415 mm from the switch at `cx` ≈ -206. Why the real travel is approx. 20 mm less is unexplained. Until `X_MAX` is corrected, `firmware/tools/simulation.py` ends with an error on purpose.
+- [ ] X travel: check the new limits on the machine, then correct `X_MAX` in `config.py` (420 is too large). Measured 403 mm on 2026-12-20 with the switch at its old place; Measured again on 2026-12-22 with grblHAL: obstacle on the right at approx. X 397, at the front at approx. Y -327 (zero is 3 mm before the switches). Planned limits X 392 and Y -322, still to be checked on the machine. A3 landscape needs 420 mm, so the full width is not reachable at present. In CAD the X carriage hits the gantry plate at |`cx`| ≈ 209.3, which gives approx. 415 mm from the switch at `cx` ≈ -206. Why the real travel is approx. 20 mm less is unexplained. Until `X_MAX` is corrected, `firmware/tools/simulation.py` ends with an error on purpose.
 - [ ] Thread depth in the MGN12H carriage is not checked. Shorten M3 screws that are too long. Since 2026-12-17 the gantry brackets are 5 mm thick, so M3 × 8 countersunk sticks out 3.0 mm ([ADR 0029](./adr/0029-gantry-brackets-with-walls.md)).
 - [ ] Gantry brackets ([ADR 0029](./adr/0029-gantry-brackets-with-walls.md)): decide whether to bring the corner rollers and motor pulleys up by 1 mm too ([design.md](./design.md#gantry-brackets)). Until then the Y belt runs in the CAD model (`Riemen_A2`, `_A5`, `_B2`, `_B5`) touch the lifted gantry roller flanges by 0.5 mm.
 - [ ] Gantry plates: approx. 1.6 mm remain between web and roller, and 1.3 mm (left) or 2.3 mm (right) between web and belt. Measure the rollers first.
@@ -28,6 +28,7 @@ State: 2026-12-22. The plotter is built and moves (XY jog, homing and a 100 mm c
 
 - [ ] Servo and horn dimensions are assumed. The belt clamp with tooth grooves is untested. Print the carriage and pen holder first and test with the real parts.
 - [ ] Two-part carriage ([ADR 0028](./adr/0028-two-part-pen-carriage.md)): the screwed joint of base and pen module is untested; the posts leave about 1.3 mm wall beside the lower M3 holes. Insert hole Ø 4.0 is not taken from the BN1052 datasheet, check it against the bought inserts. Update 2026-12-19 (9 mm plate, module 3 mm forward, belt slots 3.0 × 7.4 mm): check on the next print that the jaw still clamps the belt over the wider slot. Update 2026-12-21 (servo cable slot, window 13.0 × 23.6, pins glued in Ø 3.4, holder printed Ø 2.8, drilled to 3.1): test with the real servo.
+- [ ] Later: gain travel in X and Y with an optimised pen holder (goal: A3 landscape, 420 mm in X). Only after everything else has been tested, so that parts are not printed several times. How much travel it gives is not known yet.
 - [ ] Spring rate of the pen holder is estimated. Check the contact force on the built machine.
 
 ## Electronics and firmware
