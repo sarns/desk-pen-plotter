@@ -1,0 +1,17 @@
+# CNCjs for the plotter (systemd user service on the Raspberry Pi).
+# Only one program may use the serial port: starting this stops the jog UI and the other
+# way round. install-cncjs.sh installs the service without starting or enabling it.
+[Unit]
+Description=CNCjs web interface for the pen plotter (grblHAL)
+Conflicts=jog-ui.service
+After=jog-ui.service
+
+[Service]
+# Do not start while a jog UI started by hand still holds the board
+ExecStartPre=/bin/sh -c '! pgrep -f "[j]og_ui.py" >/dev/null'
+Environment=PATH=%h/cncjs/node/bin:/usr/bin:/bin
+ExecStart=%h/cncjs/node/bin/node %h/cncjs/node_modules/cncjs/bin/cncjs --port 8000 --controller Grbl --config %h/cncjs/cncrc.json
+Restart=on-failure
+
+[Install]
+WantedBy=default.target

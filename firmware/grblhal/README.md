@@ -1,0 +1,97 @@
+# grblHAL on the SKR Pico
+
+Trial of [grblHAL](https://github.com/grblHAL/RP2040) instead of porting the MicroPython firmware in `firmware/src` to the BTT SKR Pico. **Not flashed yet.** Direction, homing, limits, pen commands and CNCjs were tested in the [grblHAL simulator](https://github.com/grblHAL/Simulator) with a model of this machine (2026-12-22). The simulator does not cover the TMC2209 drivers, the servo signal and the real switches.
+
+While grblHAL is on the board, `tools/jog_ui.py` does not work (it needs MicroPython). Going back takes a few minutes, see the end.
+
+## Files
+
+| File | Purpose |
+|---|---|
+| `machine.cmake` | all settings of this plotter, with reasons |
+| `board-map.patch` | swaps drivers X and Y (reversed X in CoreXY), puts the pen servo on gpio29 |
+| `build.sh` | builds the `.uf2` from fixed versions |
+| `pi/install-cncjs.sh`, `pi/cncjs.service` | CNCjs web interface on the Raspberry Pi |
+| `../tools/send_grblhal.py` | sends a drawing or single commands, translates pen commands |
+
+## Coordinates
+
+After homing (Y first, then X) the carriage stands 3 mm in front of both switches. That is machine position X0 Y0. X counts up to the right, Y counts down to the front. So these values are 3 mm smaller than in the jog UI.
+
+| | Range now | Setting |
+|---|---|---|
+| X | 0 to 377 mm | `$130=380` (from the switch), **provisional** until X is measured again |
+| Y | -317 to 0 mm | `$131=320` |
+
+For drawings, set the paper origin once to the front left. It is stored on the board:
+
+```
+G10 L2 P1 X0 Y-317
+```
+
+Then drawings use X 0 to 377 and Y 0 to 317. A target outside the range stops with `ALARM:2`.
+
+## Pen
+
+The servo runs as a "spindle", S is the pulse in microseconds (limited to 1000 to 2000):
+
+| Command | Effect |
+|---|---|
+| `M3 S1700` | pen down |
+| `M5` | pen up (`$34`, 6.5 % = 1300 µs) |
+
+Add `G4 P0.25` after each so the servo can finish. **1300 and 1700 are not checked on the machine yet.** `M280` is not used: in grblHAL it does not wait for the move before it. Every reset, alarm and program end lifts the pen. A pause (feed hold) does not.
+
+Files with `Z5`/`Z0` go through `send_grblhal.py`. For CNCjs, translate them first:
+
+```bash
+python3 firmware/tools/send_grblhal.py --dry-run - drawing.gcode > drawing-grblhal.gcode
+```
+
+## Flash
+
+Do this standing at the machine, with the carriage away from the ends.
+
+1. Stop the jog UI: `systemctl --user stop jog-ui` (or end `jog_ui.py`).
+2. Put the board in boot mode. With MicroPython on it no jumper is needed: `mpremote bootloader`. If that fails: jumper JP1 on, press RST, take JP1 off again.
+3. Copy the file to the drive `RPI-RP2`:
+
+   ```bash
+   sudo mount /dev/disk/by-label/RPI-RP2 /mnt
+   sudo cp desk-pen-plotter-grblhal.uf2 /mnt/ && sync
+   ```
+
+   The board restarts by itself. An "I/O error" at the end is normal. Then `sudo umount /mnt`.
+
+## First start
+
+12 V must be on **before** the board starts. Otherwise the drivers do not answer and run with wrong microsteps. If in doubt, press RST.
+
+```bash
+python3 firmware/tools/send_grblhal.py /dev/ttyACM0
+```
+
+1. `$I` must show `BTT SKR Pico 1.0` and `KINEMATICS:CoreXY`. The message `Could not communicate with stepper driver!` must **not** appear. If it does, do not move anything: check 12 V, press RST.
+2. `M122` shows the driver state: 770 mA and 16 microsteps for X and Y.
+3. Switches: send `$X` (unlock), then `$pinstate` or `?` in CNCjs while pressing each switch by hand. X must show `Pn:X`, Y `Pn:Y`, and nothing when released. With `$21=1` pressing one raises `ALARM:1`; send Ctrl-X or press RST, then `$X`.
+4. Direction, hand on the power switch: `$X`, `G91`, `G1 X5 F600` must go right, `G1 Y-5 F600` to the front. If not, stop and check `$3=0`.
+5. `$H` homes: Y to the rear, then X to the left.
+6. Pen without a pen in it: `M3 S1500`, then narrow down the end positions. Set pen up with `$34` (pulse / 200, so 1300 µs = `6.5`).
+7. Set the measured X travel: `$130=<distance from the switch to the stop, minus a few mm>`.
+8. Set the paper origin (above), then draw: `send_grblhal.py /dev/ttyACM0 firmware/examples/test-square.gcode`.
+
+## CNCjs on the Raspberry Pi
+
+```bash
+./pi/install-cncjs.sh              # installs only, starts nothing
+systemctl --user start cncjs       # after flashing; stops the jog UI
+systemctl --user enable cncjs      # start with the Pi (then also: disable jog-ui)
+```
+
+Open `http://<pi>:8000`, choose controller **Grbl**, port `/dev/ttyACM0`, 115200. CNCjs has no password at first: create a user under Settings > User Accounts before using it. In the simulator, homing, jogging, loading, pausing and finishing a drawing worked with CNCjs 1.14.2.
+
+CNCjs and `send_grblhal.py` cannot use the port at the same time.
+
+## Back to MicroPython
+
+Send `$UF2` (board goes to boot mode), then copy the [MicroPython file for the Pico](https://micropython.org/download/RPI_PICO/) to `RPI-RP2` the same way. The jog UI stores nothing on the board, so nothing else is needed.
