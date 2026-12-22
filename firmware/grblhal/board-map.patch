@@ -1,0 +1,78 @@
+diff --git a/boards/btt_skr_pico_10_map.h b/boards/btt_skr_pico_10_map.h
+index 584ce73..c4ba2f5 100644
+--- a/boards/btt_skr_pico_10_map.h
++++ b/boards/btt_skr_pico_10_map.h
+@@ -47,21 +47,36 @@
+ 
+ // Define step pulse output pins.
+ #define STEP_PORT                   GPIO_PIO_1 // Single pin PIO SM
++#ifdef DESK_PEN_PLOTTER // CoreXY with +X reversed: drivers X and Y swapped
++#define X_STEP_PIN                  6
++#define Y_STEP_PIN                  11
++#else
+ #define X_STEP_PIN                  11
+ #define Y_STEP_PIN                  6
++#endif
+ #define Z_STEP_PIN                  19
+ 
+ // Define step direction output pins.
+ #define DIRECTION_PORT              GPIO_OUTPUT
+ #define DIRECTION_OUTMODE           GPIO_MAP
++#ifdef DESK_PEN_PLOTTER
++#define X_DIRECTION_PIN             5
++#define Y_DIRECTION_PIN             10
++#else
+ #define X_DIRECTION_PIN             10
+ #define Y_DIRECTION_PIN             5
++#endif
+ #define Z_DIRECTION_PIN             28
+ 
+ // Define stepper driver enable/disable output pin.
+ #define ENABLE_PORT                 GPIO_OUTPUT
++#ifdef DESK_PEN_PLOTTER
++#define X_ENABLE_PIN                7
++#define Y_ENABLE_PIN                12
++#else
+ #define X_ENABLE_PIN                12
+ #define Y_ENABLE_PIN                7
++#endif
+ #define Z_ENABLE_PIN                2
+ 
+ // Define ganged axis or A axis step pulse and step direction output pins.
+@@ -93,7 +108,11 @@
+ #define AUXOUTPUT4_PIN              23 // HE PWM
+ #else
+ #define AUXOUTPUT0_PORT             GPIO_OUTPUT // Spindle PWM
++#ifdef DESK_PEN_PLOTTER // must be an AUXOUTPUT pin, only those are switched to PWM
++#define AUXOUTPUT0_PIN              29 // pen servo on the SERVOS connector
++#else
+ #define AUXOUTPUT0_PIN              20 // FAN3 PWM, Laser PWM
++#endif
+ #define AUXOUTPUT1_PORT             GPIO_OUTPUT // Spindle direction
+ #define AUXOUTPUT1_PIN              18 // FAN2 PWM
+ #define AUXOUTPUT2_PORT             GPIO_OUTPUT // Spindle enable
+@@ -135,7 +154,7 @@
+ #define AUXINPUT1_PIN               16 // E0 limit
+ #if PLASMA_ENABLE
+ #define AUXINPUT2_PIN               29 // Servo
+-#else
++#elif !defined(DESK_PEN_PLOTTER)
+ #define AUXOUTPUT0_PWM_PIN          29 // Servo
+ #endif
+ #else
+diff --git a/tmc_uart.c b/tmc_uart.c
+index d3c22e3..93074cc 100644
+--- a/tmc_uart.c
++++ b/tmc_uart.c
+@@ -84,7 +84,11 @@ void tmc_uart_write (trinamic_motor_t driver, TMC_uart_write_datagram_t *dgr)
+ 
+ void driver_preinit (motor_map_t motor, trinamic_driver_config_t *config)
+ {
++#ifdef DESK_PEN_PLOTTER // drivers X and Y swapped, see the board map
++    static const uint8_t address_map[4] = { 2, 0, 1, 3 };
++#else
+     static const uint8_t address_map[4] = { 0, 2, 1, 3 };
++#endif
+     
+     config->address = address_map[config->address];
+ }
