@@ -42,7 +42,9 @@ Rückseite 8 mm tief nach vorn, nach oben offen. Die M2-Schrauben der Laschen
 greifen weiter vorn und bleiben unberührt. Fenster 13,0 × 23,6 statt
 12,6 × 23,2 mm (0,4 mm Luft je Seite).
 Stiftbohrungen: gedruckt zu eng für den Pressitz, die Stahlstifte werden
-eingeklebt. Laschen Ø 3,4 (Klebespalt 0,2 mm), Stifthalter Ø 3,5 (Gleitsitz).
+eingeklebt. Laschen Ø 3,4 (Klebespalt 0,2 mm). Stifthalter seit 2026-12-22 eng
+gedruckt mit Ø 2,8 und nach dem Druck mit einem 3,1-mm-Bohrer aufgebohrt
+(Gleitsitz, ca. 0,05 mm Spiel je Seite statt 0,25 bei gedruckten Ø 3,5).
 
 Druck: beide Teile auf der Fläche y = 201 liegend (Basis mit der Plattenvorderseite,
 Modul mit der Rückseite nach unten), ohne Stützen.
@@ -71,7 +73,8 @@ SERVO_FENSTER_NEU = (10.3, 23.3, 78.6, 102.2)   # seit 2026-12-21: 0,4 mm Luft j
 KABEL = (14.5, 19.1, 8.0)   # x0, x1, Tiefe von der Rückseite (y) des Kabeldurchlasses oben
 STIFTE_X, STIFTE_Y = (-17.5, 17.5), 196.0   # Achsen der Stahlstifte Ø 3 (vor der Verschiebung)
 D_STIFT_LASCHE = 3.4     # seit 2026-12-21: Klebesitz statt Pressitz
-D_STIFT_HALTER = 3.5     # Gleitsitz im Stifthalter
+D_STIFT_HALTER = 2.8     # seit 2026-12-22: eng gedruckt (Ø 2,8), nach dem Druck auf 3,1 aufbohren (Gleitsitz)
+Z_TASCHE = 53.7         # Boden der Federtaschen im Stifthalter (Ø 4,4, bis zur Oberseite z 59)
 Z_SACKLOCH_ENDE = 75.0   # Ende der oberen Sacklöcher (Tiefe unverändert)
 # Freiraum für den Stift (seit 2026-12-17): Stiftmitte x = 0, y = 190, Halter nimmt Ø 8…12.
 # Ohne ihn lief der Ø-10-Stift 3 mm in den oberen Block. Nur aus dem Rahmen geschnitten.
@@ -184,6 +187,9 @@ if __name__ == "__main__":
     if len(sys.argv) > 5:
         h = to_manifold(sys.argv[4])
         for xs in STIFTE_X:
+            # alte Ø-3,2-Bohrung unterhalb der Federtasche (z 35…53,7) füllen, dann eng neu bohren
+            h = h + (m3d.Manifold.cylinder(Z_TASCHE - 35.0, 1.8, 1.8, SEG)
+                     .translate([xs, STIFTE_Y, 35.0]))
             h = h - (m3d.Manifold.cylinder(30.0, D_STIFT_HALTER / 2, D_STIFT_HALTER / 2, SEG)
                      .translate([xs, STIFTE_Y, 33.0]))
         export(h.translate([0, -VOR, 0]), sys.argv[5])

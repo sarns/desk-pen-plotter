@@ -58,6 +58,8 @@ Ab hier kann die XY-Bewegung ohne Stiftmodul getestet werden (Riemen, Motoren, E
 
 Das Stiftmodul P13 wird am Tisch komplett bestückt (Schritte 3 und 4) und danach als Einheit an P1 geschraubt (Schritt 5). Die Montage der Stifte erfolgt von unten. Ohne diese Reihenfolge können die Pins nicht vollständig eingesetzt werden.
 
+Vorher die beiden Führungslöcher von P2 (gedruckt Ø 2,8) mit einem 3,1-mm-Bohrer von Hand oder langsam laufend aufbohren, bis P2 leicht und ohne Wackeln auf einem Stahlstift gleitet.
+
 1. Setzen Sie je eine Pos.-41-Feder in die 5-mm-Taschen von P2.
 2. Schieben Sie P2 zwischen die unteren und oberen Laschen von P13.
 3. Drücken Sie P2 gegen die Federn etwa 3 mm nach unten. Die Nut für den Stift am Horn muss dabei frei zugänglich bleiben.

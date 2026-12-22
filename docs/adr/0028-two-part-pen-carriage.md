@@ -33,6 +33,7 @@ After fitting the real parts:
 
 - The MG90S cable leaves the servo body at its upper end face, deep in the window (shaft at the bottom, z ≈ 86 in the model), so the servo could not be pushed into the window. The upper frame bar now has a cable slot 4.6 mm wide (x 14.5…19.1), open to the top, from the back face 8 mm to the front. The M2 tab screws engage further forward and are not affected. The servo window is 13.0 × 23.6 mm (was 12.6 × 23.2, now 0.4 mm clearance per side). Fitting: push the plug from the front through the window and out of the slot, then insert the servo.
 - The printed pin bores were too tight for the press fit. The steel pins are now glued in: bores in the lugs Ø 3.4 (glue gap 0.2 mm), in the pen holder Ø 3.5 (sliding fit, was 3.2). The upper blind bores keep their depth.
+- 2026-12-22: the pen holder bores are printed Ø 2.8 and drilled to 3.1 mm after printing. With Ø 3.5 printed, the play of 0.25 mm per side on two pins 35 mm apart gives up to about 1 mm of tilt at the pen tip.
 
 ## Alternatives considered
 
