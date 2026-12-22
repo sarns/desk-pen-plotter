@@ -1,6 +1,6 @@
 # grblHAL on the SKR Pico
 
-Trial of [grblHAL](https://github.com/grblHAL/RP2040) instead of porting the MicroPython firmware in `firmware/src` to the BTT SKR Pico. **Not flashed yet.** Direction, homing, limits, pen commands and CNCjs were tested in the [grblHAL simulator](https://github.com/grblHAL/Simulator) with a model of this machine (2026-12-22). The simulator does not cover the TMC2209 drivers, the servo signal and the real switches.
+Trial of [grblHAL](https://github.com/grblHAL/RP2040) instead of porting the MicroPython firmware in `firmware/src` to the BTT SKR Pico. **On the board since 2026-12-22:** drivers, switches, directions and homing work on the machine. The pen servo and a drawing are still untested there. Before that, direction, homing, limits, pen commands and CNCjs were tested in the [grblHAL simulator](https://github.com/grblHAL/Simulator) with a model of this machine (2026-12-22). The simulator does not cover the TMC2209 drivers, the servo signal and the real switches.
 
 While grblHAL is on the board, `tools/jog_ui.py` does not work (it needs MicroPython). Going back takes a few minutes, see the end.
 
@@ -20,16 +20,16 @@ After homing (Y first, then X) the carriage stands 3 mm in front of both switche
 
 | | Range now | Setting |
 |---|---|---|
-| X | 0 to 377 mm | `$130=380` (from the switch), **provisional** until X is measured again |
-| Y | -317 to 0 mm | `$131=320` |
+| X | 0 to 392 mm | `$130=395` (from the switch). Measured: free to 397, 5 mm margin |
+| Y | -322 to 0 mm | `$131=325`. Measured: free to -327, 5 mm margin |
 
 For drawings, set the paper origin once to the front left. It is stored on the board:
 
 ```
-G10 L2 P1 X0 Y-317
+G10 L2 P1 X0 Y-322
 ```
 
-Then drawings use X 0 to 377 and Y 0 to 317. A target outside the range stops with `ALARM:2`.
+Then drawings use X 0 to 392 and Y 0 to 322. A target outside the range stops with `ALARM:2`.
 
 ## Pen
 

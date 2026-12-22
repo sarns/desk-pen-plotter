@@ -58,10 +58,9 @@ add_compile_definitions(
     DEFAULT_HOMING_PULLOFF=3.0f                                     # $27, tested
 
     # --- Travel, counted from the switch -------------------------------------
-    # PROVISIONAL: X must be measured again after the switch was moved by 10 mm
-    # (expected about 393 mm). Then set $130 to the measured value minus a few mm.
-    DEFAULT_X_MAX_TRAVEL=380.0f                                     # $130
-    DEFAULT_Y_MAX_TRAVEL=320.0f                                     # $131, work area of jog_ui.py
+    # Measured on the machine on 2026-12-22, minus 5 mm margin.
+    DEFAULT_X_MAX_TRAVEL=395.0f                                     # $130, measured 400 from switch to stop
+    DEFAULT_Y_MAX_TRAVEL=325.0f                                     # $131, measured 330 from switch to stop
     DEFAULT_Z_MAX_TRAVEL=0.0f                                       # $132: there is no Z axis
 
     # --- Pen servo on gpio29, driven as a "spindle" --------------------------
