@@ -21,8 +21,8 @@ State: 2026-12-22. The plotter is built, runs grblHAL and made its first drawing
 - [ ] Gantry brackets ([ADR 0029](./adr/0029-gantry-brackets-with-walls.md)): decide whether to bring the corner rollers and motor pulleys up by 1 mm too ([design.md](./design.md#gantry-brackets)). Until then the Y belt runs in the CAD model (`Riemen_A2`, `_A5`, `_B2`, `_B5`) touch the lifted gantry roller flanges by 0.5 mm.
 - [ ] Gantry plates: approx. 1.6 mm remain between web and roller, and 1.3 mm (left) or 2.3 mm (right) between web and belt. Measure the rollers first.
 - [ ] Roller dimensions are assumed (width 9 mm, flange Ø 18 mm). Measure the purchased rollers before printing.
-- [ ] Front idler rollers are supported on one side only. Whether the roller tilts and the belt wanders shows only after assembly. If so, add a bridge as at the rear.
-- [ ] Corner bridges: the arm is a 5 mm thick PETG cantilever over approx. 20 mm. Its stiffness under belt tension is not calculated. Seen on the machine on 2026-12-22: the rear right corner roller flexes under load. Cause and fix are being looked into.
+- [ ] Front idler rollers are supported on one side only. Whether the roller tilts and the belt wanders shows only after assembly. If so, add a bridge as at the rear. A cap for this is drafted ([corner-caps.md](./corner-caps.md)), not tested.
+- [ ] Rear right corner roller flexes under load (seen on the machine on 2026-12-22). Its threaded insert sits crooked, which is the most likely cause; the 5 mm arm of the corner bridge is not the weak point by calculation. Straighten the insert, or fit the drafted caps ([corner-caps.md](./corner-caps.md)). The caps are not printed or tested; measure the roller width first (9.0 mm assumed).
 - [ ] Motor shaft length 20 to 24 mm. Calculated, only approx. 1 mm remains between the shaft of motor A (24 mm) and belt B.
 
 ## Pen carriage
