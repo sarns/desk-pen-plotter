@@ -22,6 +22,11 @@ Gantryhalter, die Kontaktfahnen nach hinten in die Wand.
   Fahnen und Litzen nach hinten gehen.
 - Sonst unverändert.
 
+Öse (2026-12-22): Lasche x -203…-193, y 440…444, z 20…32 als Verlängerung der
+Wand. Zwei Schlitze 1,8 x 3,4 bei x -201,1 / -194,9 für einen Kabelbinder
+200 x 2,5. Er hält das Schalterkabel, bevor es über die Profilkante in die
+untere Bahn der Rückseite geht. Der linke Motorhalter endet bei x = -205.
+
 Aufruf: python3 endstop-holder-y.py <ausgabe.stl> [lochabstand]
         python3 endstop-holder-y.py --test <ausgabe.stl>   (Passprobe 9,5 / 8,5)
 Benötigt: pip install manifold3d trimesh
@@ -36,6 +41,7 @@ import trimesh
 
 SEG = 64
 X0, X1 = -228.0, -203.0
+OESE_X1 = -193.0
 LOCH_ABSTAND = float(sys.argv[2]) if len(sys.argv) > 2 and sys.argv[1] != '--test' else 9.5
 LOCH_RAND = 2.6          # Lochmitte bis Kontaktseite
 STIFT_D, STIFT_H, FASE = 2.4, 6.0, 0.4
@@ -65,6 +71,9 @@ def halter():
         k -= zyl_z(x, 450.0, 19.0, 25.5, 5.3)
         k -= zyl_z(x, 450.0, 21.3, 25.5, 9.5)
     k -= box(-226.0, -205.0, 439.0, 445.0, KONSOLE_Z, 41.0)  # Durchgang Kontaktfahnen
+    k += box(X1 - 0.01, OESE_X1, 440.0, 444.0, 20.0, 32.0)   # Öse für den Kabelbinder
+    for x in (-201.1, -194.9):
+        k -= box(x - 0.9, x + 0.9, 439.0, 445.0, 25.3, 28.7)
     xm, ys = (X0 + X1) / 2, SCHALTER_HINTEN - LOCH_RAND
     for dx in (-LOCH_ABSTAND / 2, LOCH_ABSTAND / 2):
         k += stift(xm + dx, ys, KONSOLE_Z)

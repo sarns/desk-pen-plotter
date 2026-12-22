@@ -86,7 +86,7 @@ These positions came from CAD steps after the first price research. Only pos 30 
 | 27 | Aluminium angle | 20 × 20 × 2 mm, 250 mm | 1 | | 3.00 | 3.00 | | estimated |
 | 28 | Small parts carriage/chains | Steel pin Ø 3 × 45 (2, standard length, not shortened), M2 × 8 (2), M3 countersunk × 12 DIN 7991 (4, carriage base to X carriage), M3 countersunk × 8 DIN 7991 (6, gantry brackets), M3 × 8/10/12 (19, of which 5 × M3 × 12 for the pen module), M4 × 16 (1) | 1 | | 6.00 | 6.00 | | estimated |
 | 29 | Cap head screws DIN 912 M5 × 25, M5 × 35, spacer sleeve (see pos 24a), washer 1.5 mm | Corner bridges | 1 | | 1.00 | 1.00 | | estimated |
-| 30 | Hammer nut M5, slot 6 | Gantry brackets 7, endstop Y 2, aluminium angle 3, chain mount Y 2, controller mount 2, cable clips 7 (frame brackets: included in the set, pos 33) | 23 | RB | 0.20 | 4.60 | [RB](https://www.roboter-bausatz.de/p/m5-hammermutter-t-schlitz-nut-6) | read |
+| 30 | Hammer nut M5, slot 6 | Gantry brackets 7, endstop Y 2, aluminium angle 3, chain mount Y 2, controller mount 2, cable clips 8 (frame brackets: included in the set, pos 33) | 24 | RB | 0.20 | 4.80 | [RB](https://www.roboter-bausatz.de/p/m5-hammermutter-t-schlitz-nut-6) | read |
 
 ## Totals per shop
 
@@ -94,15 +94,15 @@ Shipping: RB €4.45 flat rate below €99, free from €99 ([shipping and payme
 
 | Shop | Goods read € | Goods estimated € | Shipping € | Sum € |
 |---|---|---|---|---|
-| roboter-bausatz.de (pos 5-10, 13-15, 18-20, 25, 30, 34, 37) | 139.87 | 0.00 | 0.00 (goods value over €99) | 139.87 |
+| roboter-bausatz.de (pos 5-10, 13-15, 18-20, 25, 30, 34, 37) | 140.07 | 0.00 | 0.00 (goods value over €99) | 140.07 |
 | shop.bohrers.de (pos 3, 4) | 73.00 | 0.00 | 0.00 (goods value over €50) | 73.00 |
 | alu-verkauf.de (pos 1, 2, 33) | 24.68 | 0.00 | 6.95 (read, "from") | 31.63 |
 | berrybase.de (pos 22, 38) | 2.78 | 0.00 | 4.90 (estimated) | 7.68 |
 | tinytronics.nl (pos 11) | 28.25 | 0.00 | 9.94 (estimated) | 38.19 |
 | no shop (pos 21, 23, 24, 26-29, 40-43) | 0.00 | 44.90 | 0.00 | 44.90 |
-| **Total** | **268.58** | **44.90** | **6.95 read + 14.84 estimated** | **335.27** |
+| **Total** | **268.78** | **44.90** | **6.95 read + 14.84 estimated** | **335.47** |
 
-Split of the total: read 268.58 + 6.95 shipping = €275.53; estimated 44.90 + 14.84 = €59.74. Of the read part, €12.95 (pos 25) is a read price for an article that is currently not in stock.
+Split of the total: read 268.78 + 6.95 shipping = €275.73; estimated 44.90 + 14.84 = €59.74. Of the read part, €12.95 (pos 25) is a read price for an article that is currently not in stock.
 
 The list comes to approx. €335, about €35 over the budget of €300 (with the Yukon it was approx. €389).
 
@@ -135,6 +135,7 @@ No purchase needed. The 16 parts are printed in PETG from pos 25 (approx. 0.5 kg
 | P11 | [controller-mount](../print/controller-mount.stl) |
 | P12 | [rail-end-rear](../print/rail-end-rear.stl) (print 2) |
 | P13 | [pen-module](../print/pen-module.stl) (lugs and servo frame, screwed to P1) |
-| P14 | [idler-washer-1.0mm](../print/idler-washer-1.0mm.stl) (print 4), [idler-washer-1.5mm](../print/idler-washer-1.5mm.stl) (print 4), [idler-washer-2.0mm](../print/idler-washer-2.0mm.stl) (spare thickness); stepped washers for the front and rear toothed rollers |
+| P14 | [idler-washer-1.0mm](../print/idler-washer-1.0mm.stl) (print 4), [idler-washer-1.5mm](../print/idler-washer-1.5mm.stl) (print 4), [idler-washer-2.0mm](../print/idler-washer-2.0mm.stl) (print 4) and [idler-washer-0.5mm](../print/idler-washer-0.5mm.stl) (print 1) for raising the corners by 1 mm; stepped washers for the front and rear toothed rollers |
 | P15 | [spacer-sleeve-12.5mm](../print/spacer-sleeve-12.5mm.stl) (print 5: 4 gantry rollers + rear right corner roller), [spacer-sleeve-11.5mm](../print/spacer-sleeve-11.5mm.stl) (rear right, only after raising the corners by 1 mm, ADR 0029); spacer sleeves Ø 8 / 5.3 with collar Ø 6.4 × 0.5 towards the roller, replace pos 24a |
+| P16 | [cable-clip](../print/cable-clip.stl) (print 8), two-track cable clip for slot 6, each with M5 × 10 and hammer nut (pos 30) |
 

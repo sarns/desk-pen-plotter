@@ -97,7 +97,7 @@ Verlege die Kabel nach dem festgelegten Verlauf:
 3. Die Y-Kette führt zur linken Profilaußenseite. Von dort läuft das Signalkabelbündel in der linken Nutenreihe zu y = 460.
 4. Am hinteren linken Eck durch die vorgesehene 8 × 7-mm-Kabelöffnung, danach unter Motor A hindurch zur Rückseite.
 5. Auf der Rückseite liegen die Signalkabel in der unteren Bahn (z ≈ 4 mm) und die Motorleitungen in der oberen Bahn (z ≈ 16 mm). Der Abstand beträgt 12 mm.
-6. Befestige die zwei Bahnen mit gedruckten Doppelbahn-Clips und M5-Hammermuttern bei x = -195, -150, 50, 120, 190; am hinteren Profil sind zusätzliche Clips vorgesehen. Über Motorhalter bzw. Gürtel hinweg dürfen keine Kabel hinausragen.
+6. Befestige die zwei Bahnen mit gedruckten Doppelbahn-Clips und M5-Hammermuttern (`cable-clip`, P16) bei x = -185, -140, 50, 120, 190 (bei x = 190 um 180° gedreht) und links außen bei y = 290, 345, 395; am hinteren Profil sind zusätzliche Clips vorgesehen. Über Motorhalter bzw. Gürtel hinweg dürfen keine Kabel hinausragen.
 
 Verwende Kabelbinder Pos. 38:
 

@@ -42,9 +42,8 @@ State: 2026-12-22. The plotter is built and moves (XY jog, homing and a 100 mm c
 
 ## Wiring and cable routing
 
-- [ ] Cable clips for the slot (two tracks, see [wiring.md](./wiring.md)) are not modelled in CAD.
-- [ ] Cable exit at `chain-mount-y` is missing in CAD.
-- [ ] Eyelet at `endstop-holder-y` is missing in CAD.
+- [ ] Cable clips, cable exit at `chain-mount-y` and eyelet at `endstop-holder-y` (2026-12-22) are designed but not printed or tested. Print one clip first and check that the key fits the slot and the M5 × 10 grips the hammer nut.
+- [ ] The same three parts are Python scripts only; the SolidCraft master and the STEP file still show the old `chain-mount-y` and `endstop-holder-y` and no clips.
 - [ ] Drag chains: the envelopes are boxes, not a real chain model. Compare chain dimensions and bending radius with 7 × 7 mm / R 18 when buying. Otherwise adjust the holder heights.
 
 ## BOM and ordering

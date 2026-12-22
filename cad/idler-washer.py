@@ -29,7 +29,7 @@ LOCH_D = 5.3        # M5 mit Spiel; gedruckt fällt es eher kleiner aus
 BUND_D = 6.4        # Anlage nur am Innenring
 BUND_H = 0.5        # Abstand der Basis zum Lager
 BASIS_D = 9.0       # trägt den Schraubenkopf (Ø 8,5), kleiner als Lager-Ø 10
-GESAMT = (1.0, 1.5, 2.0)   # Gesamtdicken; 1,0 ersetzt die 1-mm-Scheibe am Umlenkblock
+GESAMT = (0.5, 1.0, 1.5, 2.0)   # Gesamtdicken; 1,0 ersetzt die 1-mm-Scheibe am Umlenkblock
 
 
 def zyl(d, z0, z1):
@@ -38,6 +38,8 @@ def zyl(d, z0, z1):
 
 def scheibe(gesamt):
     basis = gesamt - BUND_H
+    if basis < 0.01:    # 0,5 mm: nur der Bund, für hinten links oben nach dem Anheben der Ecken
+        return zyl(BUND_D, 0, gesamt) - zyl(LOCH_D, -1, gesamt + 1)
     teil = zyl(BASIS_D, 0, basis) + zyl(BUND_D, basis - 0.01, gesamt)
     return teil - zyl(LOCH_D, -1, gesamt + 1)
 

@@ -40,25 +40,25 @@ Terms: **signal bundle** = servo (3 cores), endstop X (2), endstop Y (2). **Moto
 3. From the chain end to the left along the gantry profile to the left end (x ≈ -255): 255 mm plus 20 mm height offset. Fixing: cable ties 200 × 2.5 **around the profile** (circumference 80 mm), spacing ≤ 100 mm: at x = -20, -100, -180 (3 pieces; since 2026-12-17 the left gantry bracket with its back wall sits around the profile end from x = -196, so no tie at x = -250). The ties run around the back and top, past gantry plate and bracket, so do not lay them over the gantry plates (web on the left is 27 mm long).
 4. The X endstop sits on the console of the left gantry bracket, in front of the left end of the gantry profile (x -253…-243, z 42…48, [ADR 0030](adr/0030-endstop-switch-on-pins.md)). Its cable (2 cores, twisted) runs approx. 60 mm to the moving end of the Y chain on the arm of the left gantry bracket and is strain-relieved there together with the servo cable.
 5. Y chain: 245 mm plus 25 mm lead-in at each end = 295 mm. Moving end at the left gantry bracket, fixed end at `chain-mount-y` (x -282…-250, y 232…262, z 0…20).
-6. From the fixed end to the outer slot of the left profile (x = -250, z = 10): approx. 30 mm across. One cable tie on the chain mount for strain relief, then a bend with radius ≥ 18 mm into the slot. **For this the chain mount needs a cable exit to the rear (+y) towards the profile side**; not yet in the CAD model.
+6. From the fixed end to the outer slot of the left profile (x = -250, z = 10): approx. 30 mm across. One cable tie on the chain mount for strain relief, then a bend with radius ≥ 18 mm into the slot. Since 2026-12-22 `chain-mount-y` has this cable exit (`cad/cable-routing.py`): the open side of the fixed chain end points forward, so the base plate reaches forward to y = 200. The bundle is tied down at y = 230, goes round the Ø 16 post at (-265, 216) with approx. 10 mm radius in a 5.5 mm wide channel, passes the two M5 heads on the outside and is tied down again at y = 259 (x = -262). From there it runs to the lower track of the first clip.
 
 ### 2.2 Left outer slot to the rear
 
-7. The signal bundle lies in the **outer slot of the left profile** (face x = -250, slot centre z = 10) from y ≈ 262 to y = 460: 198 mm, with bend allowance 253 mm. Fixed with cable clips for slot 6 at **y = 290, 360, 430** (spacing ≤ 100 mm). At y = 450 sits the head of the corner's end-face screw (z 5.75…14.25); do not place a clip there. The bundle runs below it (z ≈ 2).
+7. The signal bundle lies on the **outer face of the left profile** (x = -250) in the lower track of the cable clips, from y ≈ 262 to y = 460: 198 mm, with bend allowance 253 mm. Clip screws at **y = 290, 345, 395**, hook to the rear (spacing ≤ 100 mm). Since 2026-12-16 the corner cheek of the motor mount covers the face from y = 417, so no clip there; the last clip ends at y = 413.
 8. **Rear left corner:** the left motor mount lies with its flange wall over the whole corner (x -282…-205). For this the wall has a **cable passage 8 × 7 mm** at the bottom outside the profile (x -266…-258, z 0…7; until 2026-12-16 x -258…-250, moved for the corner cheek). The bundle runs along the outside of the corner cheek, goes through the passage, runs under motor A (free up to z = 11) behind the rib foot line (y ≥ 474) to the right, exits next to the mount at x ≈ -200 and arrives on the back of the rear profile. Radii ≥ 10 mm. Extra length compared with the direct path: approx. 30 mm, included in the reserve.
 
 ### 2.3 Back of the rear profile (y = 460)
 
-9. **Two tracks** on the outer face, held by a printed clip (screw M5 × 10 into an M5 slot nut in the slot, cable outside): **lower track z ≈ 4 mm = signal bundle, upper track z ≈ 16 mm = motor bundle.** The 12 mm distance keeps motor and signal cables apart.
-10. Clips (spacing ≤ 100 mm): **x = -195, -150** (between left motor mount and controller mount) and **x = 50, 120, 190** (between controller mount and right motor mount). At x < -205 and x > 205 the flange wall of the motor mounts lies on the profile; at x -110…-10 the controller mount.
-11. Clips protrude at most 12 mm from the face (to y = 472, z ≤ 20). Belts (z ≥ 65) and motors are not touched.
-12. Motor A: the cable leaves the motor (exit at the housing, position not checked), runs under the motor together with the signal bundle (but not bundled with it) to the right out of the mount, approx. 60 mm to the clip at x = -195, then in the upper track to the controller.
-13. Motor B: the housing is at y 490.9…533.2, so 31 mm behind the back face. The cable runs under the motor to the left out of the mount (under the inner rib, y ≥ 474), approx. 70 mm to the clip at x = 195, then in the upper track to the left, up to the controller.
+9. **Two tracks** on the outer face, held by a printed clip (`cable-clip.stl`, P16, 8 ×; screw M5 × 10 into an M5 hammer nut in the slot, cable outside, each track 5.3 × 5 mm): **lower track z ≈ 4 mm = signal bundle, upper track z ≈ 16 mm = motor bundle.** The 12 mm distance keeps motor and signal cables apart.
+10. Clip screws (spacing ≤ 100 mm): **x = -185, -140** (hook to the right, between left motor mount and controller mount; the gap up to x = -191 stays free for the Y switch cable) and **x = 50, 120, 190** (between controller mount and right motor mount; at x = 190 turn the clip by 180° so that the hook points left). Lay the cables first, then push the clip over them and tighten. At x < -205 and x > 205 the flange wall of the motor mounts lies on the profile; at x -110…-10 the controller mount.
+11. Clips protrude 6.6 mm from the face, 11 mm at the screw head (limit 12 mm, to y = 472, z ≤ 20). Belts (z ≥ 65) and motors are not touched.
+12. Motor A: the cable leaves the motor (exit at the housing, position not checked), runs under the motor together with the signal bundle (but not bundled with it) to the right out of the mount, approx. 70 mm to the clip at x = -185, then in the upper track to the controller.
+13. Motor B: the housing is at y 490.9…533.2, so 31 mm behind the back face. The cable runs under the motor to the left out of the mount (under the inner rib, y ≥ 474), approx. 70 mm to the clip at x = 190, then in the upper track to the left, up to the controller.
 14. At the controller mount (x -110 on the left, x -10 on the right) the tracks leave the back face towards the controller zone. Motor cables go round the mount to the rear edge (connectors X and Y), the endstop cables go to the row facing the frame. The mount has cable tie slots in the base on both sides.
 
 ### 2.4 Y endstop
 
-15. The switch (x -225…-205, y 426.5…439.5, z 31.8…38.2) sits above the profile. The cable leaves the holder to the rear, runs over the top (z = 20) 20 mm to the back edge and drops over the edge into the lower track of the back face (signal bundle). Cable ties on `endstop-holder-y` (add an eyelet or hole) and at the back edge. It comes down to the back face only at x ≈ -200, to the right of the flange wall of the motor mount.
+15. The switch (x -225…-205, y 426.5…439.5, z 31.8…38.2) sits above the profile. The cable leaves the holder to the rear, runs over the top (z = 20) 20 mm to the back edge and drops over the edge into the lower track of the back face (signal bundle). A cable tie through the two slots of the eyelet on `endstop-holder-y` (tab x -203…-193, since 2026-12-22) holds it. It comes down to the back face only at x ≈ -198, to the right of the flange wall of the motor mount.
 16. 30 mm service length as a loose loop behind the holder so the switch can be replaced.
 
 ### 2.5 Power
@@ -120,17 +120,17 @@ The picture is based on the BTT pin diagram. The motor pin labels in it were cor
         Motor A                                     Motor B
        [######]                                    [######]
           |                                           |
-   y=460  +--[Clip]---[Clip]---[Clip]=====[SKR Pico]==[Clip]--[Clip]--[Clip]--[Clip]
-          |   x-215   x-150   x-75       Zone 100       x0     x75    x150   x225
+   y=460  +--[Clip]---[Clip]=============[SKR Pico]==[Clip]--[Clip]--[Clip]
+          |   x-185   x-140              Zone 100       x50    x120   x190
           |   (upper track z16 = motors,  lower track z4 = signals)
           |   [Y switch] x -225..-205, y 427..440 (cable to the rear over the top edge)
   Profile |
-  left    |   Clip y450
+  left    |   Clip y395
   x -250  |
-          |   Clip y370
+          |   Clip y345
           |
           |   Clip y290
-          |   +-- chain-mount-y (y 232..262): cable exit into the slot
+          |   +-- chain-mount-y (y 200..262): cable exit to the lower clip track
           |   |
           |   Y chain (245 mm, on the table, x -278..-271)
           |   |
@@ -158,7 +158,7 @@ Servo and X switch: carriage, X chain, gantry to the left, Y chain, left slot, b
 | Hammer nut M5, slot 6 | Cable clips (8 + 2 spare) | 10 | 0.20 | 2.00 | [RB](https://www.roboter-bausatz.de/p/m5-hammermutter-t-schlitz-nut-6) | read |
 | Screw M5 × 10 | Cable clips; pos 20 has no spare | 10 | approx. 0.11 | 1.10 | | estimated |
 | Wire end ferrules, assortment | Power lead in the POWER screw terminal | 1 | 3.00 | 3.00 | | estimated |
-| Cable clip slot 6 (two tracks) | **Printed part**, not yet modelled, leftover PETG | 10 | 0 | 0 | | |
+| Cable clip slot 6 (two tracks) | **Printed part** P16 (`cable-clip.stl`), PETG | 8 | 0 | 0 | | |
 | **Sum** | | | | **27.87** | | read 15.37 + estimated 12.50 |
 
 The total is in [bom.md](bom.md). Shipping does not change: RB is over €99, and BB is ordered anyway.
@@ -172,7 +172,7 @@ Not in the sum:
 1. **Controller:** connector positions come from the BTT STEP model and pin diagram, not from a real board. The controller zone of 100 mm per cable is an assumption.
 2. **Rear left corner:** solved with the cable passage in the left motor mount (section 2.2, step 8). Check on the build whether 5 cores plus the motor cable fit comfortably under the motor.
 3. **Motor cable:** length, connector and cross-section not stated on the shop page. Measure on arrival and adjust the extension (motor A 400 mm, motor B 550 mm are the target up to the controller). If the motors come with a JST-XH cable that is long enough, use it directly..
-4. **Cable clip and cable exit:** the slot-6 cable clip (two tracks, M5), the cable exit on `chain-mount-y` and an eyelet on `endstop-holder-y` are missing in the CAD model (the controller mount has cable tie slots). Whether commercial cable clips for slot 6 fit was not checked.
+4. **Cable clip and cable exit:** designed on 2026-12-22 (`cad/cable-routing.py`, `cad/endstop-holder-y.py`), not yet printed or tested, not yet in the SolidCraft model (the controller mount has cable tie slots). Whether commercial cable clips for slot 6 fit was not checked.
 5. **Metre goods:** whether "quantity 2" of the 1 m silicone wires is delivered as a continuous 2 m is not stated on the page. Otherwise there is no continuous piece for the servo (1.7 m) and switch X (1.05 m). Then use a 3-core metre cable, e.g. [connection cable 3 pin 22 AWG, 1 m (RBS15810)](https://www.roboter-bausatz.de/c/kabel/aderleitungen/), €0.79 (read), or ask the shop. Its flexibility for the chain is not checked.
 6. **Pin order** of the JST-XH pigtails: the motor order follows the schematic, not the BTT pin diagram (section 5). Pigtail colours vary: check the order before soldering.
 7. **Power supply lead:** measure the polarity before cutting off the plug and before connecting the controller.
