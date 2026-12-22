@@ -19,18 +19,38 @@ board was set up (or "Set zero"), and there are no soft limits, only the
 switch guard. Homing (ADR 0018: Y first, then X) sets X = 0 at the left switch
 (positive to the right) and Y = 0 at the rear switch (negative to the front).
 After homing every move is limited to the work area from jog_calibration.json
-next to this script ("work_area": {"X": [0, 400], "Y": [-320, 0]}). Without a
-work area the limits are 0...X_MAX and -Y_MAX...0 (saved with the "save
-maximum" buttons), or 0...500 mm while there is no calibration yet. The page
-shows the work area to scale and can move to typed-in coordinates.
+next to this script ("work_area": {"X": [0, 400], "Y": [-320, 0]}). For an axis
+without a work area the limits are 0...X_MAX or -Y_MAX...0, or 500 mm while no
+maximum is saved. The "save maximum" buttons set X_MAX/Y_MAX and the matching
+work area bound; "reset maximum" removes both for that axis, so that a larger
+maximum can be saved. The limits always stay 1.5 mm clear of the switches, so
+"(0, 0)" ends at X 1.5 / Y -1.5. The page shows the work area to scale and can
+move to typed-in coordinates.
+
+Switching the motors off (button, quitting with Ctrl+C or SIGTERM) ends "homed";
+a running move is aborted first. At startup "homed" is also cleared if the board
+reports the motors as off.
+
+The page and the API need a password (HTTP Basic auth, any user name). There is
+none by default: the first visit asks for one and stores a salted hash in the
+file jog_password next to this script. Delete that file to set a new one. The
+connection is plain HTTP, so use it on a trusted network only.
+
+To run it as a service on the Raspberry Pi see jog-ui.service.
 
 Needs pyserial (pip install pyserial).
 """
 
 import argparse
+import base64
 import glob
+import hashlib
+import hmac
 import json
+import math
 import os
+import signal
+import socket
 import threading
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -39,7 +59,11 @@ import serial
 
 INVERT_X = True   # +X runs the other way round than with A = X + Y
 CALIBRATION = os.path.join(os.path.dirname(os.path.abspath(__file__)), "jog_calibration.json")
+PASSWORD_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "jog_password")
+MIN_PASSWORD = 6
+MAX_BODY = 4096               # bytes of a POST request
 UNCALIBRATED_MAX = 500.0      # mm from the switch while no maximum is saved
+MARGIN = 1.5                  # mm the limits stay clear of the switches after homing
 SEARCH_MM, SEARCH_SPEED = 500.0, 10.0
 BACKOFF_MM, SLOW_SPEED = 3.0, 2.0
 
@@ -232,6 +256,7 @@ class Plotter:
         self.enabled = False
         self.trusted = True       # False after the motors were switched off
         self.busy = False
+        self.closing = False      # shutting down: no more moves
         self.message = ""
         self.stops = None         # (x, y): 0 = free, 1 = triggered
 
@@ -244,10 +269,33 @@ class Plotter:
         """(xmin, xmax, ymin, ymax) or None before homing."""
         if not self.homed:
             return None
-        wa = self.cal.get("work_area")
-        if wa:
-            return (wa["X"][0], wa["X"][1], wa["Y"][0], wa["Y"][1])
-        return (0.0, self.cal.get("X_MAX", UNCALIBRATED_MAX), -self.cal.get("Y_MAX", UNCALIBRATED_MAX), 0.0)
+        wa = self.cal.get("work_area") or {}
+        x = wa.get("X") or (0.0, self.cal.get("X_MAX", UNCALIBRATED_MAX))
+        y = wa.get("Y") or (-self.cal.get("Y_MAX", UNCALIBRATED_MAX), 0.0)
+        return (max(x[0], MARGIN), x[1], y[0], min(y[1], -MARGIN))
+
+    def startup(self):
+        """Take over the state of the board."""
+        self._pos(self.b.exec("pos()"))
+        self.read_stops()
+        if not self.enabled:      # e.g. the last process was killed: the carriage may have been moved
+            if self.homed:
+                self.trusted = False
+            self._pos(self.b.exec("homed = 0\npos()"))
+
+    def shutdown(self):
+        """Stop a running move, forget "homed", switch the motors off."""
+        self.closing = True
+        deadline = time.monotonic() + 10
+        while self.busy and time.monotonic() < deadline:
+            self.abort = True
+            self.b.interrupt()    # repeated: the move may only just be starting
+            time.sleep(0.2)
+        for code in ("homed = 0", "enable(False)"):
+            try:
+                self.b.exec(code)
+            except Exception as e:
+                print("shutdown: %s failed: %s" % (code, e))
 
     def read_stops(self, force=False):
         if (self.busy and not force) or self.b is None:
@@ -265,7 +313,7 @@ class Plotter:
 
     def _move(self, x, y, speed, acc=100.0):
         """One move on the board; returns 1/2 if the X/Y switch stopped it."""
-        if self.abort:
+        if self.abort or self.closing:
             raise Abort()
         try:
             return self._pos(self.b.exec("goto(%r, %r, %r, %r)" % (x, y, speed, acc)))
@@ -276,6 +324,7 @@ class Plotter:
             raise
 
     def goto(self, x, y, speed, acc, strict=False):
+        _finite(x, y, speed, acc)
         lim = self.limits()
         if strict:
             if not lim:
@@ -307,6 +356,7 @@ class Plotter:
         if not lim:
             raise RuntimeError("Punktfolge geht erst nach der Referenzfahrt.")
         pts = [(float(x), float(y)) for x, y in points]
+        _finite(speed, acc, *(v for p in pts for v in p))
         if not 1 <= len(pts) <= 10:
             raise RuntimeError("1 bis 10 Punkte erlaubt.")
         for i, (x, y) in enumerate(pts, 1):
@@ -381,11 +431,26 @@ class Plotter:
         if v < 50:
             raise RuntimeError("%s = %.1f mm ist zu klein für ein Maximum" % (axis.upper(), v))
         self.cal["%s_MAX" % axis.upper()] = v
+        bounds = (self.cal.get("work_area") or {}).get(axis.upper())
+        if bounds:
+            if axis == "x":
+                bounds[1] = v
+            else:
+                bounds[0] = -v
+        self._save_cal()
+        self.message = "%s-Maximum %.1f mm gespeichert." % (axis.upper(), v)
+
+    def reset_max(self, axis):
+        self.cal.pop("%s_MAX" % axis.upper(), None)
+        (self.cal.get("work_area") or {}).pop(axis.upper(), None)
+        self._save_cal()
+        self.message = "%s-Maximum zurückgesetzt, Grenze jetzt %g mm." % (axis.upper(), UNCALIBRATED_MAX)
+
+    def _save_cal(self):
         self.cal["date"] = time.strftime("%Y-%m-%d %H:%M")
         with open(CALIBRATION, "w") as f:
             json.dump(self.cal, f, indent=2)
             f.write("\n")
-        self.message = "%s-Maximum %.1f mm gespeichert." % (axis.upper(), v)
 
     def zero(self):
         self._pos(self.b.exec("zero()"))
@@ -393,12 +458,71 @@ class Plotter:
         self.message = ""
 
     def motors(self, on):
+        if on and self.closing:
+            raise RuntimeError("wird beendet")
+        if not on:
+            if self.enabled or self.homed:
+                self.trusted = False
+            self._pos(self.b.exec("homed = 0\npos()"))
         self.b.exec("enable(%s)" % on)
-        if self.enabled and not on:
-            self.trusted = False
-            if self.homed:
-                self._pos(self.b.exec("homed = 0\npos()"))
         self.enabled = on
+
+
+def _finite(*values):
+    if not all(map(math.isfinite, values)):
+        raise RuntimeError("Ungültige Zahl.")
+
+
+class Password:
+    """Salted scrypt hash in PASSWORD_FILE; the last verified password is cached in memory."""
+
+    def __init__(self):
+        self.lock = threading.Lock()    # one key derivation at a time
+        self.cache = None               # (file content, sha256 of the password)
+
+    @staticmethod
+    def _hash(password, salt):
+        return hashlib.scrypt(password, salt=salt, n=2 ** 14, r=8, p=1)
+
+    @staticmethod
+    def exists():
+        return os.path.exists(PASSWORD_FILE)
+
+    def set(self, password):
+        """Store the first password; False if there is one already."""
+        with self.lock:
+            if self.exists():
+                return False
+            salt = os.urandom(16)
+            tmp = PASSWORD_FILE + ".tmp"
+            fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+            with os.fdopen(fd, "w") as f:
+                os.fchmod(fd, 0o600)
+                f.write("%s %s\n" % (salt.hex(), self._hash(password.encode(), salt).hex()))
+            os.replace(tmp, PASSWORD_FILE)
+            return True
+
+    def check(self, authorization):
+        """True if the Authorization header holds the password (the user name is ignored)."""
+        try:
+            kind, data = (authorization or "").split(None, 1)
+            if kind.lower() != "basic":
+                return False
+            password = base64.b64decode(data, validate=True).split(b":", 1)[1]
+            with open(PASSWORD_FILE) as f:
+                record = f.read()
+            salt, stored = (bytes.fromhex(v) for v in record.split())
+        except (OSError, ValueError, IndexError):
+            return False
+        digest = hashlib.sha256(password).digest()
+        cache = self.cache
+        if cache and cache[0] == record and hmac.compare_digest(cache[1], digest):
+            return True
+        with self.lock:
+            if not hmac.compare_digest(self._hash(password, salt), stored):
+                return False
+            self.cache = (record, digest)
+        return True
 
 
 PAGE = r"""<!DOCTYPE html>
@@ -461,13 +585,18 @@ PAGE = r"""<!DOCTYPE html>
  <button class="mv" id="savey">Y-Maximum hier speichern</button>
 </div>
 <div class="row tools">
+ <button class="mv" id="resetx">X-Maximum zurücksetzen</button>
+ <button class="mv" id="resety">Y-Maximum zurücksetzen</button>
+</div>
+<div class="row tools">
  <button class="mv" id="home">Zu (0, 0)</button>
  <button id="zero">Hier = (0, 0) setzen</button>
  <button id="on">Motoren an</button>
  <button id="off">Motoren aus</button>
 </div>
 <p><small>Pfeiltasten verfahren, Esc stoppt. Jede Fahrt Richtung Schalter (−X links, +Y hinten) stoppt, sobald er auslöst.
-Nach der Referenzfahrt: X = Abstand vom linken Schalter (nach rechts positiv), Y = 0 am hinteren Schalter, nach vorn negativ.</small></p>
+Nach der Referenzfahrt: X = Abstand vom linken Schalter (nach rechts positiv), Y = 0 am hinteren Schalter, nach vorn negativ.
+Die Grenzen enden 1,5 mm vor den Schaltern, „Zu (0, 0)“ hält dann bei X 1,5 / Y −1,5.</small></p>
 <script>
 const STEPS=[0.1,1,10,50], SPEEDS=[5,10,20,40];
 let step=10, speed=20, st={};
@@ -476,9 +605,21 @@ function sel(id,vals,get,set){const r=document.getElementById(id);
  vals.forEach(v=>{const b=document.createElement('button');b.textContent=v;
   b.onclick=()=>{set(v);draw()};b.dataset.v=v;r.appendChild(b)});}
 sel('steps',STEPS,()=>step,v=>step=v); sel('speeds',SPEEDS,()=>speed,v=>speed=v);
-async function api(path,body){const r=await fetch('/api/'+path,{method:body?'POST':'GET',
- headers:{'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined});
- st=await r.json(); draw(); return st;}
+let poll=null;
+function fail(t){st.busy=false;draw();const s=$('status');s.className='status err';s.textContent=t}
+async function api(path,body){try{
+  const r=await fetch('/api/'+path,{method:body?'POST':'GET',
+   headers:{'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined});
+  if(r.status===401||r.status===403){clearInterval(poll);
+   fail('Zugriff verweigert (HTTP '+r.status+') – bitte Seite neu laden und anmelden.');return st}
+  if(!r.ok){fail('Fehler: HTTP '+r.status);return st}
+  st=await r.json(); draw();
+ }catch(e){fail('Keine Verbindung zum Plotter-Rechner.')}
+ return st;}
+async function stop(){try{
+  const r=await fetch('/api/stop',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'});
+  if(!r.ok)fail('STOP abgelehnt (HTTP '+r.status+') – Seite neu laden!');
+ }catch(e){fail('STOP nicht angekommen – keine Verbindung!')}}
 function draw(){
  document.querySelectorAll('#steps button').forEach(b=>b.classList.toggle('on',+b.dataset.v===step));
  document.querySelectorAll('#speeds button').forEach(b=>b.classList.toggle('on',+b.dataset.v===speed));
@@ -489,8 +630,9 @@ function draw(){
  const r=$('ref'), c=st.cal||{};
  const cal='Kalibrierung: X-Max '+(c.X_MAX!=null?c.X_MAX+' mm':'–')+', Y-Max '+(c.Y_MAX!=null?c.Y_MAX+' mm':'–')+(c.date?' ('+c.date+')':'');
  if(st.homed){r.className='box yes';const l=st.limits;
+  $('home').textContent='Zu ('+Math.max(0,l[0])+', '+Math.min(0,l[3])+')';
   r.textContent='Referenziert. Arbeitsbereich X '+l[0]+'…'+l[1]+' mm, Y '+l[2]+'…'+l[3]+' mm. '+cal}
- else{r.className='box no';r.textContent='Nicht referenziert: keine Software-Grenzen, nur die Endschalter schützen (−X und +Y). Vorsicht Richtung +X und −Y! '+cal}
+ else{r.className='box no';$('home').textContent='Zu (0, 0)';r.textContent='Nicht referenziert: keine Software-Grenzen, nur die Endschalter schützen (−X und +Y). Vorsicht Richtung +X und −Y! '+cal}
  const s=document.getElementById('status');
  if(st.error){s.className='status err';s.textContent=st.error}
  else if(st.busy){s.className='status';s.textContent=st.message||'fährt …'}
@@ -509,7 +651,7 @@ function draw(){
 const NS='http://www.w3.org/2000/svg';let planKey='';
 let mode='target', pts=[];
 document.querySelectorAll('#mode button').forEach(b=>b.onclick=()=>{mode=b.dataset.m;draw()});
-function inArea(x,y){const l=st.limits||[0,400,-320,0];return x>=l[0]&&x<=l[1]&&y>=l[2]&&y<=l[3]}
+function inArea(x,y){const l=st.limits||[1.5,400,-320,-1.5];return x>=l[0]&&x<=l[1]&&y>=l[2]&&y<=l[3]}
 function plist(){const o=$('plist');o.innerHTML='';
  pts.forEach(([x,y],i)=>{const li=document.createElement('li');li.textContent='X '+x.toFixed(1)+'  Y '+y.toFixed(1);
   if(st.path_i===i+1)li.className='cur';
@@ -517,7 +659,7 @@ function plist(){const o=$('plist');o.innerHTML='';
   b.onclick=()=>{pts.splice(i,1);draw()};li.append(b);o.append(li)});
  $('phint').textContent=pts.length+'/10 Punkte'+(st.homed?'':' · abfahren erst nach Referenzfahrt');}
 function el(t,a,txt){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;return e}
-function plan(){const p=$('plan'), l=st.limits||[0,400,-320,0];
+function plan(){const p=$('plan'), l=st.limits||[1.5,400,-320,-1.5];
  const key=l.join(',');
  if(key!==planKey){planKey=key;p.innerHTML='';
   const w=l[1]-l[0], h=l[3]-l[2];
@@ -580,18 +722,52 @@ $('homing').onclick=async()=>{if(!confirm('Referenzfahrt starten? Zuerst Y nach 
  st.busy=true;draw();await api('home',{})};
 $('savex').onclick=()=>{if(confirm('X = '+st.x.toFixed(1)+' mm als X-Maximum speichern?'))api('savemax',{axis:'x'})};
 $('savey').onclick=()=>{if(confirm('Y-Abstand '+(-st.y).toFixed(1)+' mm als Y-Maximum speichern?'))api('savemax',{axis:'y'})};
-$('stop').onclick=()=>fetch('/api/stop',{method:'POST'});
+$('resetx').onclick=()=>{if(confirm('X-Maximum zurücksetzen? Die Grenze ist danach 500 mm – auf der +X-Seite gibt es keinen Schalter!'))api('resetmax',{axis:'x'})};
+$('resety').onclick=()=>{if(confirm('Y-Maximum zurücksetzen? Die Grenze ist danach 500 mm – auf der −Y-Seite gibt es keinen Schalter!'))api('resetmax',{axis:'y'})};
+$('stop').onclick=stop;
 $('zero').onclick=()=>{if(confirm('Aktuelle Position als (0, 0) übernehmen? Die Referenzfahrt gilt danach nicht mehr.'))api('zero',{})};
 $('on').onclick=()=>api('motors',{on:true});
 $('off').onclick=()=>api('motors',{on:false});
 document.addEventListener('keydown',e=>{const k={ArrowUp:[0,1],ArrowDown:[0,-1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key];
- if(k){e.preventDefault();jog(...k)} else if(e.key==='Escape'){fetch('/api/stop',{method:'POST'})}});
-draw(); api('state'); setInterval(()=>api('state'),400);
+ if(k){e.preventDefault();jog(...k)} else if(e.key==='Escape'){stop()}});
+draw(); poll=setInterval(()=>api('state'),400); api('state');
+</script></body></html>
+"""
+
+
+SETUP_PAGE = r"""<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Passwort festlegen</title>
+<style>
+ body{font-family:system-ui,sans-serif;max-width:360px;margin:48px auto;padding:0 16px;color:#222;background:#f6f6f4}
+ h1{font-size:20px}label{display:block;margin:12px 0;font-size:14px}
+ input{display:block;width:100%;box-sizing:border-box;font-size:16px;padding:8px}
+ button{font-size:16px;padding:10px 16px}#msg{color:#b91c1c;min-height:22px}
+</style></head><body>
+<h1>Passwort festlegen</h1>
+<p>Mindestens 6 Zeichen. Beim Anmelden ist der Benutzername beliebig.</p>
+<form id="f">
+ <label>Passwort<input id="p1" type="password" autocomplete="new-password" required minlength="6"></label>
+ <label>Passwort wiederholen<input id="p2" type="password" autocomplete="new-password" required minlength="6"></label>
+ <button>Speichern</button>
+</form>
+<p id="msg"></p>
+<script>
+const $=id=>document.getElementById(id);
+$('f').onsubmit=async e=>{e.preventDefault();
+ try{const r=await fetch('/api/setpassword',{method:'POST',headers:{'Content-Type':'application/json'},
+   body:JSON.stringify({password:$('p1').value,password2:$('p2').value})});
+  if(r.ok){location.reload();return}
+  $('msg').textContent=(await r.json()).error||'Fehler: HTTP '+r.status;
+ }catch(err){$('msg').textContent='Keine Verbindung.'}};
 </script></body></html>
 """
 
 
 def make_handler(plotter):
+    auth = Password()
+
     class Handler(BaseHTTPRequestHandler):
         def log_message(self, *args):
             pass
@@ -601,6 +777,9 @@ def make_handler(plotter):
             self.send_response(code)
             self.send_header("Content-Type", ctype)
             self.send_header("Content-Length", str(len(data)))
+            self.send_header("X-Frame-Options", "DENY")     # no clicks through a foreign frame
+            if code == 401:
+                self.send_header("WWW-Authenticate", 'Basic realm="Plotter", charset="UTF-8"')
             self.end_headers()
             self.wfile.write(data)
 
@@ -610,8 +789,25 @@ def make_handler(plotter):
                 s["error"] = error
             self._send(200, json.dumps(s))
 
+        def _reject(self, code, error):
+            self._send(code, json.dumps({"error": error}))
+
+        def _allowed(self):
+            """Answer 403/401 and return False unless the request carries the password."""
+            if not auth.exists():
+                self._reject(403, "Erst ein Passwort festlegen.")
+            elif not auth.check(self.headers.get("Authorization")):
+                self._reject(401, "Anmeldung erforderlich.")
+            else:
+                return True
+            return False
+
         def do_GET(self):
-            if self.path == "/":
+            if self.path == "/" and not auth.exists():
+                self._send(200, SETUP_PAGE, "text/html; charset=utf-8")
+            elif not self._allowed():
+                return
+            elif self.path == "/":
                 self._send(200, PAGE, "text/html; charset=utf-8")
             elif self.path == "/api/state":
                 plotter.read_stops()
@@ -620,8 +816,27 @@ def make_handler(plotter):
                 self._send(404, "{}")
 
         def do_POST(self):
-            n = int(self.headers.get("Content-Length") or 0)
-            body = json.loads(self.rfile.read(n) or b"{}")
+            length = self.headers.get("Content-Length") or "0"
+            if not length.isdecimal() or int(length) > MAX_BODY:
+                return self._reject(413, "Anfrage zu groß.")
+            raw = self.rfile.read(int(length))
+            # against requests from other web pages (the browser adds the password on its own)
+            origin = self.headers.get("Origin")
+            if (origin is not None and origin != "http://%s" % self.headers.get("Host")
+                    or self.headers.get("Sec-Fetch-Site") in ("cross-site", "same-site")):
+                return self._reject(403, "Fremde Herkunft.")
+            if (self.headers.get("Content-Type") or "").split(";")[0].strip().lower() != "application/json":
+                return self._reject(415, "Content-Type muss application/json sein.")
+            try:
+                body = json.loads(raw or b"{}")
+                if not isinstance(body, dict):
+                    raise ValueError
+            except (ValueError, RecursionError):
+                return self._reject(400, "Ungültiges JSON.")
+            if self.path == "/api/setpassword" and not auth.exists():
+                return self._set_password(body)
+            if not self._allowed():
+                return
             try:
                 if self.path == "/api/stop":
                     if plotter.busy:
@@ -639,6 +854,10 @@ def make_handler(plotter):
                     plotter.home()
                 elif self.path == "/api/savemax":
                     plotter.save_max("y" if body.get("axis") == "y" else "x")
+                elif self.path == "/api/resetmax":
+                    if body.get("axis") not in ("x", "y"):
+                        raise RuntimeError("Achse fehlt.")
+                    plotter.reset_max(body["axis"])
                 elif self.path == "/api/zero":
                     plotter.zero()
                 elif self.path == "/api/motors":
@@ -648,6 +867,19 @@ def make_handler(plotter):
                 self._state()
             except Exception as e:  # report to the page instead of dropping the request
                 self._state(str(e))
+
+        def _set_password(self, body):
+            p1, p2 = body.get("password"), body.get("password2")
+            if not isinstance(p1, str) or len(p1) < MIN_PASSWORD:
+                return self._reject(400, "Mindestens %d Zeichen." % MIN_PASSWORD)
+            if p1 != p2:
+                return self._reject(400, "Die Passwörter sind verschieden.")
+            try:
+                if not auth.set(p1):
+                    return self._reject(403, "Es gibt schon ein Passwort.")
+            except (OSError, UnicodeError) as e:
+                return self._reject(500, "Speichern fehlgeschlagen: %s" % e)
+            self._send(200, "{}")
 
     return Handler
 
@@ -671,19 +903,31 @@ def main():
     # bind first: if the UI already runs, stop here before touching the board
     server = ThreadingHTTPServer((args.host, args.http_port), make_handler(plotter))
     board = plotter.b = Board(args.port)
-    board.exec("INVERT_X = %s\n" % INVERT_X + BOARD_CODE)
-    print("drivers:", board.exec("setup()"))
-    plotter._pos(board.exec("pos()"))
-    plotter.read_stops()
-    print("position from the board: X %.2f Y %.2f, homed: %s" % (plotter.x, plotter.y, plotter.homed))
-    print("UI: http://%s:%d  (Ctrl+C to quit, motors are switched off)" % (args.host, args.http_port))
+
+    def quit_signal(signum, frame):
+        raise KeyboardInterrupt
+
+    signal.signal(signal.SIGINT, quit_signal)
+    signal.signal(signal.SIGTERM, quit_signal)     # systemd stop, kill
     try:
+        board.exec("INVERT_X = %s\n" % INVERT_X + BOARD_CODE)
+        print("drivers:", board.exec("setup()"))
+        plotter.startup()
+        print("position from the board: X %.2f Y %.2f, homed: %s" % (plotter.x, plotter.y, plotter.homed))
+        host = "%s.local" % socket.gethostname().split(".")[0] if args.host == "0.0.0.0" else args.host
+        print("UI: http://%s:%d  (Ctrl+C to quit, motors are switched off)" % (host, args.http_port))
+        if args.host == "0.0.0.0":
+            print("    (or use the IP address of this computer)")
+        if not os.path.exists(PASSWORD_FILE):
+            print("no password yet: open the UI and set one")
         server.serve_forever()
     except KeyboardInterrupt:
         pass
     finally:
+        signal.signal(signal.SIGINT, signal.SIG_IGN)     # do not interrupt the cleanup
+        signal.signal(signal.SIGTERM, signal.SIG_IGN)
+        plotter.shutdown()
         try:
-            board.exec("enable(False)")
             board.ser.write(b"\x02")    # leave the raw REPL
         except Exception:
             pass

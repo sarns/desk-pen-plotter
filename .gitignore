@@ -10,3 +10,6 @@ __pycache__/
 *.pyc
 
 orders/
+
+# Password hash of the jog UI
+firmware/tools/jog_password*

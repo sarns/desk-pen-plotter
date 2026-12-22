@@ -1,0 +1,29 @@
+# systemd user unit for the jog UI, for a copy of the repository at ~/desk-pen-plotter.
+# No root needed; lingering (loginctl enable-linger) starts it at boot without a login.
+# The user needs access to /dev/ttyACM* (group dialout).
+#
+# Install:
+#   cd ~/desk-pen-plotter
+#   python3 -m venv .venv && .venv/bin/pip install pyserial
+#   mkdir -p ~/.config/systemd/user
+#   cp firmware/tools/jog-ui.service ~/.config/systemd/user/
+#   systemctl --user daemon-reload
+#   systemctl --user enable --now jog-ui.service
+# Then open http://<this computer>:8765 and set the password.
+#
+# Log:    journalctl --user -u jog-ui -f
+# Stop:   systemctl --user stop jog-ui     (switches the motors off)
+
+[Unit]
+Description=Pen plotter jog UI
+# keep retrying: board or network may appear late
+StartLimitIntervalSec=0
+
+[Service]
+ExecStart=%h/desk-pen-plotter/.venv/bin/python -u %h/desk-pen-plotter/firmware/tools/jog_ui.py --host 0.0.0.0
+KillSignal=SIGINT
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target
