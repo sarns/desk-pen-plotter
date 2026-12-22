@@ -9,10 +9,17 @@ Current front travel limit: `gy` = 75 (four standard aluminium corner brackets, 
 2026-12-20, stock MicroPython with `firmware/tools/jog_ui.py`:
 
 - XY jog, homing and a 100 mm circle run.
-- X travel: 403 mm, measured with the X switch at its old place. The switch then moved 10 mm right; the new travel is not measured (expected approx. 393 mm).
+- X travel: 403 mm, measured with the X switch at its old place. The switch then moved 10 mm right; measured again on 2026-12-22, see below.
 - Y travel: 343 mm.
 
-Not done yet: drawing with a pen. The servo/pen module is not reported as tested, and the own firmware in `firmware/src` is not ported to the SKR Pico.
+2026-12-22, grblHAL ([setup](../firmware/grblhal/README.md)), leaf spring pen holder:
+
+- Switches, directions and homing work.
+- Travel, counted from the zero point 3 mm before the switches: free to X 397 and Y -327 mm. Limits set to X 392 and Y -322.
+- Pen servo works (down 1500 µs, up 1750 µs).
+- First drawing (60 mm square with diagonals and circle) worked.
+
+Not confirmed yet: a run right up to the limits, and the measured size of the drawn square (should be 60.0 mm, diagonals 84.9 mm).
 
 ## What was checked
 
@@ -75,4 +82,4 @@ All 16 STL files in [`print/`](../print/) matched the model bodies in volume and
 - The interference check finds only volumes that penetrate each other. It does not find tight gaps, stiffness problems or tolerances.
 - Slot nuts are modelled as simplified boxes, and the drag chains as envelope boxes, not as real chain models.
 - Dimensions of the frame brackets (S206WS20A), servo and horn, and rollers are assumed, not measured. See [open-issues.md](./open-issues.md).
-- The own firmware (`firmware/src`) is verified in simulation only.
+- The old own firmware (`firmware/src`, superseded by grblHAL) was verified in simulation only.

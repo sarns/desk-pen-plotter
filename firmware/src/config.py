@@ -48,7 +48,7 @@ CURRENT_SCALE = 0.15            # CHECK
 X_SWITCH = 0.0
 Y_SWITCH = 329.0
 BACKOFF_MM = 3.0                # behind the switches there is only approx. 3 mm of room
-X_MIN, X_MAX = 1.0, 420.0
+X_MIN, X_MAX = 1.0, 395.0       # measured 2026-12-22: 400 mm from the switch to the stop
 Y_MIN, Y_MAX = 3.0, 327.0
 MAX_MOVE_UNHOMED = 50.0         # before homing only short G91 moves
 

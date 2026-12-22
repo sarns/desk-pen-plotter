@@ -1,6 +1,6 @@
 # grblHAL on the SKR Pico
 
-Trial of [grblHAL](https://github.com/grblHAL/RP2040) instead of porting the MicroPython firmware in `firmware/src` to the BTT SKR Pico. **On the board since 2026-12-22:** drivers, switches, directions and homing work on the machine. The pen servo and a first drawing (60 mm square with diagonals and circle) work too. Before that, direction, homing, limits, pen commands and CNCjs were tested in the [grblHAL simulator](https://github.com/grblHAL/Simulator) with a model of this machine (2026-12-22). The simulator does not cover the TMC2209 drivers, the servo signal and the real switches.
+The plotter runs [grblHAL](https://github.com/grblHAL/RP2040) on the BTT SKR Pico instead of a port of the MicroPython firmware in `firmware/src` ([ADR 0031](../../docs/adr/0031-grblhal.md)). **On the board since 2026-12-22:** drivers, switches, directions and homing work on the machine. The pen servo and a first drawing (60 mm square with diagonals and circle) work too. Before that, direction, homing, limits, pen commands and CNCjs were tested in the [grblHAL simulator](https://github.com/grblHAL/Simulator) with a model of this machine (2026-12-22). The simulator does not cover the TMC2209 drivers, the servo signal and the real switches.
 
 While grblHAL is on the board, `tools/jog_ui.py` does not work (it needs MicroPython). Going back takes a few minutes, see the end.
 
