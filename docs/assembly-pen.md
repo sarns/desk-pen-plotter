@@ -2,7 +2,7 @@
 
 Diese Anleitung montiert die Stifteinheit auf der bereits aufgebauten X-/Y-Achse. Die Antriebe, Endschalter und die Verkabelung werden hier nicht eingestellt. Das Servokabel und die X-/Y-Schleppketten werden in einer späteren Verkabelungsmontage angeschlossen; beide sind in dieser Anleitung ausgeschlossen.
 
-**Hinweis (2026-12-22):** Am Plotter ist statt P13, P2, Stahlstiften und Druckfedern inzwischen ein einteiliger Stifthalter mit Blattfedern montiert; der Servo sitzt darin um 180° gedreht. Die Schritte 3 bis 6 beschreiben noch den früheren Halter.
+**Hinweis (2026-12-22):** Am Plotter ist statt P13, P2, Stahlstiften und Druckfedern inzwischen ein einteiliger Stifthalter mit Blattfedern montiert; der Servo sitzt darin um 180° gedreht. Für ihn gelten statt der Schritte 3 bis 6 und der Servowinkel in Schritt 7 die Anleitung [Stifthalter mit Blattfedern](pen-flexure.md). Die Schritte 1 und 2 bleiben gleich.
 
 ## Gedruckte Teile und beschaffte Teile
 

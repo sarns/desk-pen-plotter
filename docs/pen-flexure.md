@@ -1,12 +1,12 @@
-# Stifthalter-Alternative mit Blattfedern
+# Stifthalter mit Blattfedern
 
-Stand: 2026-12-22. Entwurf, gerechnet und im Modell geprüft, noch nicht gedruckt.
+Stand: 2026-12-22. Gedruckt und am Plotter montiert, die erste Zeichnung hat damit geklappt. Der Servo sitzt um 180° gedreht im Halter, siehe [Servo um 180° gedreht](#servo-um-180-gedreht-2026-12-22). Kräfte und Federwerte sind gerechnet, nicht gemessen.
 
 ![Blattfeder-Stifthalter](images/pen-flexure.png)
 
 ## Idee
 
-`pen-flexure.stl` ersetzt Stiftmodul (P13), Stifthalter (P2), beide Stahlstifte und beide Druckfedern. Die Platte `pen-carriage.stl` (P1) bleibt unverändert.
+[`pen-flexure.stl`](../print/pen-flexure.stl) ersetzt Stiftmodul (P13), Stifthalter (P2), beide Stahlstifte und beide Druckfedern. Die Platte `pen-carriage.stl` (P1) bleibt unverändert.
 
 Der Stiftblock hängt an zwei gedruckten Blattfedern (0,8 mm dick, 42 mm lang), die ihn parallel führen. Es gibt keine Gleitflächen, also kann nichts verkeilen und nichts hat Spiel. Die Blätter liefern auch den Anpressdruck.
 
@@ -44,16 +44,16 @@ Die alte Lösung braucht zum Heben gerechnet 2,7 N plus Reibung.
 
 1. Mutter M4 von oben in den Schlitz des Stiftblocks stecken, M4 × 16 von vorn ansetzen.
 2. Unterlage und Modul mit 4× M3 × 12 an die Platte schrauben. Der Block muss danach frei federn und darf die Platte nicht berühren.
-3. Servostecker durch das Fenster und oben durch den Kabelschlitz führen, Servo mit der Welle nach unten einsetzen und verschrauben.
-4. Servo auf Mittelstellung fahren, Horn waagerecht nach rechts aufstecken, dann festschrauben.
-5. Horn so weit nach unten drehen, dass es den Mitnehmer nicht berührt.
+3. Servostecker durch das Fenster und oben durch den Kabelschlitz führen, Servo einsetzen und verschrauben. Beim echten MG90S kommt das Kabel am achsnahen Ende heraus, deshalb zeigt die Welle nach oben (um 180° gedreht).
+4. Servo mit `M3 S1500` auf Mittelstellung fahren. Horn etwa 20° rechts neben senkrecht unten aufstecken, dann festschrauben. Es darf den Mitnehmer dabei nicht berühren.
+5. Mit `M5` anheben und prüfen, dass der Stift etwa 4 mm hochgeht und der Servo nicht brummt.
 6. Stift locker einsetzen, Spitze aufs Papier. Block von Hand 1 mm anheben, halten und die M4-Schraube anziehen. Mehr anheben heißt mehr Druck (0,7 N je mm).
 
 ## Servowinkel
 
-Waagerecht = 0°, nach oben positiv. Stift unten: -9° (das Horn berührt ab ca. +1°). Stift 5 mm oben: ca. +22°.
+Die Winkel in diesem Abschnitt gelten nur für den ursprünglich geplanten Einbau mit der Welle nach unten. Waagerecht = 0°, nach oben positiv. Stift unten: -9° (das Horn berührt ab ca. +1°). Stift 5 mm oben: ca. +22°.
 
-Gegenüber dem alten Halter hebt der Servo in der anderen Drehrichtung. `PEN_UP_US` und `PEN_DOWN_US` in `firmware/src/config.py` müssen dafür getauscht und neu eingestellt werden, mit kleinen Schritten beginnen.
+Gegenüber dem alten Halter hebt der Servo in der anderen Drehrichtung. Die Werte für grblHAL stehen im nächsten Abschnitt.
 
 ## Servo um 180° gedreht (2026-12-22)
 
@@ -68,6 +68,8 @@ Beim echten MG90S kommt das Kabel am achsnahen Ende heraus. Er wird deshalb mit 
 
 Hebel bei Servomitte (1500 µs) etwa 20° nach rechts versetzt aufstecken. Nicht über 5 mm heben, sonst blockiert der Servo.
 
+Eingestellte Werte in grblHAL (2026-12-22): Stift unten `M3 S1500`, Stift oben `M5` mit 1750 µs, also `$34=8.75`, `$30=1760`, `$36=8.8`. Brummt der Servo oben, `$34=8.6` probieren. Nach jeder Änderung Strg-X senden, siehe [grblHAL-Anleitung](../firmware/grblhal/README.md#pen).
+
 ## Geprüft
 
 - Keine Überschneidung mit Platte, Servo-Hüllkörper und Stiften Ø 8, 10 und 12 bei 0, 1, 3 und 6 mm Durchbiegung.
@@ -79,5 +81,7 @@ Hebel bei Servomitte (1500 µs) etwa 20° nach rechts versetzt aufstecken. Nicht
 - Einbautiefe des echten MG90S und Lage des Horns: Unter den Laschen sind 17 mm Platz bis zur Platte. Der Mitnehmer deckt 14 mm in der Tiefe ab.
 - PETG gibt unter Dauerlast nach. In Pausen den Stift unten lassen oder herausnehmen, nicht über Stunden angehoben halten.
 - Dauerfestigkeit der Blätter ist nicht getestet.
+- Anpressdruck am gebauten Halter nicht gemessen.
+- Nächste Version: Kabelschlitz am achsnahen Ende, mehr Luft zwischen Säule und Servorahmen.
 
-Erzeugt mit `cad/pen-flexure.py` (cadquery). STEP-Dateien in Einbaulage liegen daneben, für den Import in SolidCraft. Im SolidCraft-Master ist die Alternative nicht enthalten.
+Erzeugt mit [`cad/pen-flexure.py`](../cad/pen-flexure.py) (cadquery). STEP-Dateien in Einbaulage liegen daneben, für den Import in SolidCraft. Im SolidCraft-Master ist die Alternative nicht enthalten.
