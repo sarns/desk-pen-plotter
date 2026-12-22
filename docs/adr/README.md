@@ -44,10 +44,11 @@ This folder holds the Architecture Decision Records (ADRs) of the pen plotter. A
 | [0021](0021-din912-screw-lengths.md) | DIN 912 cap screws and screw length in slot 6 | Accepted, amended by [0026](0026-motor-mount-hammer-nuts.md), [0029](0029-gantry-brackets-with-walls.md) |
 | [0022](0022-soldered-servo-cable.md) | Servo cable soldered instead of extension lead | Accepted |
 | [0023](0023-yukon-mount-no-dc-jack.md) | Yukon mount without panel DC jack | Accepted, amended by [0024](0024-btt-skr-pico.md) |
-| [0024](0024-btt-skr-pico.md) | BTT SKR Pico V1.0 as controller | Accepted |
+| [0024](0024-btt-skr-pico.md) | BTT SKR Pico V1.0 as controller | Accepted, amended by [0031](0031-grblhal.md) |
 | [0025](0025-steel-pins-45mm.md) | Standard 45 mm steel pins in thicker upper lugs | Accepted, amended by [0028](0028-two-part-pen-carriage.md) |
 | [0026](0026-motor-mount-hammer-nuts.md) | Motor mounts on hammer nuts with a corner cheek | Accepted |
 | [0027](0027-rail-centering.md) | Y rails centred at all four corners | Accepted |
 | [0028](0028-two-part-pen-carriage.md) | Two-part pen carriage: carriage base and pen module | Accepted |
 | [0029](0029-gantry-brackets-with-walls.md) | Thicker gantry brackets with back wall and built-in X endstop console | Accepted, amended by [0030](0030-endstop-switch-on-pins.md) |
 | [0030](0030-endstop-switch-on-pins.md) | Endstop switches pushed onto two printed pins | Accepted |
+| [0031](0031-grblhal.md) | grblHAL instead of the own firmware | Accepted |

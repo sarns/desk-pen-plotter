@@ -2,6 +2,8 @@
 
 Diese Anleitung montiert die Stifteinheit auf der bereits aufgebauten X-/Y-Achse. Die Antriebe, Endschalter und die Verkabelung werden hier nicht eingestellt. Das Servokabel und die X-/Y-Schleppketten werden in einer späteren Verkabelungsmontage angeschlossen; beide sind in dieser Anleitung ausgeschlossen.
 
+**Hinweis (2026-12-22):** Am Plotter ist statt P13, P2, Stahlstiften und Druckfedern inzwischen ein einteiliger Stifthalter mit Blattfedern montiert; der Servo sitzt darin um 180° gedreht. Die Schritte 3 bis 6 beschreiben noch den früheren Halter.
+
 ## Gedruckte Teile und beschaffte Teile
 
 Die gedruckten Teile aus der [BOM](bom.md#printed-parts):
@@ -94,7 +96,7 @@ Vorher die beiden Führungslöcher von P2 (gedruckt Ø 2,8) mit einem 3,1-mm-Boh
 1. Bewegen Sie P2 mit dem Servo langsam auf die untere und obere Endlage.
 2. Unten soll der Hornstift in der Nut frei hängen; P2 wird über die beiden Federn gegen das Papier gedrückt.
 3. Oben soll der Stift etwa 5 mm angehoben sein.
-4. Stellen Sie die Endpunkte erst nach dem Anschließen der Elektronik mit `M280` ein:
+4. Stellen Sie die Endpunkte erst nach dem Anschließen der Elektronik mit `M3 S…` (Pulsbreite in µs) ein, siehe [grblHAL-Anleitung](../firmware/grblhal/README.md#pen):
    - Pen unten: etwa `servo = -20°`
    - Pen oben: etwa `servo = +20°`
 5. Kontrollieren Sie die P1-Riemenklemmen, die fünf P13-Schrauben, P3/P4-Schrauben und P2-Führung auf Spiel oder Verklemmen.

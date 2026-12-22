@@ -43,7 +43,7 @@ The holders had two M2 holes 10 mm apart in the middle of the housing (X console
 
 ## Interim adapter
 
-Until the new holders are printed, `cad/endstop-adapter.py` (`print/endstop-adapter-x.stl`, `print/endstop-adapter-y.stl`) carries the switch on the OLD holders: a 2.5 mm plate screwed into the two old holes (9.5 mm apart) with 2 × M3 × 6 DIN 7991, with the two pins on top. The X switch sits 10 mm further right (x -253…-243) on a cantilever beside the old console, because the pen carriage hit the Y carriage before the switch triggered; it now triggers at cx approx. -206 (`X_MAX` 420 in `config.py` turned out too large, see [../open-issues.md](../open-issues.md)). The Y switch sits half a pitch (4.75 mm) further along its length so the pins clear the screw heads, and 4 mm further forward, so it triggers approx. 4 mm earlier. Both switches sit 2.5 mm higher.
+Until the new holders are printed, `cad/endstop-adapter.py` (`print/endstop-adapter-x.stl`, `print/endstop-adapter-y.stl`) carries the switch on the OLD holders: a 2.5 mm plate screwed into the two old holes (9.5 mm apart) with 2 × M3 × 6 DIN 7991, with the two pins on top. The X switch sits 10 mm further right (x -253…-243) on a cantilever beside the old console, because the pen carriage hit the Y carriage before the switch triggered; it now triggers at cx approx. -206 (the expected X travel of 420 mm turned out too large, see [../verification.md](../verification.md#on-the-machine)). The Y switch sits half a pitch (4.75 mm) further along its length so the pins clear the screw heads, and 4 mm further forward, so it triggers approx. 4 mm earlier. Both switches sit 2.5 mm higher.
 
 ## Related
 

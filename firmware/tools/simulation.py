@@ -26,22 +26,13 @@ import plotter as P          # noqa: E402
 P.sleep_ms = lambda ms: None
 
 CALIBRATION = os.path.join(HERE, "jog_calibration.json")
-# This X travel was measured before the X switch moved 10 mm to the right.
-# It is reduced here until a newer calibration is saved.
-OLD_X_CALIBRATION = "2026-12-20 21:39"
-X_SWITCH_SHIFT = 10.0
 
 
 def measured_travel():
     """Real travel in mm from the switches to the opposite stops (X, Y)."""
     with open(CALIBRATION) as file:
         data = json.load(file)
-    x = data["X_MAX"]
-    if data["date"] <= OLD_X_CALIBRATION:
-        x -= X_SWITCH_SHIFT
-        print("note X travel %.0f mm is an estimate: %.0f mm measured before the switch moved"
-              % (x, data["X_MAX"]))
-    return x, data["Y_MAX"]
+    return data["X_MAX"], data["Y_MAX"]
 
 
 class FakeStepper:

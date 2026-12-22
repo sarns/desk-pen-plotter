@@ -1,6 +1,6 @@
 # Wiring
 
-State: 2026-12-22 (controller changed from the Pimoroni Yukon to the BTT SKR Pico, [ADR 0024](adr/0024-btt-skr-pico.md)). The plotter is built and moves: frame, axes, belts, motors and both endstops are connected; XY jogging, homing and a 100 mm circle were run on 2026-12-20 with stock MicroPython and `firmware/tools/jog_ui.py`. Not yet done: nothing has been drawn with a pen, the servo/pen module has not been reported as tested, the drag chains and cable clips are not finished, and the own firmware in `firmware/src` is not yet ported from the Yukon. All lengths are calculated from CAD coordinates and must be re-measured on the real build. Prices come from the linked shop pages of 2026-12-10 (status "read") or are "estimated"; "not checked" means the information was not found on the page.
+State: 2026-12-22 (controller changed from the Pimoroni Yukon to the BTT SKR Pico, [ADR 0024](adr/0024-btt-skr-pico.md)). The plotter is built and moves: frame, axes, belts, motors and both endstops are connected; with grblHAL, homing, the pen servo and a first drawing work (2026-12-22). The drag chains and cable clips are not finished. All lengths are calculated from CAD coordinates and must be re-measured on the real build. Prices come from the linked shop pages of 2026-12-10 (status "read") or are "estimated"; "not checked" means the information was not found on the page.
 
 Related: controller and connector assignment in [ADR 0024](adr/0024-btt-skr-pico.md), drag chains in [ADR 0011](adr/0011-drag-chains.md), soldered servo cable in [ADR 0022](adr/0022-soldered-servo-cable.md), firmware setup in [../firmware/README.md](../firmware/README.md). Quantities and prices of record are in [bom.md](bom.md).
 
@@ -89,7 +89,7 @@ Both fit with a large margin. A flat ribbon cable (3.5 × 1.2 mm, the assumption
 
 ## 5. SKR Pico connections
 
-See [ADR 0024](adr/0024-btt-skr-pico.md). Pin names as printed in the [BTT pin diagram](https://github.com/bigtreetech/SKR-Pico/tree/master/Hardware). Exception: the motor pin order follows the BTT schematic (see below). The firmware in [`../firmware/src`](../firmware/src/) still targets the Yukon and is ported later.
+See [ADR 0024](adr/0024-btt-skr-pico.md). Pin names as printed in the [BTT pin diagram](https://github.com/bigtreetech/SKR-Pico/tree/master/Hardware). Exception: the motor pin order follows the BTT schematic (see below). The board runs grblHAL with these pins, see [../firmware/grblhal/README.md](../firmware/grblhal/README.md).
 
 ![SKR Pico connections](images/skr-pico-connections.png)
 
@@ -110,7 +110,7 @@ The picture is based on the BTT pin diagram. The motor pin labels in it were cor
 - **Switches:** normally closed (NC), use contacts **C and NC** on the microswitch ([ADR 0019](adr/0019-kw4-endstop-switch.md)). Solder them to the signal and GND wires of the pigtail. **Remove the 5V contact and wire from the housing completely** (not just cut off): the 5 V pin has no fuse of its own, and a 5V wire that reaches the switch can be shorted to GND by the closed NC contact. On 2026-12-20 the board LED went out when the X endstop was plugged in; such a short is the inferred cause.
 - **DIAG jumpers:** the jumpers under the drivers connect the TMC2209 DIAG outputs to the endstop pins for sensorless homing. With real switches they must be removed, at least for X and Y. Do this with power off, before the endstops are plugged in and before the first power-up.
 - **Servo:** the 5 V come from the regulator on the board, a TPS5450 (TI, 5 A) per the schematic; the MG90S stall current of approx. 0.7 A is fine. The 5 V pin of the servo and endstop connectors has no fuse of its own (the 0.75 A fuse F1 is only in the USB VBUS line).
-- **Driver current:** set over UART; `jog_ui.py` uses approx. 0.77 A run / 0.39 A hold. No fan for now. BTT recommends one on the drivers above 0.8 A, so a fan is needed if the current is raised above that (the old Yukon setting was 1.14 A).
+- **Driver current:** set over UART by grblHAL: 0.77 A run, 50 % hold. No fan for now. BTT recommends one on the drivers above 0.8 A, so a fan is needed if the current is raised above that (the old Yukon setting was 1.14 A).
 - **Pigtails:** colours of bought JST-XH pigtails vary. Mark pin 1 on the housing and check the order against the table before soldering.
 
 ## 6. Diagram (top view, not to scale)

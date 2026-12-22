@@ -1,6 +1,6 @@
 # 24. BTT SKR Pico V1.0 as controller
 
-- Status: Accepted (hardware only; the firmware port is still open)
+- Status: Accepted, amended by [0031](0031-grblhal.md) (firmware)
 - Date: 2026-12-12
 - Amended 2026-12-22: motor pin order, endstop 5 V contact, servo supply, driver fan
 
@@ -59,8 +59,8 @@ From the controller research of 2026-12-11:
 
 ### Negative
 
-- The firmware in `firmware/` still targets the Yukon. It needs a new hardware layer: STEP/DIR stepper class (preferably PIO step pulses), TMC2209 configuration over UART, new pin numbers, and no buttons A/B.
-- No fan for now (amended 2026-12-22): `firmware/tools/jog_ui.py` sets approx. 0.77 A run / 0.39 A hold. BTT recommends a fan above 0.8 A, so one is needed if the current is raised above that.
+- The own firmware in `firmware/src` targets the Yukon. Solved on 2026-12-22 with grblHAL ([0031](0031-grblhal.md)) instead of a port. A port would need a new hardware layer: STEP/DIR stepper class (preferably PIO step pulses), TMC2209 configuration over UART, new pin numbers, and no buttons A/B.
+- No fan for now (amended 2026-12-22): grblHAL sets 0.77 A run, 50 % hold. BTT recommends a fan above 0.8 A, so one is needed if the current is raised above that.
 - The 5 V pins of the endstop and servo connectors have no fuse of their own (F1, 0.75 A, is only in the USB VBUS line). The regulator itself is a TPS5450 (5 A) per the schematic, enough for the servo (MG90S stall current approx. 0.7 A; amended 2026-12-22).
 - The board has no reverse polarity protection documented; measure the power supply polarity before connecting.
 - The STEP model is not redistributed with this repository (no license stated in the BTT repository); it is embedded in the CAD file like the earlier Yukon model.
