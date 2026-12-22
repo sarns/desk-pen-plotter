@@ -32,6 +32,8 @@ Richte das Board der Position 11 auf dem Controllerhalter aus: Die Motorstecker 
 
 Setze auf die vier vorgesehenen Befestigungspunkte je einen 6-mm-Abstandshalter. Die Bohrungen liegen am 58 × 49-mm-Raster bei x = -99 / -41 und y = 491,5 / 540,5 relativ zum CAD-Koordinatensystem. Befestige die Platine mit vier selbstschneidenden Schrauben M2.5 × 8. Die Unterseite bleibt in den Abstandshaltern freistehend; überdrehe die Schrauben nicht.
 
+**DIAG-Jumper entfernen (stromlos, vor dem Verdrahten):** Entferne die X-DIAG- und Y-DIAG-Jumper unter den X- und Y-Treibersteckern, bevor die Endschalter eingesteckt werden und vor dem ersten Einschalten. Sie würden die TMC2209-DIAG-Ausgänge mit den Endanschlagspins verbinden; bei Hardware-Endschaltern dürfen sie nicht eingesteckt bleiben.
+
 ![Montageübersicht Elektronik](images/assembly-electronics.svg)
 
 ### Schritt 3 – Netzteil anschließen
@@ -45,7 +47,7 @@ Crimpe auf beide Adern Aderendhülsen (Pos. 40). Klemme plus an **12/24V** und m
 Verwende die Pigtails der Position 43. Prüfe an jedem Gehäuse die Stift 1-Markierung und die Printbeschriftung des Boards. Die Adernfarben von Fertigkabeln können variieren; die Pinreihenfolge ist maßgebend.
 
 - Motor X und Y: vierpolige JST-XH-Stecker.
-- X-STOP und Y-STOP: dreipolige Stecker; nur das Signal und GND werden am Schalter genutzt.
+- X-STOP und Y-STOP: dreipolige Stecker; nur das Signal und GND werden am Schalter genutzt. Entferne den 5-V-Kontakt samt Ader vollständig aus dem Gehäuse (Grund siehe Schritt 6).
 - Servo: dreipoliger Stecker für Signal, 5 V und GND.
 
 Halte für alle Verbindungen Ersatz-Pigtails bereit. Beschrifte Motorpaare, Signale und GND nach Fertigstellung eindeutig.
@@ -55,7 +57,9 @@ Halte für alle Verbindungen Ersatz-Pigtails bereit. Beschrifte Motorpaare, Sign
 Schließe Motor A, hinten links, an **X** und Motor B, hinten rechts, an **Y** an. Prüfe vor dem Löten mit dem Multimeter je Motor die beiden Wicklungen (typisch ungefähr 1,5 Ω):
 
 - Wicklung 1: **1B / 1A** – schwarze und grüne Motorader bilden ein Paar.
-- Wicklung 2: **2B / 2A** – rote und blaue Motorader bilden ein Paar.
+- Wicklung 2: **2A / 2B** – rote und blaue Motorader bilden ein Paar.
+
+Pinfolge am Stecker nach BTT-Schaltplan, im Pin-Diagramm von links nach rechts: **1B, 1A, 2A, 2B** (Pin 4 bis Pin 1); vorgeschlagene Farbfolge: schwarz, grün, rot, blau. Das BTT-Pin-Diagramm druckt 2B, 1B, 1A, 2A und widerspricht dem Schaltplan; es gilt der Schaltplan. Brummt der Motor nur, sind die Adern der beiden Wicklungen vermischt: die beiden mittleren Adern tauschen.
 
 Verlängere jede Motorleitung bei Bedarf mit Silikonkabel Pos. 34 auf ungefähr 400 mm für Motor A und 550 mm für Motor B. Lote die Übergänge je Motorpaar, markiere die Wicklungen mit Schrumpfschlauch und isoliere alle offenen Stellen vollständig. Drehrichtung wird später in der Firmware eingestellt; vertausche dafür nicht einzelne Wicklungsadern.
 
@@ -68,7 +72,7 @@ Die beiden Schalter der Position 15 sind **NC** (geschlossen ohne Betätigung). 
 - X-Schalter: X-STOP, GPIO4 und GND.
 - Y-Schalter: Y-STOP, GPIO3 und GND.
 
-Der 5-V-Kontakt des dreipoligen Steckers bleibt leer. Schneide die unbenutzte Ader kurz ab und isoliere sie. Lege Signal und GND verdrillt. Prüfe mit einem Ohmmeter: Ruhekontakt leitend, betätigt sperrend. Ein Kabelbruch muss an dieser Stelle ebenfalls als ausgelöst erkannt werden.
+Entferne den 5-V-Kontakt samt Ader vollständig aus dem dreipoligen Gehäuse; nur abschneiden reicht nicht. Der 5-V-Pin hat keine eigene Sicherung, und gelangt die 5-V-Ader an den Schalter, kann der geschlossene NC-Kontakt sie mit GND kurzschließen (am 2026-12-20 ging beim Einstecken des X-Endschalters die Board-LED aus; vermutlich aus diesem Grund). Lege Signal und GND verdrillt. Prüfe mit einem Ohmmeter: Ruhekontakt leitend, betätigt sperrend. Ein Kabelbruch muss an dieser Stelle ebenfalls als ausgelöst erkannt werden.
 
 Den X-Schalter am linken Gantry-Ende so montieren, dass die linke Wagenkante ihn betätigt. Den Y-Schalter am hinteren Profil montieren und mechanisch gegen Verdrehen sichern.
 
@@ -97,7 +101,7 @@ Verlege die Kabel nach dem festgelegten Verlauf:
 
 Verwende Kabelbinder Pos. 38:
 
-- vier am Gantry-Profil, bei x ≈ -20, -100, -180, -250, jeweils locker um das Profil;
+- drei am Gantry-Profil, bei x ≈ -20, -100, -180, jeweils locker um das Profil;
 - je einer direkt an den Enden der X- und Y-Schleppkette, 20–25 mm vor dem ersten Kettenglied;
 - je ein Kabelbinder 20–30 mm vor den Boardsteckern am Controllerhalter;
 - je ein Kabelbinder an der POWER-Leitung am Netzteilklemmen-Schlitz.
@@ -114,14 +118,9 @@ Vor der Inbetriebnahme:
 4. Polung an der POWER-Klemme messen.
 5. Jede Kabelzugsicherung auf freien Steckzugang prüfen.
 6. Platte, Motoren und Beltlaufzone visuell von Kabeln freimachen.
+7. Prüfen, dass die X-DIAG- und Y-DIAG-Jumper entfernt sind (Schritt 2).
 
 Erst nach dieser Prüfung Netzteil anschließen. Dann erst USB anschließen und die Hardware per Firmware prüfen. Bei normal geschlossenen Endschaltern muss die Firmware in Ruhe `M119` nicht als ausgelöst melden.
-
-### Schritt 10 – DIAG-Jumper entfernen
-
-Die X-DIAG- und Y-DIAG-Jumper unter den X- und Y-Treibersteckern entfernen. Sie würden die TMC2209-DIAG-Ausgänge mit den realen Endanschlagspins verbinden; bei Hardware-Endschaltern dürfen sie nicht eingesteckt bleiben.
-
-**Erst stromlos arbeiten; erst nach dem Entfernen der Jumper wieder einschalten.**
 
 ## Anschlussübersicht
 

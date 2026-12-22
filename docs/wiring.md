@@ -1,6 +1,6 @@
 # Wiring
 
-State: 2026-12-12 (controller changed from the Pimoroni Yukon to the BTT SKR Pico, [ADR 0024](adr/0024-btt-skr-pico.md)). Nothing here has been built or tested. All lengths are calculated from CAD coordinates and must be re-measured on the real build. Prices come from the linked shop pages of 2026-12-10 (status "read") or are "estimated"; "not checked" means the information was not found on the page.
+State: 2026-12-22 (controller changed from the Pimoroni Yukon to the BTT SKR Pico, [ADR 0024](adr/0024-btt-skr-pico.md)). The plotter is built and moves: frame, axes, belts, motors and both endstops are connected; XY jogging, homing and a 100 mm circle were run on 2026-12-20 with stock MicroPython and `firmware/tools/jog_ui.py`. Not yet done: nothing has been drawn with a pen, the servo/pen module has not been reported as tested, the drag chains and cable clips are not finished, and the own firmware in `firmware/src` is not yet ported from the Yukon. All lengths are calculated from CAD coordinates and must be re-measured on the real build. Prices come from the linked shop pages of 2026-12-10 (status "read") or are "estimated"; "not checked" means the information was not found on the page.
 
 Related: controller and connector assignment in [ADR 0024](adr/0024-btt-skr-pico.md), drag chains in [ADR 0011](adr/0011-drag-chains.md), soldered servo cable in [ADR 0022](adr/0022-soldered-servo-cable.md), firmware setup in [../firmware/README.md](../firmware/README.md). Quantities and prices of record are in [bom.md](bom.md).
 
@@ -38,7 +38,7 @@ Terms: **signal bundle** = servo (3 cores), endstop X (2), endstop Y (2). **Moto
 1. The servo hangs on the carriage. Its cable (25 cm) runs to just below the plate at the moving end of the X chain. There it is cut and soldered to the wire (heat-shrink tubing); the joint stays outside the chain. The previously planned servo extension with connector is no longer available. To replace the servo, separate the solder joint.
 2. X chain: 290 mm plus 25 mm lead-in at each end up to the strain relief = 340 mm. Fixed end at x = 0 on the aluminium angle.
 3. From the chain end to the left along the gantry profile to the left end (x ≈ -255): 255 mm plus 20 mm height offset. Fixing: cable ties 200 × 2.5 **around the profile** (circumference 80 mm), spacing ≤ 100 mm: at x = -20, -100, -180 (3 pieces; since 2026-12-17 the left gantry bracket with its back wall sits around the profile end from x = -196, so no tie at x = -250). The ties run around the back and top, past gantry plate and bracket, so do not lay them over the gantry plates (web on the left is 27 mm long).
-4. The X endstop sits on the console of the left gantry bracket, in front of the left profile end (x -263…-250, z 42…48). Its cable (2 cores, twisted) runs approx. 60 mm to the moving end of the Y chain on the arm of the left gantry bracket and is strain-relieved there together with the servo cable.
+4. The X endstop sits on the console of the left gantry bracket, in front of the left end of the gantry profile (x -253…-243, z 42…48, [ADR 0030](adr/0030-endstop-switch-on-pins.md)). Its cable (2 cores, twisted) runs approx. 60 mm to the moving end of the Y chain on the arm of the left gantry bracket and is strain-relieved there together with the servo cable.
 5. Y chain: 245 mm plus 25 mm lead-in at each end = 295 mm. Moving end at the left gantry bracket, fixed end at `chain-mount-y` (x -282…-250, y 232…262, z 0…20).
 6. From the fixed end to the outer slot of the left profile (x = -250, z = 10): approx. 30 mm across. One cable tie on the chain mount for strain relief, then a bend with radius ≥ 18 mm into the slot. **For this the chain mount needs a cable exit to the rear (+y) towards the profile side**; not yet in the CAD model.
 
@@ -89,26 +89,28 @@ Both fit with a large margin. A flat ribbon cable (3.5 × 1.2 mm, the assumption
 
 ## 5. SKR Pico connections
 
-See [ADR 0024](adr/0024-btt-skr-pico.md). Pin names as printed in the [BTT pin diagram](https://github.com/bigtreetech/SKR-Pico/tree/master/Hardware). The firmware in [`../firmware/`](../firmware/) still targets the Yukon and is ported later.
+See [ADR 0024](adr/0024-btt-skr-pico.md). Pin names as printed in the [BTT pin diagram](https://github.com/bigtreetech/SKR-Pico/tree/master/Hardware). Exception: the motor pin order follows the BTT schematic (see below). The firmware in [`../firmware/src`](../firmware/src/) still targets the Yukon and is ported later.
 
 ![SKR Pico connections](images/skr-pico-connections.png)
 
+The picture is based on the BTT pin diagram. The motor pin labels in it were corrected to the schematic on 2026-12-22; the original diagram prints 2B, 1B, 1A, 2A.
+
 | No. | Board connector | Connected | Plug | Wires |
 |---|---|---|---|---|
-| 1 | X (driver X, step gpio11, dir gpio10, enable gpio12) | Motor A, rear left | JST-XH 4-pole | 2B blue, 1B green, 1A black, 2A red |
+| 1 | X (driver X, step gpio11, dir gpio10, enable gpio12) | Motor A, rear left | JST-XH 4-pole | 1B black, 1A green, 2A red, 2B blue |
 | 2 | Y (driver Y, step gpio6, dir gpio5, enable gpio7) | Motor B, rear right | JST-XH 4-pole | as X |
-| 3 | X-STOP (gpio4, GND, 5V) | Endstop X | JST-XH 3-pole | switch C and NC on gpio4 and GND, 5V empty |
+| 3 | X-STOP (gpio4, GND, 5V) | Endstop X | JST-XH 3-pole | switch C and NC on gpio4 and GND, 5V contact removed |
 | 4 | Y-STOP (gpio3, GND, 5V) | Endstop Y | JST-XH 3-pole | as X-STOP |
 | 5 | SERVOS (gpio29, 5V, GND) | Servo MG90S | JST-XH 3-pole | orange/yellow signal, red 5V, brown/black GND |
 | 6 | POWER (12/24V, GND) | Power supply 12 V / 3 A | screw terminal | ferrules |
 | 7 | USB-C | PC | USB-C cable | |
 | 8 | X-DIAG, Y-DIAG jumpers | remove | | |
 
-- **Motor coil assignment:** a 4-pole motor connector carries coil 1 on the middle pins (1B, 1A) and coil 2 on the outer pins (2B, 2A). According to the shop page black/green and red/blue are the two coils. Check with a multimeter first (approx. 1.5 Ω per coil) and keep each coil on its own pair of pins. The direction of rotation is set in the firmware later, not by swapping wires.
-- **Switches:** normally closed (NC), use contacts **C and NC** on the microswitch ([ADR 0019](adr/0019-kw4-endstop-switch.md)). Solder them to the signal and GND wires of the pigtail; cut the 5V wire off short and insulate it.
-- **DIAG jumpers:** the jumpers under the drivers connect the TMC2209 DIAG outputs to the endstop pins for sensorless homing. With real switches they must be removed, at least for X and Y.
-- **Servo:** the 5 V come from the regulator on the board. Its current rating is not checked (MG90S stall current approx. 0.7 A).
-- **Driver current:** set later in the firmware over UART. BTT recommends a fan on the drivers above 0.8 A; the old Yukon setting was 1.14 A.
+- **Motor coil assignment:** per the [BTT schematic](https://github.com/bigtreetech/SKR-Pico/tree/master/Hardware) (SKR Pico V1.0-SCH.pdf) the pins of XM1 and YM1 are 4 = 1B (driver OB2), 3 = 1A (OB1), 2 = 2A (OA1), 1 = 2B (OA2). From left to right in the pin diagram this is 1B, 1A, 2A, 2B, so each coil sits on two adjacent pins (1B/1A and 2A/2B). The diagram itself prints 2B, 1B, 1A, 2A, which contradicts the schematic; the schematic is followed. The coil pairs are black/green and red/blue (check with a multimeter, approx. 1.5 Ω per coil); suggested order: black, green, red, blue. Swapping the polarity of one coil only reverses the direction. If the motor only hums, the coils are split: swap the middle two wires. The motors ran on 2026-12-20; no rewiring is needed.
+- **Switches:** normally closed (NC), use contacts **C and NC** on the microswitch ([ADR 0019](adr/0019-kw4-endstop-switch.md)). Solder them to the signal and GND wires of the pigtail. **Remove the 5V contact and wire from the housing completely** (not just cut off): the 5 V pin has no fuse of its own, and a 5V wire that reaches the switch can be shorted to GND by the closed NC contact. On 2026-12-20 the board LED went out when the X endstop was plugged in; such a short is the inferred cause.
+- **DIAG jumpers:** the jumpers under the drivers connect the TMC2209 DIAG outputs to the endstop pins for sensorless homing. With real switches they must be removed, at least for X and Y. Do this with power off, before the endstops are plugged in and before the first power-up.
+- **Servo:** the 5 V come from the regulator on the board, a TPS5450 (TI, 5 A) per the schematic; the MG90S stall current of approx. 0.7 A is fine. The 5 V pin of the servo and endstop connectors has no fuse of its own (the 0.75 A fuse F1 is only in the USB VBUS line).
+- **Driver current:** set over UART; `jog_ui.py` uses approx. 0.77 A run / 0.39 A hold. No fan for now. BTT recommends one on the drivers above 0.8 A, so a fan is needed if the current is raised above that (the old Yukon setting was 1.14 A).
 - **Pigtails:** colours of bought JST-XH pigtails vary. Mark pin 1 on the housing and check the order against the table before soldering.
 
 ## 6. Diagram (top view, not to scale)
@@ -134,7 +136,7 @@ See [ADR 0024](adr/0024-btt-skr-pico.md). Pin names as printed in the [BTT pin d
           |   |
           |   left gantry bracket (arm = moving end)
           |   |  <- X endstop (cable approx. 60 mm)
-          |   +=========== Gantry profile (cable ties around the profile, 4 pieces) ====
+          |   +=========== Gantry profile (cable ties around the profile, 3 pieces) ====
           |                                      X chain (290 mm) fixed at x=0
           |                                         |
           |                                      pen-carriage (servo, solder joint at the chain end)
@@ -172,7 +174,7 @@ Not in the sum:
 3. **Motor cable:** length, connector and cross-section not stated on the shop page. Measure on arrival and adjust the extension (motor A 400 mm, motor B 550 mm are the target up to the controller). If the motors come with a JST-XH cable that is long enough, use it directly..
 4. **Cable clip and cable exit:** the slot-6 cable clip (two tracks, M5), the cable exit on `chain-mount-y` and an eyelet on `endstop-holder-y` are missing in the CAD model (the controller mount has cable tie slots). Whether commercial cable clips for slot 6 fit was not checked.
 5. **Metre goods:** whether "quantity 2" of the 1 m silicone wires is delivered as a continuous 2 m is not stated on the page. Otherwise there is no continuous piece for the servo (1.7 m) and switch X (1.05 m). Then use a 3-core metre cable, e.g. [connection cable 3 pin 22 AWG, 1 m (RBS15810)](https://www.roboter-bausatz.de/c/kabel/aderleitungen/), €0.79 (read), or ask the shop. Its flexibility for the chain is not checked.
-6. **Pin order** of the JST-XH pigtails: check against the board print before soldering.
+6. **Pin order** of the JST-XH pigtails: the motor order follows the schematic, not the BTT pin diagram (section 5). Pigtail colours vary: check the order before soldering.
 7. **Power supply lead:** measure the polarity before cutting off the plug and before connecting the controller.
 8. **Wire colours:** the wire exists only in black + red. The two motor pairs and the three servo cores must be marked with heat-shrink rings or stickers.
 9. **Servo reserve:** if the servo twitches, add an electrolytic capacitor at the servo (section 4).

@@ -21,7 +21,7 @@ Zusätzlich:
 - Pos. 28: 2 × Stahlstift Ø 3 × 45 mm; 2 × M2 × 8 für das Servo; 1 × M4 × 16 für die Stiftklemmung
 - Pos. 41: 2 × Druckfeder, Draht 0,3 mm, Außen-Ø 4 mm, Länge 18 mm
 - P4-Befestigung: 4 × M4 × 10 Senkkopf + 4 × Nut-Mutter M4, Schlitz 6
-- P3 am Gantryprofil: 4 × Schraube M5 × 6 + 4 × Hammermutter M5, Schlitz 6 (Pos. 30)
+- P3 am Gantryprofil: 7 × Senkschraube M5 × 10 (Pos. 20) + 7 × Hammermutter M5, Schlitz 6 (Pos. 30); links 4, rechts 3
 - P3 am Y-Schlitten: je 3 × Senkschraube M3 × 8 (DIN 7991)
 - P1 am X-Schlitten: 4 × Senkschraube M3 × 12 (DIN 7991, 20 × 20-mm-Lochbild)
 - Riemenklemmturm P1: 4 × M3 × 10
@@ -37,7 +37,7 @@ Nicht verwenden: Kabelkette, Servokabel, Endschalterkabel und deren Befestigungs
 2. Befestigen Sie jede P4 mit zwei M4 × 10-Senkkopfschrauben und M4-Nutmutter im oberen Schlitz. Die Positionen sind am Profil der linken bzw. rechten Platte zu folgen.
 3. Montieren Sie die Rollen gemäß [docs/design.md](design.md#gantry-plates). Die Rolle und die Distanzhülse werden von vorne eingeschoben; die M5 × 30-Schraube kommt von oben, die M5-Mutter sitzt in der sechseckigen Tasche der unteren P4.
 4. Verschrauben Sie P3 links und rechts mit den Y-Schlitten: je 3 × M3 × 8 Senkkopf am Y-Schlitten.
-5. Befestigen Sie P3 mit je 2 × M5 × 6 und Hammermuttern M5 am Gantryprofil. Ziehen Sie nur so fest, dass die Mutter nicht blockiert und P3/P4 später noch rechtwinklig ausgerichtet werden können.
+5. Befestigen Sie P3 mit Senkschrauben M5 × 10 und Hammermuttern M5 am Gantryprofil: links 4 (2 unten, 2 an der Rückwand), rechts 3 (2 unten, 1 an der Rückwand). Ziehen Sie nur so fest, dass die Mutter nicht blockiert und P3/P4 später noch rechtwinklig ausgerichtet werden können.
 6. Prüfen Sie, ob P3/P4 links und rechts symmetrisch sitzen und das Gantryprofil am Y-Körper frei gleiten kann.
 
 P5 wird nicht in diesem Schritt eingebaut. P5 sind die separaten linken/rechten Motormontagen für den Antrieb.

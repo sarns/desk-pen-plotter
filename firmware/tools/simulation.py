@@ -3,11 +3,15 @@
 
 Simulates two stepper motors (with the resolution of the Pimoroni library), the
 CoreXY belt drive, the two end switches and the servo. Homes from a random
-start position and then draws examples/test-square.gcode.
+start position, draws examples/test-square.gcode and drives to the corners of
+the travel range. The end stops of the simulated machine do not come from
+config.py but from the measured travel in jog_calibration.json, so a travel
+range in config.py that is too large is reported as an error.
 
     python3 firmware/tools/simulation.py
 """
 
+import json
 import os
 import random
 import sys
@@ -20,6 +24,24 @@ import config as C           # noqa: E402
 import plotter as P          # noqa: E402
 
 P.sleep_ms = lambda ms: None
+
+CALIBRATION = os.path.join(HERE, "jog_calibration.json")
+# This X travel was measured before the X switch moved 10 mm to the right.
+# It is reduced here until a newer calibration is saved.
+OLD_X_CALIBRATION = "2026-12-20 21:39"
+X_SWITCH_SHIFT = 10.0
+
+
+def measured_travel():
+    """Real travel in mm from the switches to the opposite stops (X, Y)."""
+    with open(CALIBRATION) as file:
+        data = json.load(file)
+    x = data["X_MAX"]
+    if data["date"] <= OLD_X_CALIBRATION:
+        x -= X_SWITCH_SHIFT
+        print("note X travel %.0f mm is an estimate: %.0f mm measured before the switch moved"
+              % (x, data["X_MAX"]))
+    return x, data["Y_MAX"]
 
 
 class FakeStepper:
@@ -85,8 +107,11 @@ def check(condition, text):
 
 def main():
     random.seed(1)
+    travel_x, travel_y = measured_travel()
+    stop_right = C.X_SWITCH + travel_x
+    stop_front = C.Y_SWITCH - travel_y
     for run in range(5):
-        start = (random.uniform(20, 420), random.uniform(10, 330))
+        start = (random.uniform(20, stop_right - 15), random.uniform(10, C.Y_SWITCH - 5))
         m = Machine(*start)
         servo = FakeServo()
         p = P.Plotter(m.a, m.b, servo, m.switch_x, m.switch_y, lambda: None, lambda: None)
@@ -141,6 +166,20 @@ def main():
             check(False, "move outside the range rejected")
         except P.PlotterError:
             pass
+
+    # corners of the travel range against the real stops
+    corners = []
+    for cx in (C.X_MIN, C.X_MAX):
+        for cy in (C.Y_MIN, C.Y_MAX):
+            p.execute("G0 X%g Y%g" % (cx, cy))
+            corners.append(m.position())
+    check(min(c[1] for c in corners) >= stop_front - 0.08,
+          "Y_MIN %.1f is behind the front stop (Y %.1f)" % (C.Y_MIN, stop_front))
+    right = max(c[0] for c in corners)
+    if right > stop_right + 0.08:
+        raise SystemExit("ERROR: X_MAX %.1f in config.py is beyond the right stop (X %.1f)"
+                         % (C.X_MAX, stop_right))
+    check(True, "X_MAX %.1f is before the right stop (X %.1f)" % (C.X_MAX, stop_right))
 
     print("\nall checks passed")
 
