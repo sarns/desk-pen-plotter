@@ -1,5 +1,5 @@
 diff --git a/boards/btt_skr_pico_10_map.h b/boards/btt_skr_pico_10_map.h
-index 584ce73..7d14ab6 100644
+index 584ce73..c4ba2f5 100644
 --- a/boards/btt_skr_pico_10_map.h
 +++ b/boards/btt_skr_pico_10_map.h
 @@ -47,21 +47,36 @@
@@ -39,19 +39,18 @@ index 584ce73..7d14ab6 100644
  #define Z_ENABLE_PIN                2
  
  // Define ganged axis or A axis step pulse and step direction output pins.
-@@ -113,8 +128,12 @@
- #define SPINDLE_ENABLE_PIN          AUXOUTPUT2_PIN 
- #endif
- #if DRIVER_SPINDLE_ENABLE & SPINDLE_PWM
-+#ifdef DESK_PEN_PLOTTER
-+#define SPINDLE_PWM_PIN             29 // pen servo on the SERVOS connector
+@@ -93,7 +108,11 @@
+ #define AUXOUTPUT4_PIN              23 // HE PWM
+ #else
+ #define AUXOUTPUT0_PORT             GPIO_OUTPUT // Spindle PWM
++#ifdef DESK_PEN_PLOTTER // must be an AUXOUTPUT pin, only those are switched to PWM
++#define AUXOUTPUT0_PIN              29 // pen servo on the SERVOS connector
 +#else
- #define SPINDLE_PWM_PIN             AUXOUTPUT0_PIN
- #endif
+ #define AUXOUTPUT0_PIN              20 // FAN3 PWM, Laser PWM
 +#endif
- #if DRIVER_SPINDLE_ENABLE & SPINDLE_DIR
- #define SPINDLE_DIRECTION_PIN       AUXOUTPUT1_PIN
- #endif
+ #define AUXOUTPUT1_PORT             GPIO_OUTPUT // Spindle direction
+ #define AUXOUTPUT1_PIN              18 // FAN2 PWM
+ #define AUXOUTPUT2_PORT             GPIO_OUTPUT // Spindle enable
 @@ -135,7 +154,7 @@
  #define AUXINPUT1_PIN               16 // E0 limit
  #if PLASMA_ENABLE

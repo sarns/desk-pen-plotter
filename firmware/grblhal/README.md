@@ -40,6 +40,8 @@ The servo runs as a "spindle", S is the pulse in microseconds (limited to 1000 t
 | `M3 S1700` | pen down |
 | `M5` | pen up (`$34`, 6.5 % = 1300 µs) |
 
+After changing `$34` (or any other spindle setting) send Ctrl-X: until then the servo gets no signal.
+
 Add `G4 P0.25` after each so the servo can finish. **1300 and 1700 are not checked on the machine yet.** `M280` is not used: in grblHAL it does not wait for the move before it. Every reset, alarm and program end lifts the pen. A pause (feed hold) does not.
 
 Files with `Z5`/`Z0` go through `send_grblhal.py`. For CNCjs, translate them first:
