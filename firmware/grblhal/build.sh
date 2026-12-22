@@ -21,6 +21,7 @@ git -C RP2040 submodule update -q --init --recursive
 git -C RP2040 apply "$here/board-map.patch"
 
 export PICO_SDK_PATH="$work/pico-sdk"
+export CXXFLAGS="-include cstdint ${CXXFLAGS:-}"    # new host GCC: the SDK's pioasm lacks this include
 rm -rf build
 cmake -S RP2040 -B build -G Ninja -DPICO_BOARD=pico -DCMAKE_BUILD_TYPE=Release \
       -DCMAKE_PROJECT_INCLUDE="$here/machine.cmake"

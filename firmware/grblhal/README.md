@@ -72,13 +72,14 @@ python3 firmware/tools/send_grblhal.py /dev/ttyACM0
 ```
 
 1. `$I` must show `BTT SKR Pico 1.0` and `KINEMATICS:CoreXY`. The message `Could not communicate with stepper driver!` must **not** appear. If it does, do not move anything: check 12 V, press RST.
-2. `M122` shows the driver state: 770 mA and 16 microsteps for X and Y.
-3. Switches: send `$X` (unlock), then `$pinstate` or `?` in CNCjs while pressing each switch by hand. X must show `Pn:X`, Y `Pn:Y`, and nothing when released. With `$21=1` pressing one raises `ALARM:1`; send Ctrl-X or press RST, then `$X`.
-4. Direction, hand on the power switch: `$X`, `G91`, `G1 X5 F600` must go right, `G1 Y-5 F600` to the front. If not, stop and check `$3=0`.
-5. `$H` homes: Y to the rear, then X to the left.
-6. Pen without a pen in it: `M3 S1500`, then narrow down the end positions. Set pen up with `$34` (pulse / 200, so 1300 µs = `6.5`).
-7. Set the measured X travel: `$130=<distance from the switch to the stop, minus a few mm>`.
-8. Set the paper origin (above), then draw: `send_grblhal.py /dev/ttyACM0 firmware/examples/test-square.gcode`.
+2. Until the first homing the board refuses to unlock (`$X` gives `error:46`). For the direction test lift this lock for a moment: `$22=9`, then Ctrl-X. The board can then move at once, and there are no soft limits before homing.
+3. `$X`, then `M122` shows the driver state: 770 mA and 16 microsteps for X and Y.
+4. Switches: press each one by hand. Each must raise `ALARM:1`; then Ctrl-X and `$X`.
+5. Direction, hand on the power switch, at least 2 cm free on every side: `$J=G91 X5 F600` must go right, `$J=G91 Y-5 F600` to the front. If not, stop and check `$3=0`.
+6. Lock again: `$22=13`. `$H` homes: Y to the rear, then X to the left.
+7. Pen without a pen in it: `M3 S1500`, then narrow down the end positions. Set pen up with `$34` (pulse / 200, so 1300 µs = `6.5`).
+8. Set the measured X travel: `$130=<distance from the switch to the stop, minus a few mm>`.
+9. Set the paper origin (above), then draw: `send_grblhal.py /dev/ttyACM0 firmware/examples/test-square.gcode`.
 
 ## CNCjs on the Raspberry Pi
 
