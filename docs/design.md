@@ -1,6 +1,6 @@
 # Mechanical design
 
-State: 2026-12-10. Everything described here is modelled in CAD. Nothing is built. Quantities and prices are in the [bill of materials](./bom.md). The reasoning behind the main choices is in the [decision records](./adr/README.md).
+State: 2026-12-22. Everything described here is modelled in CAD. The plotter is built and moves; nothing has been drawn with a pen yet, and drag chains and cable clips are not finished. Quantities and prices are in the [bill of materials](./bom.md). The reasoning behind the main choices is in the [decision records](./adr/README.md).
 
 ![Overview](./images/overview-iso.png)
 
@@ -23,19 +23,21 @@ State: 2026-12-10. Everything described here is modelled in CAD. Nothing is buil
 |---|---|
 | Frame outside | 500 × 460 mm |
 | Total footprint with motors | approx. 564 × 534 mm |
-| Travel | 430 × 332 mm by model limits (A3 landscape: 420 × 297 mm) |
+| Travel | 430 × 332 mm by model limits (A3 landscape: 420 × 297 mm); usable X is less, see below |
 | Limits in the model | `cx` -215 to 215, `gy` 75 to 407 |
+| Usable X (CAD) | approx. 415 mm: from the X switch (`cx` ≈ -206) to the gantry plate (\|`cx`\| ≈ 209.3) |
+| Measured 2026-12-20 | X 403 mm (X switch at its old place; not re-measured since, expected approx. 393 mm), Y 343 mm |
 | Belt plane A (red) | 68 mm above the table (69 mm at the gantry since 2026-12-17, see [Gantry brackets](#gantry-brackets)) |
 | Belt plane B (green) | 79 mm above the table (80 mm at the gantry) |
 
-The usable Y travel after homing is quoted as approx. 327 mm elsewhere in this repository (`Y_MAX` in `config.py` is 327.0). The 332 mm figure is the raw range of the model limits.
+The usable Y travel after homing is quoted as approx. 327 mm elsewhere in this repository (`Y_MAX` in `config.py` is 327.0). The 332 mm figure is the raw range of the model limits. On the machine, 343 mm were measured in Y. The approx. 20 mm between the CAD value for usable X and the real travel are unexplained. A3 landscape needs 420 mm in X, so the full width is probably not reachable.
 
 ## Endstops
 
 Requirement: the plotter finds its own zero after power-up, so the software is always calibrated to the same position.
 
 - One micro switch KW4-3Z-3 each for X and Y (20 × 10 × 6.4 mm, metal lever). Measured 2026-12-20: holes Ø approx. 2.5, 2.6 mm from the contact side, spacing 9.5 mm (confirmed with the test plate). The switch is pushed onto two printed pins Ø 2.4 × 6 ([ADR 0030](./adr/0030-endstop-switch-on-pins.md)). They are wired as normally closed (NC) against GND, so a cable break looks like a triggered switch ([ADR 0010](./adr/0010-endstops-nc-x-left-y-rear.md), [ADR 0019](./adr/0019-kw4-endstop-switch.md)).
-- **X:** left, triggers at `cx` approx. -206 since 2026-12-20 (switch moved 10 mm right: before, at `cx` approx. -216, the pen carriage hit the Y carriage before the switch triggered), X_MAX 420.
+- **X:** left, triggers at `cx` approx. -206 since 2026-12-20 (switch moved 10 mm right: before, at `cx` approx. -216, the pen carriage hit the Y carriage before the switch triggered). `X_MAX` in `config.py` is still 420, which is too large; it is corrected after X has been measured again.
 - **Y:** rear, triggers at `gy` approx. 404. The Y carriage reaches the rail end at `gy` approx. 407. There is no room at the front, where the pen would hit the frame brackets.
 - Homing runs with the pen raised: Y first towards the rear, then X to the left ([ADR 0018](./adr/0018-homing-y-before-x.md)). Afterwards the travel limits apply. With the Y switch at the rear, the front limit stays at `gy` ≥ 75 (≥ 78 since 2026-12-19, because the pen module sits 3 mm further forward; `Y_MIN` = 3.0). Y travel is then about 324 mm (A3 needs 297 mm).
 - The firmware side is in [firmware/README.md](../firmware/README.md).
@@ -87,7 +89,7 @@ All idlers have two pressed-in ball bearings ("dual ball bearing" in the shop). 
 | rear (motor mounts) | M5 through the corner bridge into a threaded insert in the motor mount | both sides: motor mount below, corner bridge above ([ADR 0012](./adr/0012-corner-bridges.md)) |
 | gantry (toothed and smooth) | M5 × 30 from above, nut in the pocket of the gantry plate | both sides in the C-shaped gantry plate ([ADR 0014](./adr/0014-c-shaped-gantry-plates.md)) |
 
-The front rollers are the only ones supported on one side. At approx. 50 N belt pull (both runs) and a 5 mm lever this is uncritical for the screw and the insert. Whether the roller tilts under load and the belt wanders only shows once it is built. If so, add a bridge as at the rear.
+The front rollers are the only ones supported on one side. At approx. 50 N belt pull (both runs) and a 5 mm lever this is uncritical for the screw and the insert. Whether the roller tilts under load and the belt wanders only shows in operation. If so, add a bridge as at the rear.
 
 ### Idler washers
 
@@ -144,7 +146,7 @@ Controller: [BTT SKR Pico V1.0](https://github.com/bigtreetech/SKR-Pico) with RP
 - **Plugs:** motors, switches and servo plug in with JST-XH 2.54 housings (pre-crimped pigtails soldered to the wires). Pin details: [wiring.md](./wiring.md#5-skr-pico-connections).
 - **Power:** the board takes 12/24 V on a screw terminal. The DC plug of the power supply is cut off, the cores get ferrules. A cable tie on the controller mount serves as strain relief.
 - **Endstops:** normally closed between signal and GND; the 5 V pin of the connectors stays empty. Remove the DIAG jumpers of X and Y.
-- **Current:** set by the firmware over UART. BTT recommends a fan on the drivers above 0.8 A (the motors are rated 1.7 A).
+- **Current:** set over UART, at present by `firmware/tools/jog_ui.py`: approx. 0.77 A run, 0.39 A hold. BTT recommends a fan on the drivers above 0.8 A (the motors are rated 1.7 A). No fan for now; one is needed if the current is raised above 0.8 A.
 - **Operation:** the board has no user buttons; homing and drawing are started from the PC. Buttons could be added on free pins later.
 - Size of the SKR Pico: 85 × 56 mm, four holes Ø 2.7 on a 58 × 49 mm pattern, 3.5 mm from the left and the top edge (BTT size drawing and STEP model).
 
@@ -272,13 +274,12 @@ Quantities and totals are in the [BOM](./bom.md). Here only lengths, head types 
 | Spacer sleeve 8 / 5.3 × 12.5 mm | gantry rollers, corner roller rear right |
 | Screw M3 × 10 + threaded insert M3 | bridge foot to motor mount (from below; × 12 would hit the end of the insert hole at the top) |
 | Countersunk screw M3 × 8 | motors |
-| Countersunk screw M5 × 12 | motor mount into the end face of the side profile (x = ±240) |
-| Countersunk screw M5 × 10 | motor mount into the rear slot (x = ±215) |
+| Countersunk screw M5 × 10 | motor mount, 3 each: 1 in the rear slot (x = ±215), 2 in the outer slot of the side profile (y = 424 and 436) |
 | Cap screw M5 × 10 | idler blocks (front and on the foot) |
 | Hammer nut M5 slot 6 | motor mounts, idler blocks |
 | Countersunk screw M4 × 10 + slot nut M4 | gantry plates (x = ±236.5 and ±226) |
 
-Assembly order: first screw the motor mounts to the frame, then insert the motors. The flange screws are covered afterwards. Of the two screws per mount, one goes into the end face of the side profile. Cut an M5 thread there. This screw is M5 × 12 so that enough thread engages. Longer does not work: it would hit the end screw of the corner at y = 450.
+Assembly order: fit the frame corner screws first, then screw the motor mounts to the frame, then insert the motors. The flange screws are covered afterwards. Each mount is held by 3 × countersunk M5 × 10 with hammer nuts; there is no thread in the profile end and no M5 × 12 ([ADR 0026](./adr/0026-motor-mount-hammer-nuts.md)).
 
 ### Frame corners
 
@@ -323,7 +324,7 @@ Assembly order: first screw the motor mounts to the frame, then insert the motor
 ## CAD files and parameters
 
 - `cad/desk-pen-plotter.sc`: SolidCraft model ([ADR 0007](./adr/0007-solidcraft-single-source.md)). `cad/desk-pen-plotter.step`: export for other CAD programs. The SKR Pico model in it comes from [bigtreetech/SKR-Pico](https://github.com/bigtreetech/SKR-Pico) (`3D/BTT SKR Pico V1.0.step`); a local copy and the BTT PDFs live in `cad/skr-pico/`, which is gitignored.
-- **`gy`** moves the gantry in Y, **`cx`** moves the carriage in X. Belts follow. The pen centre is at y = `gy` - 43 (since 2026-12-19; front limit `gy` 78). Limits: `cx` -215 to 215, `gy` 75 to 407.
+- **`gy`** moves the gantry in Y, **`cx`** moves the carriage in X. Belts follow. The pen centre is at y = `gy` - 43 (since 2026-12-19; front limit `gy` 78). Limits: `cx` -215 to 215, `gy` 75 to 407. These are the parameter ranges of the model, not the usable travel: the X switch triggers at `cx` ≈ -206 and the X carriage hits the gantry plate at |`cx`| ≈ 209.3.
 - **`servo`** lifts the pen: -20° down, +20° up.
 - **Motion studies:** `Verfahrweg` drives once through all four corners of the travel area (as GIF: [travel.gif](./images/travel.gif)). `Stifthub` lifts and lowers the pen once ([pen-lift.gif](./images/pen-lift.gif)).
 - The profiles reproduce the slot-6 cross section in simplified form (parameters `p20`, `nut6`, `wand`, `kern`): four slots with 6.2 mm opening and a rectangular chamber, core bore Ø 4.2.

@@ -1,6 +1,6 @@
 # Bill of materials
 
-State: 2026-12-12 (controller changed to the BTT SKR Pico; the rest unchanged since 2026-12-10). This file is the single source of truth for quantities, shops and prices. All prices include VAT. Status "read" means the price was on the linked product page on 2026-12-10 (price tier for 1-4 pieces, or configurator). "estimated" means the price is a guess. Nothing has been ordered and nothing has been put in a shopping cart.
+State: 2026-12-22 (the parts have been ordered and the plotter is built; quantities and prices unchanged: controller changed to the BTT SKR Pico on 2026-12-12, the rest since 2026-12-10). This file is the single source of truth for quantities, shops and prices. All prices include VAT. Status "read" means the price was on the linked product page on 2026-12-10 (price tier for 1-4 pieces, or configurator). "estimated" means the price is a guess.
 
 Shop codes: **RB** = roboter-bausatz.de, **AV** = alu-verkauf.de, **BB** = berrybase.de, **TT** = tinytronics.nl (shipped from the Netherlands), **BO** = shop.bohrers.de, **WIBTEC** = wib-tec.de (Traunstein). The Pimoroni shop (PI) is no longer used.
 
@@ -47,8 +47,8 @@ Rails: see [ADR 0003](adr/0003-belt-drive-linear-rails.md). Hammer nuts: see [AD
 | 38 | Cable ties 200 × 2.5 mm, 100 pieces | Gantry, strain relief | 1 | BB | 1.10 | 1.10 | [BB](https://www.berrybase.de/en/kabelbinder-uv-bestaendig-nylon-100-stueck/color-clear/masse-200x2-5mm) | read |
 | 40 | Wire end ferrules, assortment (0.25 mm² and the size of the power supply lead) | Power supply lead in the POWER screw terminal of the SKR Pico | 1 | | 3.00 | 3.00 | | estimated |
 | 41 | Compression spring, wire 0.3, outer Ø 4, length 18 mm | Contact pressure of the pen holder, 2 + spare (or an assortment) | 1 | | 2.00 | 2.00 | | estimated |
-| 42 | Screws M2.5 × 8 self-tapping (4), M5 × 10 (12) | Controller mount (board holes Ø 2.7 per the STEP model), cable clips |
-| 43 | JST-XH 2.54 pigtail cables, female housing with approx. 15-20 cm wire | 4-pole × 2 (motors) + 3-pole × 3 (endstops X/Y, servo), + 2 spare; soldered to the motor, switch and servo wires. Sold e.g. by [Funduino](https://funduino.com/en/products/steckkabel-jst-xh2-54mm-4p-weiblich-20cm) or [BerryBase](https://www.berrybase.de/en/cable-with-jst-xh-2.54mm-connector-awg26-20cm); price not read | 7 | | 1.20 | 8.40 | | estimated | 1 | | 3.00 | 3.00 | | estimated |
+| 42 | Screws M2.5 × 8 self-tapping (4), M5 × 10 (12) | Controller mount (board holes Ø 2.7 per the STEP model), cable clips | 1 | | 3.00 | 3.00 | | estimated |
+| 43 | JST-XH 2.54 pigtail cables, female housing with approx. 15-20 cm wire | 4-pole × 2 (motors) + 3-pole × 3 (endstops X/Y, servo), + 2 spare; soldered to the motor, switch and servo wires. Sold e.g. by [Funduino](https://funduino.com/en/products/steckkabel-jst-xh2-54mm-4p-weiblich-20cm) or [BerryBase](https://www.berrybase.de/en/cable-with-jst-xh-2.54mm-connector-awg26-20cm); price not read | 7 | | 1.20 | 8.40 | | estimated |
 | 33 | Bracket 20 × 20 slot 6 (S206WS20A) | All four inner frame corners; according to the product image 2 screws and 2 hammer nuts per set, dimensions not stated; M5 × 30 from pos 20 | 4 | AV | 2.20 | 8.80 | [AV](https://alu-verkauf.de/en/products/s206ws20a) | read |
 
 Controller: see [ADR 0024](adr/0024-btt-skr-pico.md) (replaces [ADR 0004](adr/0004-pimoroni-yukon.md) and [ADR 0013](adr/0013-yukon-slot-assignment.md)). Switches: see [ADR 0019](adr/0019-kw4-endstop-switch.md). Frame brackets: see [ADR 0017](adr/0017-standard-corner-brackets.md). Soldered servo cable: see [ADR 0022](adr/0022-soldered-servo-cable.md).
@@ -99,12 +99,12 @@ Shipping: RB €4.45 flat rate below €99, free from €99 ([shipping and payme
 | alu-verkauf.de (pos 1, 2, 33) | 24.68 | 0.00 | 6.95 (read, "from") | 31.63 |
 | berrybase.de (pos 22, 38) | 2.78 | 0.00 | 4.90 (estimated) | 7.68 |
 | tinytronics.nl (pos 11) | 28.25 | 0.00 | 9.94 (estimated) | 38.19 |
-| no shop (pos 21, 23, 24, 26-29, 40-43) | 0.00 | 47.90 | 0.00 | 47.90 |
-| **Total** | **268.58** | **47.90** | **6.95 read + 14.84 estimated** | **338.27** |
+| no shop (pos 21, 23, 24, 26-29, 40-43) | 0.00 | 44.90 | 0.00 | 44.90 |
+| **Total** | **268.58** | **44.90** | **6.95 read + 14.84 estimated** | **335.27** |
 
-Split of the total: read 268.58 + 6.95 shipping = €275.53; estimated 47.90 + 14.84 = €62.74. Of the read part, €12.95 (pos 25) is a read price for an article that is currently not in stock.
+Split of the total: read 268.58 + 6.95 shipping = €275.53; estimated 44.90 + 14.84 = €59.74. Of the read part, €12.95 (pos 25) is a read price for an article that is currently not in stock.
 
-The list comes to approx. €337, about €37 over the budget of €300 (with the Yukon it was approx. €389).
+The list comes to approx. €335, about €35 over the budget of €300 (with the Yukon it was approx. €389).
 
 ## Possible savings
 

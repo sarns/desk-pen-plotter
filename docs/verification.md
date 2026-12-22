@@ -1,8 +1,18 @@
 # Verification
 
-State: 2026-12-10. All checks were done in the CAD model or in the PC simulation. Nothing was measured on real hardware, because nothing is built.
+State: 2026-12-22. The checks in this file were done in the CAD model or in the PC simulation, except those under [On the machine](#on-the-machine).
 
 Current front travel limit: `gy` = 75 (four standard aluminium corner brackets, [ADR 0017](./adr/0017-standard-corner-brackets.md)).
+
+## On the machine
+
+2026-12-20, stock MicroPython with `firmware/tools/jog_ui.py`:
+
+- XY jog, homing and a 100 mm circle run.
+- X travel: 403 mm, measured with the X switch at its old place. The switch then moved 10 mm right; the new travel is not measured (expected approx. 393 mm).
+- Y travel: 343 mm.
+
+Not done yet: drawing with a pen. The servo/pen module is not reported as tested, and the own firmware in `firmware/src` is not ported to the SKR Pico.
 
 ## What was checked
 
@@ -54,7 +64,7 @@ All 16 STL files in [`print/`](../print/) matched the model bodies in volume and
 | Motor A shaft (24 mm long) to belt B | only approx. 1 mm by calculation |
 | Gantry plate: web to roller | approx. 1.6 mm |
 | Gantry plate: web to belt | 1.3 mm (left), 2.3 mm (right) |
-| X endstop: switch to roller stop | triggers at `cx` approx. -216, carriage hits the gantry roller from `cx` approx. -219 (approx. 3 mm overtravel) |
+| X endstop: switch to stop | triggers at `cx` approx. -206 (until 2026-12-20: -216); the X carriage hits the gantry plate from \|`cx`\| approx. 209.3 (approx. 3 mm overtravel), the gantry roller from `cx` approx. -219 |
 | Y endstop: switch to rail end | triggers at `gy` approx. 404, rail end at `gy` approx. 407 |
 | X rail length | at least approx. 484 mm (carriage reaches x = ±241.7 at `cx` = ±219) |
 | Pen carriage under spring load | pin hangs 2.3 mm free below the top edge of the slot with the pen down |
@@ -65,4 +75,4 @@ All 16 STL files in [`print/`](../print/) matched the model bodies in volume and
 - The interference check finds only volumes that penetrate each other. It does not find tight gaps, stiffness problems or tolerances.
 - Slot nuts are modelled as simplified boxes, and the drag chains as envelope boxes, not as real chain models.
 - Dimensions of the frame brackets (S206WS20A), servo and horn, and rollers are assumed, not measured. See [open-issues.md](./open-issues.md).
-- The firmware is verified in simulation only.
+- The own firmware (`firmware/src`) is verified in simulation only.
