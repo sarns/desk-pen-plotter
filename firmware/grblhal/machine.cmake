@@ -64,14 +64,14 @@ add_compile_definitions(
     DEFAULT_Z_MAX_TRAVEL=0.0f                                       # $132: there is no Z axis
 
     # --- Pen servo on gpio29, driven as a "spindle" --------------------------
-    # S is the pulse width in microseconds: "M3 S1700" lowers, "M5" lifts.
+    # S is the pulse width in microseconds: "M3 S1500" lowers, "M5" lifts.
     # M3/M5 wait until the move before them is finished (M280 does not), and every
     # reset or alarm switches the spindle off and so lifts the pen.
     SPINDLE0_ENABLE=SPINDLE_PWM0_NODIR
     DEFAULT_SPINDLE_PWM_FREQ=50                                     # $33, Hz
     DEFAULT_SPINDLE_RPM_MIN=1000.0f                                 # $31, shortest pulse in us
-    DEFAULT_SPINDLE_RPM_MAX=2000.0f                                 # $30, longest pulse in us
+    DEFAULT_SPINDLE_RPM_MAX=1760.0f                                 # $30, longest pulse in us, the holder hits the servo frame soon after
     DEFAULT_SPINDLE_PWM_MIN_VALUE=5.0f                              # $35: 1000 us of 20000 us
-    DEFAULT_SPINDLE_PWM_MAX_VALUE=10.0f                             # $36: 2000 us
-    DEFAULT_SPINDLE_PWM_OFF_VALUE=6.5f                              # $34: 1300 us = pen up, CHECK
+    DEFAULT_SPINDLE_PWM_MAX_VALUE=8.8f                              # $36: 1760 us, must match $30
+    DEFAULT_SPINDLE_PWM_OFF_VALUE=8.75f                             # $34: 1750 us = pen up, set on the machine 2026-12-22
 )

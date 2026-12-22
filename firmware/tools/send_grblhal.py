@@ -154,7 +154,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("port")
     p.add_argument("file", nargs="?")
-    p.add_argument("--pen-down", type=float, default=1700, help="servo pulse for pen down in microseconds")
+    p.add_argument("--pen-down", type=float, default=1500, help="servo pulse for pen down in microseconds")
     p.add_argument("--pause", type=float, default=0.25, help="seconds to wait after moving the pen")
     p.add_argument("--dry-run", action="store_true", help="print the translated lines, do not send")
     args = p.parse_args()

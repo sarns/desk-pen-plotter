@@ -1,6 +1,6 @@
 # grblHAL on the SKR Pico
 
-Trial of [grblHAL](https://github.com/grblHAL/RP2040) instead of porting the MicroPython firmware in `firmware/src` to the BTT SKR Pico. **On the board since 2026-12-22:** drivers, switches, directions and homing work on the machine. The pen servo and a drawing are still untested there. Before that, direction, homing, limits, pen commands and CNCjs were tested in the [grblHAL simulator](https://github.com/grblHAL/Simulator) with a model of this machine (2026-12-22). The simulator does not cover the TMC2209 drivers, the servo signal and the real switches.
+Trial of [grblHAL](https://github.com/grblHAL/RP2040) instead of porting the MicroPython firmware in `firmware/src` to the BTT SKR Pico. **On the board since 2026-12-22:** drivers, switches, directions and homing work on the machine. The pen servo and a first drawing (60 mm square with diagonals and circle) work too. Before that, direction, homing, limits, pen commands and CNCjs were tested in the [grblHAL simulator](https://github.com/grblHAL/Simulator) with a model of this machine (2026-12-22). The simulator does not cover the TMC2209 drivers, the servo signal and the real switches.
 
 While grblHAL is on the board, `tools/jog_ui.py` does not work (it needs MicroPython). Going back takes a few minutes, see the end.
 
@@ -33,16 +33,16 @@ Then drawings use X 0 to 392 and Y 0 to 322. A target outside the range stops wi
 
 ## Pen
 
-The servo runs as a "spindle", S is the pulse in microseconds (limited to 1000 to 2000):
+The servo runs as a "spindle", S is the pulse in microseconds (limited to 1000 to 1760 by `$31` and `$30`):
 
 | Command | Effect |
 |---|---|
-| `M3 S1700` | pen down |
-| `M5` | pen up (`$34`, 6.5 % = 1300 µs) |
+| `M3 S1500` | pen down |
+| `M5` | pen up (`$34`, 8.75 % = 1750 µs) |
 
 After changing `$34` (or any other spindle setting) send Ctrl-X: until then the servo gets no signal.
 
-Add `G4 P0.25` after each so the servo can finish. **1300 and 1700 are not checked on the machine yet.** `M280` is not used: in grblHAL it does not wait for the move before it. Every reset, alarm and program end lifts the pen. A pause (feed hold) does not.
+Add `G4 P0.25` after each so the servo can finish. The values were set on the machine on 2026-12-22 for the leaf spring pen holder with the servo turned by 180°. With another holder or horn position set them again, `$36` must always be `$30` / 200. `M280` is not used: in grblHAL it does not wait for the move before it. Every reset, alarm and program end lifts the pen. A pause (feed hold) does not.
 
 Files with `Z5`/`Z0` go through `send_grblhal.py`. For CNCjs, translate them first:
 
@@ -79,7 +79,7 @@ python3 firmware/tools/send_grblhal.py /dev/ttyACM0
 4. Switches: press each one by hand. Each must raise `ALARM:1`; then Ctrl-X and `$X`.
 5. Direction, hand on the power switch, at least 2 cm free on every side: `$J=G91 X5 F600` must go right, `$J=G91 Y-5 F600` to the front. If not, stop and check `$3=0`.
 6. Lock again: `$22=13`. `$H` homes: Y to the rear, then X to the left.
-7. Pen without a pen in it: `M3 S1500`, then narrow down the end positions. Set pen up with `$34` (pulse / 200, so 1300 µs = `6.5`).
+7. Pen without a pen in it: `M3 S1500`, then narrow down the end positions. Set pen up with `$34` (pulse / 200, so 1750 µs = `8.75`), and the upper stop with `$30` and `$36`. Then Ctrl-X.
 8. Set the measured X travel: `$130=<distance from the switch to the stop, minus a few mm>`.
 9. Set the paper origin (above), then draw: `send_grblhal.py /dev/ttyACM0 firmware/examples/test-square.gcode`.
 
